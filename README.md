@@ -1,12 +1,12 @@
 # SPT — Simple Public Transit
 
-A clean, single-page marketing website for the SPT mobile app — the public transport companion for Sofia, Bulgaria, Zürich, Switzerland and Tyrol, Austria.
+A clean, single-page marketing website for the SPT mobile app — the public transport companion for Sofia, Switzerland and Austria.
 
 ## About SPT
 
-SPT provides maps, routes, stops and departures for Sofia, Zürich and Tyrol. Sofia surface vehicles use realtime data. Zürich departures and estimated positions follow official Swiss live predictions where available, scheduled times otherwise. Tyrol and Sofia metro positions are timetable estimates. Zürich includes S-Bahn/regional rail schedules, plus official ZVV line colours and matching route shapes where available. Tyrol covers the whole Land, centred on Innsbruck and the Zillertal: IVB trams and buses, Stubaitalbahn, Hungerburgbahn, Zillertalbahn and Zillertal buses, VVT regional buses and ÖBB/other rail calling in Tyrol, from Mobilitätsverbünde Österreich data (no realtime). The website serves as a landing page, app showcase, and support hub.
+SPT 2.2.0 provides maps, routes, stops and departures for Sofia, all 26 Swiss cantons and seven Austrian regions. Sofia surface vehicles use realtime data. Zürich departures and estimated positions follow official Swiss live predictions where available, scheduled times otherwise. Tyrol and Sofia metro positions are timetable estimates. Zürich includes S-Bahn/regional rail schedules, plus official ZVV line colours and matching route shapes where available. Tyrol covers the whole Land, centred on Innsbruck and the Zillertal: IVB trams and buses, Stubaitalbahn, Hungerburgbahn, Zillertalbahn and Zillertal buses, VVT regional buses and ÖBB/other rail calling in Tyrol, from Mobilitätsverbünde Österreich data (no realtime). The website serves as a landing page, app showcase, and support hub.
 
-All three are in the latest app version; the site does not list per-city minimum versions.
+The site distinguishes 2.2.0 TestFlight coverage from the currently released App Store version. Update that availability note when 2.2.0 goes on sale.
 
 ## Pages
 

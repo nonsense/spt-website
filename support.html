@@ -252,10 +252,10 @@
     <!-- English -->
     <div lang="en" class="lang-content show">
         <h1>SPT Support</h1>
-        <p>Help and frequently asked questions for SPT — Simple Public Transit, the iOS app for public transport in Sofia, Zürich and Tyrol.</p>
+        <p>Help and frequently asked questions for SPT — Simple Public Transit, the iOS app for public transport in Sofia, Switzerland and Austria.</p>
 
         <h2>About the app</h2>
-        <p>SPT — Simple Public Transit brings Sofia, Zürich and Tyrol routes, stops, departures and journey planning to one interactive map. Sofia surface-vehicle positions use live data. Zürich departures and estimated positions follow official live predictions where available and scheduled times otherwise. Tyrol and the Sofia metro use the timetable.</p>
+        <p>In SPT 2.2.0 you can download the timetable for Sofia, any of the 26 Swiss cantons or one of seven Austrian regions. Sofia surface-vehicle positions use live data. Zürich departures and estimated positions follow official live predictions where available and scheduled times otherwise. Tyrol and the Sofia metro use the timetable.</p>
         <p>Schedule data is stored on your device so route browsing and stop lookups work offline after download.</p>
 
         <h2>FAQ</h2>
@@ -263,8 +263,11 @@
             <dt>Where does Sofia transit data come from?</dt>
             <dd>For Sofia, the app uses Sofia Traffic's public GTFS data at <code>gtfs.sofiatraffic.bg</code>, published by the Sofia Urban Mobility Centre. Static GTFS data provides stops, routes, trips, and timetables; GTFS Realtime feeds provide live vehicle positions and trip updates used for the map, departures, and delay information. SPT is an independent app, so if the official feeds are delayed or incomplete, the app may reflect that.</dd>
 
-            <dt>How do I switch to Zürich or Tyrol?</dt>
-            <dd>Open Settings using the gear button on the Sofia map, select Zürich or Tyrol and let its schedule data download. Your city choice is saved. While Zürich or Tyrol is selected, Settings is available as a tab.</dd>
+            <dt>How do I download another area in 2.2.0?</dt>
+            <dd>Open Settings (the gear on the Sofia map). Choose a country, then a canton or region. Only the selected area downloads. “Use my location” can pick the area for you. Swiss packs include complete trips that call in the canton, not every connecting line outside it.</dd>
+
+            <dt>Does IR75 cross Lake Zug?</dt>
+            <dd>No. Between Zug and Rotkreuz the railway passes Cham. For matching IR75 trips between Zürich HB and Ebikon or Luzern, SPT now uses <a href="https://data.sbb.ch/explore/dataset/linie-mit-polygon/">SBB Infrastructure track geometry</a>. Cham is not an extra passenger stop. Trips without verified geometry can still appear as straight lines between stops.</dd>
 
             <dt>Where does Zürich data come from, and are its vehicles live?</dt>
             <dd>Zürich uses the <a href="https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/">Swiss national GTFS timetable</a>, including S-Bahn and regional rail, with official colours and matching route shapes from the <a href="https://data.stadt-zuerich.ch/dataset/vbz_fahrplandaten_gtfs">Stadt Zürich/ZVV feed</a>. Official Swiss live predictions from <a href="https://opentransportdata.swiss/">opentransportdata.swiss</a> adjust departures and estimated map positions when they match the timetable; otherwise scheduled times are used. Departures at a stop you open may also come from transport.opendata.ch / search.ch. Positions are estimates, not live GPS, and route planning uses the timetable. Routes without official geometry use approximate paths.</dd>
@@ -308,10 +311,10 @@
     <!-- Bulgarian -->
     <div lang="bg" class="lang-content">
         <h1>Поддръжка на SPT</h1>
-        <p>Помощ и често задавани въпроси за SPT — Simple Public Transit, iOS приложението за градски транспорт в София, Цюрих и Тирол.</p>
+        <p>Помощ и често задавани въпроси за SPT — Simple Public Transit, iOS приложението за обществен транспорт в София, Швейцария и Австрия.</p>
 
         <h2>За приложението</h2>
-        <p>SPT — Simple Public Transit събира линии, спирки, тръгвания и планиране на пътувания за София, Цюрих и Тирол върху една интерактивна карта. Позициите на наземния транспорт в София използват данни на живо. Тръгванията и прогнозните позиции в Цюрих следват официалните прогнози на живо, когато са налични, а иначе — разписанието. Тирол и софийското метро използват разписанието.</p>
+        <p>В SPT 2.2.0 можете да изтеглите разписание за София, за един от 26-те швейцарски кантона или за един от седемте австрийски региона. Позициите на наземния транспорт в София използват данни на живо. Тръгванията и прогнозните позиции в Цюрих следват официалните прогнози на живо, когато са налични, а иначе — разписанието. Тирол и софийското метро използват разписанието.</p>
         <p>Разписанията се съхраняват на устройството, така че след изтеглянето им можете да разглеждате линии и спирки офлайн.</p>
 
         <h2>Често задавани въпроси</h2>
@@ -319,8 +322,11 @@
             <dt>Откъде идват данните за градския транспорт в София?</dt>
             <dd>За София приложението използва публичните GTFS данни на Sofia Traffic на адрес <code>gtfs.sofiatraffic.bg</code>, публикувани от Центъра за градска мобилност. Статичните GTFS данни предоставят спирки, линии, курсове и разписания; GTFS Realtime каналите предоставят позиции на превозните средства и актуализации на курсовете, които се използват за картата, тръгванията и информацията за закъснения. SPT е независимо приложение, затова ако официалните канали закъсняват или са непълни, това може да се отрази и в приложението.</dd>
 
-            <dt>Как да избера Цюрих или Тирол?</dt>
-            <dd>Отворете Настройки чрез зъбното колело на картата на София, изберете Цюрих или Тирол и изчакайте изтеглянето на разписанието. Изборът на град се запазва. При избран Цюрих или Тирол Настройки е достъпен като раздел.</dd>
+            <dt>Как да изтегля друг регион във версия 2.2.0?</dt>
+            <dd>Отворете Настройки (зъбното колело на картата на София). Изберете държава, след това кантон или регион. Изтегля се само избраният регион. Можете да го изберете и чрез местоположението си. Швейцарското разписание включва целите курсове със спирка в кантона, но не и всички прекачвания извън него.</dd>
+
+            <dt>Пресича ли IR75 езерото Цуг?</dt>
+            <dd>Не. Между Цуг и Роткройц железопътната линия минава през Хам. За съответните курсове на IR75 между централната гара на Цюрих и Ебикон или Люцерн SPT използва <a href="https://data.sbb.ch/explore/dataset/linie-mit-polygon/">данни за трасето от SBB Infrastructure</a>. Хам не е допълнителна спирка. За курсове без проверено трасе картата може да свързва спирките с прави линии.</dd>
 
             <dt>Откъде идват данните за Цюрих и на живо ли са превозните средства?</dt>
             <dd>Цюрих използва <a href="https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/">швейцарското национално GTFS разписание</a>, включително S-Bahn и регионални влакове, с официални цветове и налични трасета от <a href="https://data.stadt-zuerich.ch/dataset/vbz_fahrplandaten_gtfs">Stadt Zürich/ZVV</a>. Официалните швейцарски прогнози на живо от <a href="https://opentransportdata.swiss/">opentransportdata.swiss</a> коригират тръгванията и прогнозните позиции на картата, когато съответстват на разписанието; иначе се използват часовете по разписание. Тръгванията от спирка, която отворите, може да идват и от transport.opendata.ch / search.ch. Позициите са прогнозни, а не GPS на живо, а планирането на маршрути използва разписанието. Линиите без официално трасе използват приблизителни пътища.</dd>
