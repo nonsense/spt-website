@@ -279,6 +279,7 @@
         .region summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
         .region summary::after { content: '+'; color: var(--link); font-size: 1.25rem; }
         .region[open] summary::after { content: '−'; }
+        .region[open] > p:last-child { padding-bottom: 20px; }
         .region .code { background: var(--bg2); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 7px; font: 700 .8rem monospace; padding: 8px; }
         .region em { color: var(--secondary); font-size: .84rem; font-style: normal; margin-left: auto; }
         .region ul { display: flex; list-style: none; flex-wrap: wrap; gap: 6px; margin: 12px 0 20px; }
@@ -709,7 +710,7 @@
     <details class="region"><summary><b class="code" aria-hidden="true">EE</b><strong data-en="Estonia" data-bg="Естония">Estonia</strong><em data-en="Nationwide" data-bg="Цялата страна">Nationwide</em></summary>
         <p data-en="Check Tallinn tram and Tartu bus departures, regional bus and train services, and ferry crossings. Map positions are timetable estimates rather than live locations." data-bg="Проверете тръгванията на трамваите в Талин и автобусите в Тарту, както и разписанията на регионалните автобуси, влаковете и фериботите. Позициите на картата са по разписание, а не на живо.">Check Tallinn tram and Tartu bus departures, regional bus and train services, and ferry crossings. Map positions are timetable estimates rather than live locations.</p>
     </details>
-    <details class="region"><summary><b class="code" aria-hidden="true">FI</b><strong data-en="Finland" data-bg="Финландия">Finland</strong><em data-en="Nationwide · selected operators" data-bg="Цялата страна · избрани превозвачи">Nationwide · selected operators</em></summary>
+    <details class="region"><summary><b class="code" aria-hidden="true">FI</b><strong data-en="Finland" data-bg="Финландия">Finland</strong><em data-en="Nationwide" data-bg="Цялата страна">Nationwide</em></summary>
         <p data-en="Coverage includes Helsinki buses, trams and metro, plus regional buses and ferries. Departures and map positions follow the timetable. VR trains and some coach and heritage services are not included." data-bg="Включени са автобусите, трамваите и метрото в Хелзинки, както и регионални автобуси и фериботи. Тръгванията и позициите на картата са по разписание. Влаковете на VR и някои междуградски автобусни и туристически линии не са включени.">Coverage includes Helsinki buses, trams and metro, plus regional buses and ferries. Departures and map positions follow the timetable. VR trains and some coach and heritage services are not included.</p>
     </details>
     <details class="region"><summary><b class="code" aria-hidden="true">IE</b><strong data-en="Ireland" data-bg="Ирландия">Ireland</strong><em data-en="Republic of Ireland" data-bg="Република Ирландия">Republic of Ireland</em></summary>
