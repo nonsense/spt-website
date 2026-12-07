@@ -9,6 +9,7 @@ The [coverage section](https://spt.fyi/#coverage) lists the areas in the release
 ## Pages
 
 - **index.html** — Landing page with hero, feature grid, screenshots, and App Store download link
+- **data-sources.html** — Detailed documentation of transit data sources, licences, and live feeds per country
 - **support.html** — Support and contact page
 - **privacy.html** — Privacy policy
 

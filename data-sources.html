@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Sources — SPT</title>
+    <meta name="description" content="Where SPT gets its timetables, route maps and live transit information, and how data is used in each of the 13 supported countries.">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #ffffff;
+            --bg2: #f5f5f7;
+            --text: #1d1d1f;
+            --secondary: #6e6e73;
+            --border: #d2d2d7;
+            --link: #0071e3;
+            --accent: #0071e3;
+            --pill-bg: #f0f0f2;
+            --badge-live-bg: #e8f5e9;
+            --badge-live-text: #1b5e20;
+            --badge-sched-bg: #f0f0f2;
+            --badge-sched-text: #515154;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #1d1d1f;
+                --bg2: #2c2c2e;
+                --text: #f5f5f7;
+                --secondary: #a1a1a6;
+                --border: #424245;
+                --link: #64b5f6;
+                --accent: #64b5f6;
+                --pill-bg: #2c2c2e;
+                --badge-live-bg: #1b3a24;
+                --badge-live-text: #81c784;
+                --badge-sched-bg: #2c2c2e;
+                --badge-sched-text: #a1a1a6;
+            }
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ── Site Header ── */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            height: 56px;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .site-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .brand-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+        }
+
+        .site-nav {
+            display: flex;
+            gap: 4px;
+        }
+
+        .site-nav a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: background .15s, color .15s;
+        }
+
+        .site-nav a:hover {
+            color: var(--text);
+            background: var(--bg2);
+        }
+
+        .site-nav a[aria-current="page"] {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .lang-toggle {
+            display: flex;
+            background: var(--bg2);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .lang-toggle button {
+            background: none;
+            border: none;
+            padding: 6px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--secondary);
+            font-family: inherit;
+            transition: background .15s, color .15s;
+        }
+
+        .lang-toggle button.active {
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        /* ── Hamburger Menu ── */
+        .menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 101;
+        }
+        .menu-btn span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: transform .2s, opacity .2s;
+        }
+        .menu-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .menu-btn.open span:nth-child(2) { opacity: 0; }
+        .menu-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .header-dropdown {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* ── Content ── */
+        .content {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 40px 24px 64px;
+        }
+
+        h1 { font-size: 32px; letter-spacing: -0.02em; margin-bottom: 10px; line-height: 1.15; }
+        h2 { font-size: 22px; margin-top: 40px; margin-bottom: 12px; letter-spacing: -0.01em; }
+        h3 { font-size: 17px; margin-top: 20px; margin-bottom: 6px; }
+        p { margin: 8px 0; }
+        a { color: var(--link); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        hr { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
+        ul { padding-left: 20px; margin: 8px 0; }
+        li { margin: 5px 0; }
+
+        .lead {
+            color: var(--secondary);
+            font-size: 1.05rem;
+            margin-bottom: 24px;
+        }
+
+        /* ── Quick Jump ── */
+        .toc {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 20px 0 32px;
+            padding: 16px;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+        .toc a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 8px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: border-color .15s;
+        }
+        .toc a:hover { border-color: var(--accent); text-decoration: none; }
+        .toc .code {
+            font: 700 0.72rem monospace;
+            color: var(--secondary);
+        }
+
+        /* ── Overview cards ── */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin: 16px 0 24px;
+        }
+        .overview-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 20px;
+        }
+        .overview-card h3 { margin-top: 0; font-size: 1rem; }
+        .overview-card p { font-size: 0.92rem; color: var(--secondary); margin: 6px 0 0; }
+
+        /* ── Overview table ── */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 16px 0 28px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        th {
+            background: var(--bg2);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        tr:last-child td { border-bottom: none; }
+
+        /* ── Country doc sections ── */
+        .country-doc {
+            margin-top: 28px;
+            padding: 24px 26px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: var(--bg);
+            scroll-margin-top: 72px;
+        }
+        .country-header {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-header .code {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 7px;
+            font: 700 0.82rem monospace;
+            padding: 5px 8px;
+        }
+        .country-header h3 {
+            margin: 0;
+            font-size: 1.25rem;
+            letter-spacing: -0.01em;
+        }
+        .country-meta {
+            margin-left: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--badge-sched-bg);
+            color: var(--badge-sched-text);
+        }
+        .badge.live {
+            background: var(--badge-live-bg);
+            color: var(--badge-live-text);
+        }
+
+        .spec-list {
+            display: grid;
+            gap: 12px;
+        }
+        .spec-list dt {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--secondary);
+            margin-bottom: 2px;
+        }
+        .spec-list dd {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+        .spec-list dd ul {
+            margin-top: 4px;
+        }
+
+        .lang-content { display: none; }
+        .lang-content.show { display: block; }
+
+        @media (max-width: 680px) {
+            .overview-grid { grid-template-columns: 1fr; }
+            .country-doc { padding: 18px 16px; }
+            .country-meta { margin-left: 0; width: 100%; }
+        }
+
+        @media (max-width: 480px) {
+            .site-header { padding: 0 12px; }
+            .menu-btn { display: flex; }
+            .header-dropdown {
+                display: none;
+                position: fixed;
+                top: 56px;
+                left: 0;
+                right: 0;
+                background: var(--bg);
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                padding: 16px 20px 20px;
+                gap: 16px;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+                z-index: 99;
+            }
+            .header-dropdown.open { display: flex; }
+            .site-nav { flex-direction: column; width: 100%; gap: 2px; }
+            .site-nav a { padding: 10px 12px; font-size: 0.9rem; width: 100%; border-radius: 10px; }
+            .lang-toggle { align-self: flex-start; }
+            .content { padding: 24px 16px 48px; }
+            h1 { font-size: 26px; }
+            h2 { font-size: 19px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Site Header -->
+<header class="site-header">
+    <a class="site-brand" href="index.html">
+        <img src="icon-256.png" alt="" class="brand-icon">
+        <span>SPT</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="header-dropdown" id="headerDropdown">
+        <nav class="site-nav">
+            <a href="index.html" data-en="Home" data-bg="Начало">Home</a>
+            <a href="data-sources.html" aria-current="page" data-en="Data Sources" data-bg="Данни">Data Sources</a>
+            <a href="support.html" data-en="Support" data-bg="Поддръжка">Support</a>
+            <a href="privacy.html" data-en="Privacy" data-bg="Поверителност">Privacy</a>
+        </nav>
+        <div class="lang-toggle">
+            <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+            <button id="btn-bg" onclick="setLang('bg')">BG</button>
+        </div>
+    </div>
+</header>
+
+<div class="content">
+
+    <!-- English -->
+    <div lang="en" class="lang-content show">
+        <h1>Data Sources &amp; Live Information</h1>
+        <p class="lead">Where SPT gets its timetables, route maps and live updates, and how the app uses them in each of the 13 supported countries.</p>
+
+        <nav class="toc" aria-label="Jump to country">
+            <a href="#en-how-it-works">How SPT uses data</a>
+            <a href="#en-matrix">At a glance</a>
+            <a href="#en-bg"><span class="code">BG</span> Bulgaria</a>
+            <a href="#en-uk"><span class="code">UK</span> United Kingdom</a>
+            <a href="#en-de"><span class="code">DE</span> Germany</a>
+            <a href="#en-ch"><span class="code">CH</span> Switzerland</a>
+            <a href="#en-at"><span class="code">AT</span> Austria</a>
+            <a href="#en-lu"><span class="code">LU</span> Luxembourg</a>
+            <a href="#en-li"><span class="code">LI</span> Liechtenstein</a>
+            <a href="#en-dk"><span class="code">DK</span> Denmark</a>
+            <a href="#en-ee"><span class="code">EE</span> Estonia</a>
+            <a href="#en-fi"><span class="code">FI</span> Finland</a>
+            <a href="#en-ie"><span class="code">IE</span> Ireland</a>
+            <a href="#en-no"><span class="code">NO</span> Norway</a>
+            <a href="#en-se"><span class="code">SE</span> Sweden</a>
+        </nav>
+
+        <h2 id="en-how-it-works">How SPT brings transit data into the app</h2>
+        <p>Every city or region in SPT starts with official public transport timetables, enhanced with live information wherever transit authorities publish open live feeds.</p>
+
+        <div class="overview-grid">
+            <div class="overview-card">
+                <h3>1. Timetables stored on your phone</h3>
+                <p>When you choose a city or region, SPT downloads its timetable onto your device and keeps it updated regularly. Only the area you are currently using is kept on your phone, and browsing stops, viewing schedules and planning journeys all work offline.</p>
+            </div>
+            <div class="overview-card">
+                <h3>2. Route paths on the map</h3>
+                <p>Where official timetables include exact road or rail shapes, SPT draws routes along them. In countries where official timetables omit route shapes (such as Germany and much of the UK), SPT matches stops to public transport routes from OpenStreetMap and regional open data, using straight lines only where no path is available.</p>
+            </div>
+            <div class="overview-card">
+                <h3>3. Live locations, delays &amp; boards</h3>
+                <p>Depending on what local agencies publish openly, SPT shows live vehicle locations on the map, adjusts departure times and trip planning for delays and cancellations, loads live departure boards (including platform numbers where available) when you tap a stop, and displays service alerts.</p>
+            </div>
+            <div class="overview-card">
+                <h3>4. Estimated positions &amp; safe fallback</h3>
+                <p>When a network does not publish live vehicle locations, SPT estimates where vehicles are along their route from the timetable and any available delay reports. Live updates are always checked against the current day's schedule, and if a live feed is temporarily unavailable or outdated, SPT seamlessly falls back to the timetable.</p>
+            </div>
+        </div>
+
+        <h2 id="en-matrix">At a glance</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Country</th>
+                        <th>Coverage</th>
+                        <th>Vehicles on the map</th>
+                        <th>Departures &amp; delays</th>
+                        <th>Service alerts</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><a href="#en-bg">Bulgaria</a></td><td>5 cities</td><td>Live positions (Sofia buses/trams/trolleybuses, Stara Zagora, Blagoevgrad); delay-adjusted estimates (Pleven, Yambol); timetable (Sofia metro)</td><td>Live delays in all 5 cities</td><td>Sofia</td></tr>
+                    <tr><td><a href="#en-uk">United Kingdom</a></td><td>12 areas</td><td>Live bus positions across Great Britain; live delay-adjusted Tube trains in London; timetable estimates for rail &amp; Northern Ireland</td><td>Live National Rail boards across Great Britain (with platforms), live TfL boards in London, live bus delays across Great Britain; timetable in Northern Ireland</td><td>London (TfL)</td></tr>
+                    <tr><td><a href="#en-de">Germany</a></td><td>16 states</td><td>Delay-adjusted estimates where available (DELFI nationwide, VBB in Berlin &amp; Brandenburg, KVV in Baden-Württemberg)</td><td>Live delays where available (DELFI, VBB, KVV)</td><td>—</td></tr>
+                    <tr><td><a href="#en-ch">Switzerland</a></td><td>26 cantons</td><td>Delay-adjusted estimates nationwide</td><td>Live predictions nationwide, plus extra stop predictions in Zürich</td><td>—</td></tr>
+                    <tr><td><a href="#en-at">Austria</a></td><td>7 regions</td><td>Delay-adjusted estimates in Styria; timetable elsewhere</td><td>Live stop boards in Vienna (Wiener Linien); live delays in Styria; timetable elsewhere</td><td>—</td></tr>
+                    <tr><td><a href="#en-lu">Luxembourg</a></td><td>Nationwide</td><td>Timetable estimates</td><td>Timetable</td><td>—</td></tr>
+                    <tr><td><a href="#en-li">Liechtenstein</a></td><td>Nationwide</td><td>Delay-adjusted estimates</td><td>Live predictions</td><td>—</td></tr>
+                    <tr><td><a href="#en-dk">Denmark</a></td><td>Nationwide</td><td>Timetable estimates</td><td>Timetable</td><td>—</td></tr>
+                    <tr><td><a href="#en-ee">Estonia</a></td><td>Nationwide</td><td>Live positions (Tallinn &amp; Elron trains); timetable elsewhere</td><td>Live stop boards in Tallinn; timetable elsewhere</td><td>—</td></tr>
+                    <tr><td><a href="#en-fi">Finland</a></td><td>Nationwide</td><td>Live positions (Helsinki HSL, Turku Föli, VR trains); timetable elsewhere</td><td>Live delays &amp; cancellations (Helsinki HSL &amp; VR trains); timetable elsewhere</td><td>—</td></tr>
+                    <tr><td><a href="#en-ie">Ireland</a></td><td>Republic of Ireland</td><td>Timetable estimates</td><td>Live stop boards for Irish Rail &amp; Dublin Luas; timetable for buses</td><td>—</td></tr>
+                    <tr><td><a href="#en-no">Norway</a></td><td>Nationwide</td><td>Live positions &amp; delay-adjusted estimates nationwide</td><td>Live delay forecasts nationwide</td><td>—</td></tr>
+                    <tr><td><a href="#en-se">Sweden</a></td><td>Nationwide</td><td>Timetable estimates (straight lines between stops)</td><td>Timetable</td><td>—</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Country-by-country sources</h2>
+
+        <!-- BG -->
+        <section class="country-doc" id="en-bg">
+            <div class="country-header">
+                <span class="code">BG</span>
+                <h3>Bulgaria</h3>
+                <div class="country-meta">
+                    <span class="badge">5 cities</span>
+                    <span class="badge live">Live Positions · Delays · Alerts</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>Sofia, Blagoevgrad, Pleven, Stara Zagora and Yambol (each selected separately).</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Sofia:</strong> Official public transport data from <a href="https://gtfs.sofiatraffic.bg/api/v1/static">Sofia Traffic</a> (Sofia Urban Mobility Centre), covering buses, trams, trolleybuses and metro, with official line colours and route paths.</li>
+                            <li><strong>Stara Zagora &amp; Blagoevgrad:</strong> Official municipal transit datasets published on Bulgaria's National Access Point (<a href="https://sipbg.gov.bg/bgnap/portal/en/catalog">sipbg.gov.bg</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</li>
+                            <li><strong>Pleven:</strong> Public transit schedule listed via the <a href="https://mobilitydatabase.org/feeds/gtfs/mdb-2119">Mobility Database</a> (hosted at external.gtfs.ro).</li>
+                            <li><strong>Yambol:</strong> Public transit schedule published by <a href="https://gtfs.livetransport.eu/">LiveTransport</a>.</li>
+                        </ul>
+                    </dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Sofia:</strong> Live vehicle locations from Sofia Traffic appear directly on the map for buses, trams and trolleybuses. Live delay and cancellation updates adjust stop departure boards and journey planning. Official service alerts and planned route changes from Sofia Traffic appear in the Alerts tab. Sofia Metro does not publish live locations, so metro trains follow the timetable.</li>
+                            <li><strong>Stara Zagora &amp; Blagoevgrad:</strong> Live feeds from Bulgaria's National Access Point show real-time vehicle locations on the map and update upcoming departures.</li>
+                            <li><strong>Pleven &amp; Yambol:</strong> Live delay feeds update departure times and adjust estimated vehicle positions along each route.</li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- UK -->
+        <section class="country-doc" id="en-uk">
+            <div class="country-header">
+                <span class="code">UK</span>
+                <h3>United Kingdom</h3>
+                <div class="country-meta">
+                    <span class="badge">12 areas</span>
+                    <span class="badge live">Live Buses · Live Rail &amp; TfL Boards · Tube Delays · Alerts</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>All of Great Britain (11 regional areas: East Anglia, East Midlands, London, North East England, North West England, Scotland, South East England, South West England and Hampshire, Wales, West Midlands, Yorkshire and the Humber) plus Northern Ireland. Regional boundaries follow the Department for Transport's Bus Open Data Service regions (so Hampshire and the Isle of Wight are grouped with South West England, and Essex, Hertfordshire and Bedfordshire with South East England).</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Great Britain buses, trams &amp; metro:</strong> Regional schedules from the <a href="https://data.bus-data.dft.gov.uk/">Bus Open Data Service (BODS)</a>, published under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</li>
+                            <li><strong>Great Britain rail:</strong> Every National Rail train calling in each area is included using timetables from <a href="https://github.com/planarnetwork/gb-transit">gb-transit</a> (based on Rail Delivery Group rail schedules), styled with recognisable National Rail and Transport for London badges and line colours.</li>
+                            <li><strong>Route paths:</strong> Where UK bus timetables do not include road paths (including London buses), SPT fills in route geometry using <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> public transport routes (ODbL).</li>
+                            <li><strong>Northern Ireland:</strong> Translink timetables (Metro, Glider, Ulsterbus, Goldline and NI Railways) published by the <a href="https://www.transportforireland.ie/transitData/PT_Data.html">National Transport Authority</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</li>
+                        </ul>
+                    </dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Live buses across Great Britain:</strong> Live bus locations reported by operators through the Bus Open Data Service appear on the map across all 11 Great Britain areas, replacing timetable estimates whenever a fresh position matches an active bus trip. Live bus positions are also used to estimate delays for upcoming stops along the route.</li>
+                            <li><strong>Live National Rail departure boards (all Great Britain areas):</strong> Opening a National Rail station loads live departure times, cancellations and live platform numbers from Rail Data Marketplace.</li>
+                            <li><strong>London (Powered by <a href="https://tfl.gov.uk/info-for/open-data-users/">TfL Open Data</a>):</strong>
+                                <ul>
+                                    <li><em>Live stop departure boards</em> for London Underground (Tube), DLR, Overground, Elizabeth line, London Trams and London Buses, including live platform numbers on rail and Tube stations.</li>
+                                    <li><em>Live London Tube status on the map &amp; in trip planning:</em> Live TfL Tube arrival predictions adjust Tube train progress on the map, show delays in the vehicle panel and update route planning.</li>
+                                    <li><em>Line status alerts:</em> Active disruptions for the Tube, DLR, Overground, Elizabeth line and Trams appear in the Alerts tab.</li>
+                                </ul>
+                            </li>
+                            <li><strong>Northern Ireland:</strong> Uses scheduled timetables for departures, journey planning and estimated map positions.</li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- DE -->
+        <section class="country-doc" id="en-de">
+            <div class="country-header">
+                <span class="code">DE</span>
+                <h3>Germany</h3>
+                <div class="country-meta">
+                    <span class="badge">16 states</span>
+                    <span class="badge live">Live Delays (DELFI · VBB · KVV)</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>All 16 federal states, selected individually: Baden-Württemberg, Bavaria, Berlin, Brandenburg, Bremen, Hamburg, Hesse, Lower Saxony, Mecklenburg-Western Pomerania, North Rhine-Westphalia, Rhineland-Palatinate, Saarland, Saxony, Saxony-Anhalt, Schleswig-Holstein and Thuringia. Each state includes complete trips that stop within it.</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Timetables:</strong> National Germany transit timetable from DELFI via <a href="https://mobi.nrw/">mobi.nrw</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), organised by federal state.</li>
+                            <li><strong>Route paths:</strong> Because the national German timetable connects stops with straight lines only, SPT uses public transport route paths from <a href="https://www.nvbw.de/">NVBW</a> (in and around Baden-Württemberg) and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL) to draw routes along real roads and tracks, falling back to straight lines only where neither covers a section.</li>
+                        </ul>
+                    </dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Nationwide delay forecasts (all 16 states):</strong> Live delay forecasts from DELFI (via <a href="https://germany.motis-project.org/LICENSE.txt">MOTIS Germany</a>, CC BY-SA) adjust departure times and estimated vehicle positions on the map where available.</li>
+                            <li><strong>Berlin &amp; Brandenburg:</strong> Live delay and cancellation updates from VBB enrich Berlin and Brandenburg schedules across departures and the map.</li>
+                            <li><strong>Baden-Württemberg (Karlsruhe region):</strong> Live KVV updates (CC BY 4.0) provide real-time delays and cancellations in the Karlsruhe region.</li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- CH -->
+        <section class="country-doc" id="en-ch">
+            <div class="country-header">
+                <span class="code">CH</span>
+                <h3>Switzerland</h3>
+                <div class="country-meta">
+                    <span class="badge">26 cantons</span>
+                    <span class="badge live">Live Predictions Nationwide</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>All 26 cantons, selected individually. Each canton includes full journeys for trains, buses, trams and boats that call inside the canton (including stops beyond the cantonal border).</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Timetables:</strong> Official <a href="https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/">Swiss national public transport timetable</a> from opentransportdata.swiss (covering SBB, S-Bahn, regional rail, PostAuto, trams, city buses and boats), updated seamlessly across the annual December timetable change.</li>
+                            <li><strong>Zürich colours &amp; route paths:</strong> Enriched with official line colours and route shapes from <a href="https://data.stadt-zuerich.ch/dataset/vbz_fahrplandaten_gtfs">Stadt Zürich / ZVV</a>.</li>
+                            <li><strong>Rail paths:</strong> Selected rail corridors (such as IR75 between Zürich HB and Luzern via Cham) use <a href="https://data.sbb.ch/explore/dataset/linie-mit-polygon/">SBB Infrastructure track geometry</a> so trains follow the railway tracks accurately.</li>
+                        </ul>
+                    </dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Official Swiss live predictions (all 26 cantons):</strong> Live delay and cancellation updates from <a href="https://opentransportdata.swiss/">opentransportdata.swiss</a> update departure boards, journey planning and estimated vehicle positions on the map across every canton (positions remain estimates rather than live GPS).</li>
+                            <li><strong>Extra Zürich stop departures:</strong> When you open a stop in Zürich, SPT may also display live departure predictions from <a href="https://transport.opendata.ch/">transport.opendata.ch</a> (search.ch).</li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- AT -->
+        <section class="country-doc" id="en-at">
+            <div class="country-header">
+                <span class="code">AT</span>
+                <h3>Austria</h3>
+                <div class="country-meta">
+                    <span class="badge">7 regions</span>
+                    <span class="badge live">Vienna Boards · Styria Delays</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>Seven regional transport association areas covering all of Austria: Vienna region (VOR: Vienna, Lower Austria and Burgenland), Upper Austria (OÖVV and Linz AG), Salzburg (Salzburg Verkehr), Styria (Verbund Linie and Graz trams; ski lifts excluded), Carinthia (Kärntner Linien), Tyrol (VVT, IVB and Zillertalbahn; cable cars and some ski buses excluded) and Vorarlberg (VMOBIL). Every region includes ÖBB and other trains calling in the area.</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>Official regional and Austrian rail timetables from <a href="https://data.mobilitaetsverbuende.at/">Mobilitätsverbünde Österreich OG</a> (<em>Datenquelle: Mobilitätsverbünde Österreich OG – data.mobilitaetsverbuende.at</em>, used under its <a href="https://mobilitaetsverbuende.atlassian.net/wiki/spaces/DBP/pages/185237505/Terms+of+Use">Terms of Use</a>).</dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Vienna:</strong> Opening a Vienna stop loads live Wiener Linien departure times (<a href="https://www.wienerlinien.at/">Wiener Linien Open Data</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) for the U-Bahn, trams and buses.</li>
+                            <li><strong>Styria:</strong> Live delay updates from Verbund Linie adjust departure times and estimated vehicle positions on the map.</li>
+                            <li><strong>Carinthia, Salzburg, Tyrol, Upper Austria &amp; Vorarlberg:</strong> Scheduled timetables only — departures, route planning and estimated vehicle positions follow the official timetable.</li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- LU -->
+        <section class="country-doc" id="en-lu">
+            <div class="country-header">
+                <span class="code">LU</span>
+                <h3>Luxembourg</h3>
+                <div class="country-meta">
+                    <span class="badge">Nationwide</span>
+                    <span class="badge">Timetable</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>All trains, trams and buses across Luxembourg in a single download.</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>Official national public transport timetable published on Luxembourg's Open Data Portal (<a href="https://data.public.lu/fr/datasets/horaires-et-arrets-des-transport-publics-gtfs/">data.public.lu</a>, Open Data / CC0).</dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>Timetable only. Departures, journey planning and map vehicle positions are based on the official schedule.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- LI -->
+        <section class="country-doc" id="en-li">
+            <div class="country-header">
+                <span class="code">LI</span>
+                <h3>Liechtenstein</h3>
+                <div class="country-meta">
+                    <span class="badge">Nationwide</span>
+                    <span class="badge live">Live Predictions</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>All 11 municipalities, including LIEmobil buses and cross-border trains (such as the Feldkirch–Buchs railway), keeping full cross-border trips.</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>Derived from the official <a href="https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/">Swiss national public transport timetable</a> covering every trip stopping in Liechtenstein.</dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>Official Swiss live predictions from <a href="https://opentransportdata.swiss/">opentransportdata.swiss</a> update departure times and estimated vehicle positions on the map when available.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- DK -->
+        <section class="country-doc" id="en-dk">
+            <div class="country-header">
+                <span class="code">DK</span>
+                <h3>Denmark</h3>
+                <div class="country-meta">
+                    <span class="badge">Nationwide</span>
+                    <span class="badge">Timetable</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>Nationwide buses, trains, ferries and connections to the Copenhagen metro.</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>Official national timetable published by <a href="https://www.rejseplanen.info/">Rejseplanen / Rejsekort &amp; Rejseplan A/S</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>Timetable only. Departures, journey planning and estimated map positions follow the Rejseplanen schedule.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- EE -->
+        <section class="country-doc" id="en-ee">
+            <div class="country-header">
+                <span class="code">EE</span>
+                <h3>Estonia</h3>
+                <div class="country-meta">
+                    <span class="badge">Nationwide</span>
+                    <span class="badge live">Live Positions (Tallinn &amp; Elron) · Tallinn Boards</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>Nationwide coverage including Tallinn buses, trams and trolleybuses, Tartu buses, regional buses, Elron passenger trains and ferry crossings.</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>Unified national timetable from the <a href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed">Estonian Public Transport Register</a>.</dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Tallinn &amp; Elron live positions:</strong> Live locations from Tallinn Public Transport and Elron trains appear directly on the map, replacing timetable estimates while live reports are active.</li>
+                            <li><strong>Tallinn live departure boards:</strong> Opening a Tallinn stop loads live upcoming arrivals directly from Tallinn Public Transport. Other Estonian stops follow the timetable.</li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- FI -->
+        <section class="country-doc" id="en-fi">
+            <div class="country-header">
+                <span class="code">FI</span>
+                <h3>Finland</h3>
+                <div class="country-meta">
+                    <span class="badge">Nationwide</span>
+                    <span class="badge live">Live Positions (HSL · Föli · VR) · Live Delays (HSL · VR)</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>Nationwide coverage including Helsinki region (HSL) buses, trams, metro and commuter rail, VR national trains, Turku (Föli), regional buses and ferries. Some long-distance coach and heritage services are not included in the open timetable.</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>Combines the Fintraffic national timetable (via Transitous, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) with <a href="https://www.digitraffic.fi/en/railway-traffic/">VR / Fintraffic Digitraffic</a> passenger rail timetables (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Helsinki region (HSL):</strong> Live vehicle locations appear on the map for buses, trams, metro and commuter services, while live HSL delay and cancellation updates keep departure boards, vehicle details and journey planning up to date.</li>
+                            <li><strong>VR national rail:</strong> Live train locations and live delay updates from Digitraffic appear on the map, on station departure boards and in journey planning.</li>
+                            <li><strong>Turku (Föli):</strong> Live bus locations from Föli appear on the map in the Turku area.</li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- IE -->
+        <section class="country-doc" id="en-ie">
+            <div class="country-header">
+                <span class="code">IE</span>
+                <h3>Ireland</h3>
+                <div class="country-meta">
+                    <span class="badge">Republic of Ireland</span>
+                    <span class="badge live">Live Rail &amp; Luas Boards</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>Republic of Ireland: city and regional buses, Dublin's Luas trams (Red and Green lines) and Irish Rail (DART, Commuter and InterCity). Northern Ireland is covered under the <a href="#en-uk">United Kingdom</a>.</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>Official national timetable published by the <a href="https://www.transportforireland.ie/transitData/PT_Data.html">National Transport Authority (Transport for Ireland)</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Irish Rail &amp; Dublin Luas:</strong> Opening a railway station or Luas tram stop loads live departure times directly from Irish Rail and Luas forecasts.</li>
+                            <li><strong>Buses &amp; map positions:</strong> Follow the official timetable.</li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- NO -->
+        <section class="country-doc" id="en-no">
+            <div class="country-header">
+                <span class="code">NO</span>
+                <h3>Norway</h3>
+                <div class="country-meta">
+                    <span class="badge">Nationwide</span>
+                    <span class="badge live">Live Positions &amp; Delays Nationwide</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>Nationwide buses, trams, metro, trains and ferries across all Norwegian regions and operators.</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>Official national public transport timetable from <a href="https://developer.entur.no/">Entur</a>, published under the <a href="https://data.norge.no/nlod/en/2.0">Norwegian Licence for Open Government Data (NLOD 2.0)</a>.</dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>Live vehicle locations and delay forecasts from <a href="https://developer.entur.no/open-data/realtime">Entur Realtime</a> (NLOD 2.0) appear across Norway wherever operators report them, updating vehicles on the map as well as departure times and cancellations. When live data is missing for a service, SPT falls back to the timetable.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- SE -->
+        <section class="country-doc" id="en-se">
+            <div class="country-header">
+                <span class="code">SE</span>
+                <h3>Sweden</h3>
+                <div class="country-meta">
+                    <span class="badge">Nationwide</span>
+                    <span class="badge">Timetable</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>Nationwide city and regional buses, trains, trams, ferries and the Stockholm metro.</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>Official national timetable published by <a href="https://www.trafiklab.se/api/gtfs-datasets/gtfs-sverige-2/">Samtrafiken / Trafiklab</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>).</dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>Timetable only. Because the national timetable does not include road or track geometry for many routes, SPT estimates vehicle positions along straight lines between stops.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <h2>Maps, walking directions &amp; place search</h2>
+        <ul>
+            <li><strong>Map &amp; walking routes:</strong> Apple Maps displays the base map and calculates walking directions to and from stops.</li>
+            <li><strong>Place search:</strong> Google Places provides place and address suggestions when you search by name (see our <a href="privacy.html">Privacy Policy</a>).</li>
+            <li><strong>Automatic region detection ("Use my location"):</strong> Uses simplified public-domain boundaries from <a href="https://www.naturalearthdata.com/">Natural Earth</a> right on your device to pick the matching area.</li>
+        </ul>
+
+        <hr>
+        <p style="color: var(--secondary); font-size: 13px;">SPT is an independent app and is not affiliated with or endorsed by any transit operator, transport association or public authority listed on this page. All third-party datasets remain the property of their respective publishers under their stated open licences.</p>
+    </div>
+
+    <!-- Bulgarian -->
+    <div lang="bg" class="lang-content">
+        <h1>Източници на данни и информация на живо</h1>
+        <p class="lead">Откъде SPT получава разписанията, трасетата и данните на живо и как приложението ги използва във всяка от 13-те поддържани държави.</p>
+
+        <nav class="toc" aria-label="Бърз избор на държава">
+            <a href="#bg-how-it-works">Как SPT използва данните</a>
+            <a href="#bg-matrix">Накратко</a>
+            <a href="#bg-bg"><span class="code">BG</span> България</a>
+            <a href="#bg-uk"><span class="code">UK</span> Обединено кралство</a>
+            <a href="#bg-de"><span class="code">DE</span> Германия</a>
+            <a href="#bg-ch"><span class="code">CH</span> Швейцария</a>
+            <a href="#bg-at"><span class="code">AT</span> Австрия</a>
+            <a href="#bg-lu"><span class="code">LU</span> Люксембург</a>
+            <a href="#bg-li"><span class="code">LI</span> Лихтенщайн</a>
+            <a href="#bg-dk"><span class="code">DK</span> Дания</a>
+            <a href="#bg-ee"><span class="code">EE</span> Естония</a>
+            <a href="#bg-fi"><span class="code">FI</span> Финландия</a>
+            <a href="#bg-ie"><span class="code">IE</span> Ирландия</a>
+            <a href="#bg-no"><span class="code">NO</span> Норвегия</a>
+            <a href="#bg-se"><span class="code">SE</span> Швеция</a>
+        </nav>
+
+        <h2 id="bg-how-it-works">Как транспортните данни работят в SPT</h2>
+        <p>Всеки град или регион в SPT се базира на официални разписания за обществения транспорт, допълнени с данни на живо навсякъде, където транспортните оператори публикуват отворена информация в реално време.</p>
+
+        <div class="overview-grid">
+            <div class="overview-card">
+                <h3>1. Разписания на телефона ви</h3>
+                <p>Когато изберете град или регион, SPT изтегля разписанието му на устройството ви и го обновява редовно. На телефона се пази само текущо избраният район, а разглеждането на спирки, графиците и планирането на маршрути работят и без интернет.</p>
+            </div>
+            <div class="overview-card">
+                <h3>2. Трасета по картата</h3>
+                <p>Когато официалните разписания включват точните пътища и релсови трасета, SPT ги рисува по тях. В държави, където официалните данни нямат трасета (като Германия и голяма част от Обединеното кралство), SPT допълва маршрутите с данни от OpenStreetMap и регионални отворени източници, а прави линии се използват само където липсват данни.</p>
+            </div>
+            <div class="overview-card">
+                <h3>3. Позиции, закъснения и табла на живо</h3>
+                <p>Според това какво публикуват местните превозвачи, SPT показва реални позиции на превозните средства върху картата, отчита закъснения и отмени в тръгванията и маршрутите, зарежда табла на живо (включително номера на перони) при отваряне на спирка и показва известия за нарушения в движението.</p>
+            </div>
+            <div class="overview-card">
+                <h3>4. Прогнозни позиции и надеждно разписание</h3>
+                <p>Когато дадена мрежа не публикува позиции на живо, SPT изчислява къде се намират превозните средства по разписанието и наличните данни за закъснения. Данните на живо винаги се сверяват с графика за деня, а ако даден канал временно не е достъпен, приложението плавно преминава към разписанието.</p>
+            </div>
+        </div>
+
+        <h2 id="bg-matrix">Накратко</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Държава</th>
+                        <th>Покритие</th>
+                        <th>Превозни средства на картата</th>
+                        <th>Тръгвания и закъснения</th>
+                        <th>Известия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><a href="#bg-bg">България</a></td><td>5 града</td><td>Позиции на живо (наземен транспорт в София, Стара Загора, Благоевград); прогнозни със закъснения (Плевен, Ямбол); по разписание (метро София)</td><td>Закъснения на живо и в 5-те града</td><td>София</td></tr>
+                    <tr><td><a href="#bg-uk">Обединено кралство</a></td><td>12 региона</td><td>Автобуси на живо във Великобритания; Tube със закъснения на живо в Лондон; по разписание за влакове и Северна Ирландия</td><td>Табла на National Rail във Великобритания (с перони), табла на TfL в Лондон, закъснения на автобуси във Великобритания; по разписание в Сев. Ирландия</td><td>Лондон (TfL)</td></tr>
+                    <tr><td><a href="#bg-de">Германия</a></td><td>16 провинции</td><td>Прогнозни позиции със закъснения (DELFI в цялата страна, VBB в Берлин и Бранденбург, KVV в Баден-Вюртемберг)</td><td>Закъснения на живо, където са налични (DELFI, VBB, KVV)</td><td>—</td></tr>
+                    <tr><td><a href="#bg-ch">Швейцария</a></td><td>26 кантона</td><td>Прогнозни позиции със закъснения в цялата страна</td><td>Прогнози на живо в цялата страна, плюс допълнителни прогнози за спирки в Цюрих</td><td>—</td></tr>
+                    <tr><td><a href="#bg-at">Австрия</a></td><td>7 региона</td><td>Прогнозни позиции със закъснения в Щирия; по разписание в останалите</td><td>Табла на живо във Виена (Wiener Linien); закъснения на живо в Щирия; по разписание в останалите</td><td>—</td></tr>
+                    <tr><td><a href="#bg-lu">Люксембург</a></td><td>Цялата страна</td><td>По разписание</td><td>По разписание</td><td>—</td></tr>
+                    <tr><td><a href="#bg-li">Лихтенщайн</a></td><td>Цялата страна</td><td>Прогнозни позиции със закъснения</td><td>Прогнози на живо</td><td>—</td></tr>
+                    <tr><td><a href="#bg-dk">Дания</a></td><td>Цялата страна</td><td>По разписание</td><td>По разписание</td><td>—</td></tr>
+                    <tr><td><a href="#bg-ee">Естония</a></td><td>Цялата страна</td><td>Позиции на живо (Талин и влакове Elron); по разписание в останалите</td><td>Табла на живо в Талин; по разписание в останалите</td><td>—</td></tr>
+                    <tr><td><a href="#bg-fi">Финландия</a></td><td>Цялата страна</td><td>Позиции на живо (Хелзинки HSL, Турку Föli, влакове VR); по разписание в останалите</td><td>Закъснения и отмени на живо (Хелзинки HSL и влакове VR); по разписание в останалите</td><td>—</td></tr>
+                    <tr><td><a href="#bg-ie">Ирландия</a></td><td>Република Ирландия</td><td>По разписание</td><td>Табла на живо за Irish Rail и Luas в Дъблин; по разписание за автобуси</td><td>—</td></tr>
+                    <tr><td><a href="#bg-no">Норвегия</a></td><td>Цялата страна</td><td>Позиции на живо и прогнозни позиции със закъснения в цялата страна</td><td>Прогнози за закъснения в цялата страна</td><td>—</td></tr>
+                    <tr><td><a href="#bg-se">Швеция</a></td><td>Цялата страна</td><td>По разписание (прави линии между спирките)</td><td>По разписание</td><td>—</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Източници по държави</h2>
+
+        <!-- BG -->
+        <section class="country-doc" id="bg-bg">
+            <div class="country-header">
+                <span class="code">BG</span>
+                <h3>България</h3>
+                <div class="country-meta">
+                    <span class="badge">5 града</span>
+                    <span class="badge live">Позиции на живо · Закъснения · Известия</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>София, Благоевград, Плевен, Стара Загора и Ямбол (всеки град се избира отделно).</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>София:</strong> Официални данни от <a href="https://gtfs.sofiatraffic.bg/api/v1/static">Sofia Traffic</a> (Център за градска мобилност) за автобуси, трамваи, тролейбуси и метро, с официални цветове и трасета.</li>
+                            <li><strong>Стара Загора и Благоевград:</strong> Официални общински разписания от Националната точка за достъп (<a href="https://sipbg.gov.bg/bgnap/portal/en/catalog">sipbg.gov.bg</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</li>
+                            <li><strong>Плевен:</strong> Разписание за градския транспорт, регистрирано в <a href="https://mobilitydatabase.org/feeds/gtfs/mdb-2119">Mobility Database</a> (хоствано на external.gtfs.ro).</li>
+                            <li><strong>Ямбол:</strong> Разписание, публикувано от <a href="https://gtfs.livetransport.eu/">LiveTransport</a>.</li>
+                        </ul>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>София:</strong> Реалните позиции на автобуси, трамваи и тролейбуси от Sofia Traffic се показват директно на картата. Закъсненията и отмените обновяват таблата за заминавания и планирането на маршрути, а официалните съобщения и планираните промени се показват в раздела с известия. Софийското метро не публикува позиции на живо и следва разписанието.</li>
+                            <li><strong>Стара Загора и Благоевград:</strong> Данните на живо от Националната точка за достъп показват превозните средства в реално време на картата и обновяват предстоящите тръгвания.</li>
+                            <li><strong>Плевен и Ямбол:</strong> Актуалните данни за закъсненията обновяват часовете на тръгване и коригират прогнозните позиции по маршрута.</li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- UK -->
+        <section class="country-doc" id="bg-uk">
+            <div class="country-header">
+                <span class="code">UK</span>
+                <h3>Обединено кралство</h3>
+                <div class="country-meta">
+                    <span class="badge">12 региона</span>
+                    <span class="badge live">Автобуси на живо · Табла National Rail и TfL · Закъснения Tube · Известия</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>Цяла Великобритания (11 региона: Източна Англия, Източен Мидландс, Лондон, Североизточна Англия, Северозападна Англия, Шотландия, Югоизточна Англия, Югозападна Англия и Хемпшър, Уелс, Западен Мидландс, Йоркшър и Хъмбър) плюс Северна Ирландия. Регионалните граници следват разделението на Bus Open Data Service (така Хемпшър и остров Уайт са в Югозападна Англия, а Есекс, Хартфордшър и Бедфордшър — в Югоизточна Англия).</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Автобуси, трамваи и метро във Великобритания:</strong> Регионални разписания от <a href="https://data.bus-data.dft.gov.uk/">Bus Open Data Service (BODS)</a> под лиценз <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</li>
+                            <li><strong>Влакове във Великобритания:</strong> Всички влакове на National Rail със спирки в дадения регион са включени чрез разписанията от <a href="https://github.com/planarnetwork/gb-transit">gb-transit</a> (базирани на графиците на Rail Delivery Group), с разпознаваемите емблеми и цветове на National Rail и Transport for London.</li>
+                            <li><strong>Трасета на маршрутите:</strong> Там, където британските автобусни разписания не включват пътни трасета (включително лондонските автобуси), SPT допълва маршрутите с данни от <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL).</li>
+                            <li><strong>Северна Ирландия:</strong> Разписания на Translink (Metro, Glider, Ulsterbus, Goldline и NI Railways), публикувани от <a href="https://www.transportforireland.ie/transitData/PT_Data.html">National Transport Authority</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</li>
+                        </ul>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Автобуси на живо във Великобритания:</strong> Позициите на автобусите, подавани от операторите чрез Bus Open Data Service, се показват на картата във всички 11 региона на Великобритания и се използват и за прогнозиране на закъсненията за следващите спирки по маршрута.</li>
+                            <li><strong>Табла на National Rail на живо (всички региони на Великобритания):</strong> При отваряне на жп гара приложението зарежда часове на живо, отмени и номера на перони от Rail Data Marketplace.</li>
+                            <li><strong>Лондон (с данни от <a href="https://tfl.gov.uk/info-for/open-data-users/">TfL Open Data</a>):</strong>
+                                <ul>
+                                    <li><em>Табла за заминавания на живо</em> за London Underground (Tube), DLR, Overground, Elizabeth line, трамваи и автобуси, включително перони на живо за влаковете и Tube.</li>
+                                    <li><em>Влакове в Tube на живо:</em> Прогнозите за пристигания от TfL коригират движението на влаковете в Tube по картата, показват закъсненията в детайлите на превозното средство и обновяват планирането на маршрути.</li>
+                                    <li><em>Известия за статуса на линиите:</em> Активните нарушения за Tube, DLR, Overground, Elizabeth line и трамваите се показват в раздела с известия.</li>
+                                </ul>
+                            </li>
+                            <li><strong>Северна Ирландия:</strong> Използва официалните разписания за тръгвания, планиране на маршрути и прогнозни позиции на картата.</li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- DE -->
+        <section class="country-doc" id="bg-de">
+            <div class="country-header">
+                <span class="code">DE</span>
+                <h3>Германия</h3>
+                <div class="country-meta">
+                    <span class="badge">16 провинции</span>
+                    <span class="badge live">Закъснения на живо (DELFI · VBB · KVV)</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>Всички 16 федерални провинции, избирани поотделно: Баден-Вюртемберг, Бавария, Берлин, Бранденбург, Бремен, Хамбург, Хесен, Долна Саксония, Мекленбург-Предна Померания, Северен Рейн-Вестфалия, Рейнланд-Пфалц, Саарланд, Саксония, Саксония-Анхалт, Шлезвиг-Холщайн и Тюрингия. Всяка провинция включва целите курсове със спирка в нея.</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Разписания:</strong> Националното разписание на Германия от DELFI чрез <a href="https://mobi.nrw/">mobi.nrw</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), разделено по провинции.</li>
+                            <li><strong>Трасета на маршрутите:</strong> Тъй като националното разписание свързва спирките само с прави линии, SPT използва трасета от <a href="https://www.nvbw.de/">NVBW</a> (в и около Баден-Вюртемберг) и <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL), за да показва маршрутите по реалните пътища и релси, като оставя прави линии само където липсват данни.</li>
+                        </ul>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Национални прогнози (всички 16 провинции):</strong> Прогнозите за закъснения от DELFI (чрез <a href="https://germany.motis-project.org/LICENSE.txt">MOTIS Germany</a>, CC BY-SA) коригират часовете на тръгване и прогнозните позиции на картата, когато са налични.</li>
+                            <li><strong>Берлин и Бранденбург:</strong> Актуализации на живо за закъснения и отмени от VBB обогатяват тръгванията и картата.</li>
+                            <li><strong>Баден-Вюртемберг (районът на Карлсруе):</strong> Данни на живо от KVV (CC BY 4.0) показват закъснения и отмени в региона.</li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- CH -->
+        <section class="country-doc" id="bg-ch">
+            <div class="country-header">
+                <span class="code">CH</span>
+                <h3>Швейцария</h3>
+                <div class="country-meta">
+                    <span class="badge">26 кантона</span>
+                    <span class="badge live">Прогнози на живо в цялата страна</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>Всички 26 кантона, избирани поотделно. Всеки кантон включва целите курсове на влакове, автобуси, трамваи и кораби, които спират в него (включително спирките извън границите на кантона).</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Разписания:</strong> Официалното <a href="https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/">швейцарско национално разписание</a> от opentransportdata.swiss (включително SBB, S-Bahn, регионални влакове, PostAuto, трамваи, градски автобуси и кораби), с плавно обновяване при годишната смяна на графика през декември.</li>
+                            <li><strong>Цветове и трасета за Цюрих:</strong> Допълнени с официалните цветове и трасета от <a href="https://data.stadt-zuerich.ch/dataset/vbz_fahrplandaten_gtfs">Stadt Zürich / ZVV</a>.</li>
+                            <li><strong>Железопътни трасета:</strong> Избрани жп коридори (като IR75 между Цюрих и Люцерн през Хам) използват <a href="https://data.sbb.ch/explore/dataset/linie-mit-polygon/">трасета от SBB Infrastructure</a>, за да следват точно релсите.</li>
+                        </ul>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Официални швейцарски прогнози (всички 26 кантона):</strong> Данните за закъснения и отмени от <a href="https://opentransportdata.swiss/">opentransportdata.swiss</a> обновяват таблата за заминавания, планирането на маршрути и прогнозните позиции на картата (позициите са прогнозни, а не GPS на живо).</li>
+                            <li><strong>Допълнителни тръгвания в Цюрих:</strong> Когато отворите спирка в Цюрих, SPT може да покаже и допълнителни прогнози от <a href="https://transport.opendata.ch/">transport.opendata.ch</a> (search.ch).</li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- AT -->
+        <section class="country-doc" id="bg-at">
+            <div class="country-header">
+                <span class="code">AT</span>
+                <h3>Австрия</h3>
+                <div class="country-meta">
+                    <span class="badge">7 региона</span>
+                    <span class="badge live">Табла във Виена · Закъснения в Щирия</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>Седем регионални транспортни зони, покриващи цяла Австрия: Виенски регион (VOR: Виена, Долна Австрия и Бургенланд), Горна Австрия (OÖVV и Linz AG), Залцбург (Salzburg Verkehr), Щирия (Verbund Linie и трамваите в Грац; без ски лифтове), Каринтия (Kärntner Linien), Тирол (VVT, IVB и Zillertalbahn; без кабинкови лифтове и някои ски автобуси) и Форарлберг (VMOBIL). Всеки регион включва влаковете на ÖBB и други превозвачи със спирки в него.</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>Официални регионални и железопътни разписания от <a href="https://data.mobilitaetsverbuende.at/">Mobilitätsverbünde Österreich OG</a> (<em>Datenquelle: Mobilitätsverbünde Österreich OG – data.mobilitaetsverbuende.at</em>, съгласно техните <a href="https://mobilitaetsverbuende.atlassian.net/wiki/spaces/DBP/pages/185237505/Terms+of+Use">условия за ползване</a>).</dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Виена:</strong> При отваряне на спирка във Виена се показват часове на живо от <a href="https://www.wienerlinien.at/">Wiener Linien Open Data</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) за U-Bahn, трамваи и автобуси.</li>
+                            <li><strong>Щирия:</strong> Актуалните данни за закъсненията от Verbund Linie обновяват часовете на тръгване и прогнозните позиции на картата.</li>
+                            <li><strong>Каринтия, Залцбург, Тирол, Горна Австрия и Форарлберг:</strong> Само по разписание — тръгванията, маршрутите и прогнозните позиции следват официалния график.</li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- LU -->
+        <section class="country-doc" id="bg-lu">
+            <div class="country-header">
+                <span class="code">LU</span>
+                <h3>Люксембург</h3>
+                <div class="country-meta">
+                    <span class="badge">Цялата страна</span>
+                    <span class="badge">По разписание</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>Всички влакове, трамваи и автобуси в Люксембург в един пакет.</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>Официалното национално разписание от портала за отворени данни на Люксембург (<a href="https://data.public.lu/fr/datasets/horaires-et-arrets-des-transport-publics-gtfs/">data.public.lu</a>, Open Data / CC0).</dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>Само по разписание. Тръгванията, планирането на маршрути и позициите на картата се изчисляват по официалния график.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- LI -->
+        <section class="country-doc" id="bg-li">
+            <div class="country-header">
+                <span class="code">LI</span>
+                <h3>Лихтенщайн</h3>
+                <div class="country-meta">
+                    <span class="badge">Цялата страна</span>
+                    <span class="badge live">Прогнози на живо</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>Всички 11 общини, включително автобусите на LIEmobil и трансграничните влакове (напр. линията Фелдкирх–Бухс) с целите им маршрути.</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>Извлечено от официалното <a href="https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/">швейцарско национално разписание</a> за всички курсове, които спират в Лихтенщайн.</dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>Официалните швейцарски прогнози на живо от <a href="https://opentransportdata.swiss/">opentransportdata.swiss</a> обновяват тръгванията и прогнозните позиции на картата, когато са налични.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- DK -->
+        <section class="country-doc" id="bg-dk">
+            <div class="country-header">
+                <span class="code">DK</span>
+                <h3>Дания</h3>
+                <div class="country-meta">
+                    <span class="badge">Цялата страна</span>
+                    <span class="badge">По разписание</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>Автобуси, влакове, фериботи и връзки с метрото в Копенхаген в цялата страна.</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>Официалното национално разписание от <a href="https://www.rejseplanen.info/">Rejseplanen / Rejsekort &amp; Rejseplan A/S</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>Само по разписание. Тръгванията, планирането на маршрути и прогнозните позиции следват графика на Rejseplanen.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- EE -->
+        <section class="country-doc" id="bg-ee">
+            <div class="country-header">
+                <span class="code">EE</span>
+                <h3>Естония</h3>
+                <div class="country-meta">
+                    <span class="badge">Цялата страна</span>
+                    <span class="badge live">Позиции на живо (Талин и Elron) · Табла Талин</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>Цялата страна, включително автобусите, трамваите и тролейбусите в Талин, автобусите в Тарту, регионалните автобуси, влаковете Elron и фериботите.</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>Единно национално разписание от <a href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed">Естонския регистър на обществения транспорт</a>.</dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Позиции на живо в Талин и за влаковете Elron:</strong> Реалните позиции на градския транспорт в Талин и влаковете Elron се показват директно на картата.</li>
+                            <li><strong>Табла на живо в Талин:</strong> При отваряне на спирка в Талин се зареждат актуалните пристигания директно от градския транспорт на Талин. Останалите спирки в страната са по разписание.</li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- FI -->
+        <section class="country-doc" id="bg-fi">
+            <div class="country-header">
+                <span class="code">FI</span>
+                <h3>Финландия</h3>
+                <div class="country-meta">
+                    <span class="badge">Цялата страна</span>
+                    <span class="badge live">Позиции на живо (HSL · Föli · VR) · Закъснения (HSL · VR)</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>Цялата страна, включително автобусите, трамваите, метрото и крайградските влакове в Хелзинки (HSL), националните влакове на VR, Турку (Föli), регионални автобуси и фериботи. Някои междуградски автобусни и туристически линии не присъстват в отворените разписания.</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>Обединява националното разписание на Fintraffic (чрез Transitous, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) с железопътните разписания на <a href="https://www.digitraffic.fi/en/railway-traffic/">VR / Fintraffic Digitraffic</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Районът на Хелзинки (HSL):</strong> Реални позиции на живо се показват на картата за автобуси, трамваи, метро и крайградски влакове, а актуалните данни за закъснения и отмени обновяват таблата, детайлите за превозните средства и планирането на маршрути.</li>
+                            <li><strong>Национални влакове VR:</strong> Позиции на влаковете и закъснения на живо от Digitraffic се показват на картата, на гаровите табла и при планиране на маршрути.</li>
+                            <li><strong>Турку (Föli):</strong> Реални позиции на автобусите от Föli се показват на картата в района на Турку.</li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- IE -->
+        <section class="country-doc" id="bg-ie">
+            <div class="country-header">
+                <span class="code">IE</span>
+                <h3>Ирландия</h3>
+                <div class="country-meta">
+                    <span class="badge">Република Ирландия</span>
+                    <span class="badge live">Табла на живо за влакове и Luas</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>Република Ирландия: градски и регионални автобуси, трамваите Luas в Дъблин (Червена и Зелена линия) и влаковете на Irish Rail (DART, Commuter и InterCity). Северна Ирландия е включена в <a href="#bg-uk">Обединеното кралство</a>.</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>Официалното национално разписание от <a href="https://www.transportforireland.ie/transitData/PT_Data.html">National Transport Authority (Transport for Ireland)</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>
+                        <ul>
+                            <li><strong>Irish Rail и Dublin Luas:</strong> При отваряне на жп гара или спирка на Luas се зареждат часове на живо директно от прогнозите на Irish Rail и Luas.</li>
+                            <li><strong>Автобуси и позиции на картата:</strong> Следват официалното разписание.</li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- NO -->
+        <section class="country-doc" id="bg-no">
+            <div class="country-header">
+                <span class="code">NO</span>
+                <h3>Норвегия</h3>
+                <div class="country-meta">
+                    <span class="badge">Цялата страна</span>
+                    <span class="badge live">Позиции и закъснения на живо в цялата страна</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>Автобуси, трамваи, метро, влакове и фериботи във всички региони на Норвегия.</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>Официалното национално разписание от <a href="https://developer.entur.no/">Entur</a>, публикувано под <a href="https://data.norge.no/nlod/en/2.0">Норвежкия лиценз за отворени данни (NLOD 2.0)</a>.</dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>Позициите на живо и прогнозите за закъснения от <a href="https://developer.entur.no/open-data/realtime">Entur Realtime</a> (NLOD 2.0) обновяват превозните средства по картата, часовете на тръгване и отмените в цяла Норвегия навсякъде, където превозвачите ги подават. При липса на данни на живо приложението използва разписанието.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- SE -->
+        <section class="country-doc" id="bg-se">
+            <div class="country-header">
+                <span class="code">SE</span>
+                <h3>Швеция</h3>
+                <div class="country-meta">
+                    <span class="badge">Цялата страна</span>
+                    <span class="badge">По разписание</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>Градски и регионални автобуси, влакове, трамваи, фериботи и метрото в Стокхолм в цялата страна.</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>Официалното национално разписание от <a href="https://www.trafiklab.se/api/gtfs-datasets/gtfs-sverige-2/">Samtrafiken / Trafiklab</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>).</dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>Само по разписание. Тъй като националното разписание не включва пътна или релсова геометрия за много линии, SPT изчислява позициите по права линия между спирките.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <h2>Карта, пешеходни маршрути и търсене на места</h2>
+        <ul>
+            <li><strong>Карта и пешеходни маршрути:</strong> Apple Maps показва основната карта и изчислява пешеходните маршрути до и от спирките.</li>
+            <li><strong>Търсене на места:</strong> Google Places предоставя предложения за места и адреси при търсене по име (вижте нашата <a href="privacy.html">Политика за поверителност</a>).</li>
+            <li><strong>Автоматичен избор на регион („Използвай местоположението ми“):</strong> Използва опростени публични граници от <a href="https://www.naturalearthdata.com/">Natural Earth</a> директно на устройството ви, за да определи подходящия район.</li>
+        </ul>
+
+        <hr>
+        <p style="color: var(--secondary); font-size: 13px;">SPT е независимо приложение и не е свързано с или одобрено от никой транспортен оператор, сдружение или институция, споменати на тази страница. Всички данни на трети страни остават собственост на съответните им издатели съгласно посочените отворени лицензи.</p>
+    </div>
+
+</div>
+
+<script>
+    function setLang(lang) {
+        document.querySelectorAll('.lang-content').forEach(el => el.classList.remove('show'));
+        document.querySelector(`.lang-content[lang="${lang}"]`).classList.add('show');
+        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+        document.getElementById('btn-bg').classList.toggle('active', lang === 'bg');
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-en]').forEach(el => {
+            el.textContent = el.dataset[lang];
+        });
+        localStorage.setItem('lang', lang);
+    }
+
+    const saved = localStorage.getItem('lang');
+    if (saved === 'bg') setLang('bg');
+
+    // Hamburger menu toggle
+    (function() {
+        const btn = document.getElementById('menuBtn');
+        const dropdown = document.getElementById('headerDropdown');
+        if (!btn || !dropdown) return;
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            this.classList.toggle('open');
+            dropdown.classList.toggle('open');
+        });
+        dropdown.querySelectorAll('.site-nav a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                btn.classList.remove('open');
+                dropdown.classList.remove('open');
+            });
+        });
+        document.addEventListener('click', function(e) {
+            if (!btn.contains(e.target) && !dropdown.contains(e.target)) {
+                btn.classList.remove('open');
+                dropdown.classList.remove('open');
+            }
+        });
+    })();
+</script>
+</body>
+</html>

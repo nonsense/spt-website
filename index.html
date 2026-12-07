@@ -284,6 +284,15 @@
         .region em { color: var(--secondary); font-size: .84rem; font-style: normal; margin-left: auto; }
         .region ul { display: flex; list-style: none; flex-wrap: wrap; gap: 6px; margin: 12px 0 20px; }
         .region li { background: var(--bg2); border-radius: 8px; padding: 5px 10px; font-size: .88rem; }
+        .coverage-docs-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--link);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .coverage-docs-link:hover { text-decoration: underline; }
 
         /* ── Screenshots ── */
         .screenshots {
@@ -564,6 +573,7 @@
     <div class="header-dropdown" id="headerDropdown">
         <nav class="site-nav">
             <a href="index.html" aria-current="page" data-en="Home" data-bg="Начало">Home</a>
+            <a href="data-sources.html" data-en="Data Sources" data-bg="Данни">Data Sources</a>
             <a href="support.html" data-en="Support" data-bg="Поддръжка">Support</a>
             <a href="privacy.html" data-en="Privacy" data-bg="Поверителност">Privacy</a>
         </nav>
@@ -743,6 +753,7 @@
     <details class="region"><summary><b class="code" aria-hidden="true">SE</b><strong data-en="Sweden" data-bg="Швеция">Sweden</strong><em data-en="Nationwide" data-bg="Цялата страна">Nationwide</em></summary>
         <p data-en="Timetables cover city and regional buses, trains, trams, ferries and the Stockholm metro. The map estimates vehicle positions on straight lines between stops, not along the exact road or track." data-bg="Разписанията включват градски и регионални автобуси, влакове, трамваи, фериботи и метрото в Стокхолм. Картата изчислява позициите по права линия между спирките, а не по точното трасе на пътя или релсите.">Timetables cover city and regional buses, trains, trams, ferries and the Stockholm metro. The map estimates vehicle positions on straight lines between stops, not along the exact road or track.</p>
     </details>
+    <a class="coverage-docs-link" href="data-sources.html" data-en="See where our transit data comes from in each country →" data-bg="Вижте откъде идват транспортните данни за всяка държава →">See where our transit data comes from in each country →</a>
 </div></section>
 
 <!-- Screenshots -->
@@ -772,6 +783,7 @@
 <!-- Footer -->
 <footer>
     <div class="footer-links">
+        <a href="data-sources.html" data-en="Data Sources" data-bg="Данни">Data Sources</a>
         <a href="privacy.html" data-en="Privacy Policy" data-bg="Политика за поверителност">Privacy Policy</a>
         <a href="support.html" data-en="Support" data-bg="Поддръжка">Support</a>
     </div>
