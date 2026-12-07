@@ -255,7 +255,7 @@
         <p>Help and frequently asked questions for SPT — Simple Public Transit, the iOS app for public transport timetables and journey planning.</p>
 
         <h2>About the app</h2>
-        <p>See the <a href="index.html#coverage">complete country and region list</a>. In Bulgaria, the map shows live surface vehicles in Sofia and live positions in Stara Zagora and Blagoevgrad. The Sofia metro follows the timetable. Pleven and Yambol use reported delays to estimate positions. All Swiss cantons and Liechtenstein use official predictions for departures and estimated positions when available. In Germany, forecasts can adjust map estimates. In Trøndelag, Norway, the map uses AtB vehicle positions, then delay forecasts, then the timetable. The other areas use timetable estimates.</p>
+        <p>See the <a href="index.html#coverage">complete country and region list</a>. SPT supports live vehicle positions, live delay updates, or live stop departure boards on selected networks across Bulgaria, the United Kingdom, Switzerland, Liechtenstein, Germany, Austria (Vienna and Styria), Norway, Finland, Estonia and Ireland. Where live data is unavailable — including Northern Ireland, Denmark, Luxembourg, Sweden and the other Austrian regions — departures and map positions follow the timetable.</p>
         <p>Schedule data is stored on your device so route browsing and stop lookups work offline after download.</p>
 
         <h2>FAQ</h2>
@@ -264,7 +264,10 @@
             <dd>For Sofia, the app uses Sofia Traffic's public GTFS data at <code>gtfs.sofiatraffic.bg</code>, published by the Sofia Urban Mobility Centre. Static GTFS data provides stops, routes, trips, and timetables; GTFS Realtime feeds provide live vehicle positions and trip updates used for the map, departures, and delay information. SPT is an independent app, so if the official feeds are delayed or incomplete, the app may reflect that.</dd>
 
             <dt>How do I download another area?</dt>
-            <dd>Open Settings (the gear on the Sofia map). Choose a country, then a city or region. Only the selected area downloads. “Use my location” can pick the area for you. Swiss packs include complete trips that call in the canton, not every connecting line outside it.</dd>
+            <dd>Open Settings (the gear on the map). Choose a country, then a city or region. Only the selected area downloads. “Use my location” can pick the area for you. Swiss packs include complete trips that call in the canton, not every connecting line outside it.</dd>
+
+            <dt>Where does United Kingdom data come from, and what is live?</dt>
+            <dd>Great Britain areas use bus, tram and metro timetables from the <a href="https://data.bus-data.dft.gov.uk/">Bus Open Data Service</a> (Open Government Licence v3.0), National Rail timetables via <a href="https://github.com/planarnetwork/gb-transit">gb-transit</a>, and OpenStreetMap route paths where timetables lack geometry. Live bus positions come from BODS, and live National Rail station departure boards with platform numbers come from Rail Data Marketplace (OpenLDBWS). In London, live Tube delays, live stop departure boards and line status alerts are powered by <a href="https://tfl.gov.uk/info-for/open-data-users/">TfL Open Data</a>. Northern Ireland uses Translink timetables published by the National Transport Authority (timetable only).</dd>
 
             <dt>Does IR75 cross Lake Zug?</dt>
             <dd>No. Between Zug and Rotkreuz the railway passes Cham. For matching IR75 trips between Zürich HB and Ebikon or Luzern, SPT now uses <a href="https://data.sbb.ch/explore/dataset/linie-mit-polygon/">SBB Infrastructure track geometry</a>. Cham is not an extra passenger stop. Trips without verified geometry can still appear as straight lines between stops.</dd>
@@ -291,7 +294,7 @@
             <dd>In Sofia, realtime updates can arrive late, so a vehicle that has passed a stop may still appear briefly. Zürich and Tyrol positions are estimates and can differ from a vehicle's actual progress, especially in Tyrol, where there is no live data.</dd>
 
             <dt>Why do some departures say "Scheduled" and others show live times?</dt>
-            <dd>Sofia and Zürich show live departure times where realtime updates are available. "Scheduled" means the time comes from the timetable, as it always does in Tyrol. In Zürich and Tyrol, vehicles on the map are estimates, not live tracking.</dd>
+            <dd>Networks with live feeds — such as Sofia, Great Britain (London TfL, National Rail and BODS buses), Switzerland, Liechtenstein, Germany, Vienna, Styria, Norway, Finland, Tallinn and Ireland (rail and Luas) — show live departure times when updates are available. "Scheduled" means the time comes from the timetable.</dd>
 
             <dt>Can I use the app without granting location access?</dt>
             <dd>Yes. Location access is only used to sort nearby stops and show walking distances. All other features work without it.</dd>
@@ -305,7 +308,7 @@
         <p>Please include: what you were doing, what you expected to happen, what actually happened, and if possible a screenshot.</p>
 
         <hr>
-        <p style="color: var(--secondary); font-size: 13px;">SPT is an independent app and is not affiliated with or endorsed by Sofia Urban Mobility Centre, Sofia Municipality, Sofia Traffic, ZVV, VBZ, VVT, IVB, ÖBB or Mobilitätsverbünde Österreich.</p>
+        <p style="color: var(--secondary); font-size: 13px;">SPT is an independent app and is not affiliated with or endorsed by Sofia Urban Mobility Centre, Sofia Municipality, Sofia Traffic, ZVV, VBZ, VVT, IVB, ÖBB, Mobilitätsverbünde Österreich, Transport for London, National Rail, Translink, or any other transit operator or authority.</p>
     </div>
 
     <!-- Bulgarian -->
@@ -314,7 +317,7 @@
         <p>Помощ и често задавани въпроси за SPT — Simple Public Transit, приложението за iOS за разписания и планиране на пътувания с обществен транспорт.</p>
 
         <h2>За приложението</h2>
-        <p>Вижте <a href="index.html#coverage">всички държави и райони</a>. В България картата показва на живо наземния транспорт в София и превозните средства в Стара Загора и Благоевград. Софийското метро е по разписание. В Плевен и Ямбол позициите се изчисляват с помощта на данни за закъсненията. Във всички швейцарски кантони и в Лихтенщайн тръгванията и прогнозните позиции отчитат официалните прогнози на живо, когато са налични. В Германия прогнозите могат да коригират позициите на картата. В Трьонделаг, Норвегия, картата използва позиции от AtB, а ако няма такива — прогнози за закъснения или разписанието. В останалите райони позициите са по разписание.</p>
+        <p>Вижте <a href="index.html#coverage">всички държави и райони</a>. SPT поддържа позиции на превозните средства на живо, актуални данни за закъснения или табла за заминавания на живо в избрани мрежи в България, Обединеното кралство, Швейцария, Лихтенщайн, Германия, Австрия (Виена и Щирия), Норвегия, Финландия, Естония и Ирландия. Където няма данни на живо — включително Северна Ирландия, Дания, Люксембург, Швеция и останалите австрийски региони — тръгванията и позициите на картата са по разписание.</p>
         <p>Разписанията се съхраняват на устройството, така че след изтеглянето им можете да разглеждате линии и спирки офлайн.</p>
 
         <h2>Често задавани въпроси</h2>
@@ -323,7 +326,10 @@
             <dd>За София приложението използва публичните GTFS данни на Sofia Traffic на адрес <code>gtfs.sofiatraffic.bg</code>, публикувани от Центъра за градска мобилност. Статичните GTFS данни предоставят спирки, линии, курсове и разписания; GTFS Realtime каналите предоставят позиции на превозните средства и актуализации на курсовете, които се използват за картата, тръгванията и информацията за закъснения. SPT е независимо приложение, затова ако официалните канали закъсняват или са непълни, това може да се отрази и в приложението.</dd>
 
             <dt>Как да изтегля друг регион?</dt>
-            <dd>Отворете Настройки (зъбното колело на картата на София). Изберете държава, след това град или регион. Изтегля се само избраният регион. Можете да го изберете и чрез местоположението си. Швейцарското разписание включва целите курсове със спирка в кантона, но не и всички прекачвания извън него.</dd>
+            <dd>Отворете Настройки (зъбното колело на картата). Изберете държава, след това град или регион. Изтегля се само избраният регион. Можете да го изберете и чрез местоположението си. Швейцарското разписание включва целите курсове със спирка в кантона, но не и всички прекачвания извън него.</dd>
+
+            <dt>Откъде идват данните за Обединеното кралство и какво е на живо?</dt>
+            <dd>Регионите във Великобритания използват разписания за автобуси, трамваи и метро от <a href="https://data.bus-data.dft.gov.uk/">Bus Open Data Service</a> (Open Government Licence v3.0), разписания на National Rail чрез <a href="https://github.com/planarnetwork/gb-transit">gb-transit</a> и трасета от OpenStreetMap там, където липсва геометрия. Позициите на автобусите на живо идват от BODS, а таблата за заминавания на National Rail на живо с номера на перони — от Rail Data Marketplace (OpenLDBWS). В Лондон закъсненията на живо за Tube, таблата за заминавания и известията за статуса на линиите са предоставени от <a href="https://tfl.gov.uk/info-for/open-data-users/">TfL Open Data</a>. Северна Ирландия използва разписанията на Translink, публикувани от National Transport Authority (само по разписание).</dd>
 
             <dt>Пресича ли IR75 езерото Цуг?</dt>
             <dd>Не. Между Цуг и Роткройц железопътната линия минава през Хам. За съответните курсове на IR75 между централната гара на Цюрих и Ебикон или Люцерн SPT използва <a href="https://data.sbb.ch/explore/dataset/linie-mit-polygon/">данни за трасето от SBB Infrastructure</a>. Хам не е допълнителна спирка. За курсове без проверено трасе картата може да свързва спирките с прави линии.</dd>
@@ -350,7 +356,7 @@
             <dd>В София актуализациите на живо могат да закъснеят и вече преминало превозно средство да се показва за кратко. Позициите в Цюрих и Тирол са прогнозни и могат да се различават от реалното движение, особено в Тирол, където няма данни на живо.</dd>
 
             <dt>Защо някои тръгвания показват „По разписание", а други показват часове на живо?</dt>
-            <dd>София и Цюрих показват часове на живо, когато има налични актуализации. „По разписание“ означава, че часът идва от разписанието — както винаги е в Тирол. В Цюрих и Тирол превозните средства на картата са прогнозни, а не проследявани на живо.</dd>
+            <dd>Мрежите с данни на живо — като София, Великобритания (TfL в Лондон, National Rail и автобусите по BODS), Швейцария, Лихтенщайн, Германия, Виена, Щирия, Норвегия, Финландия, Талин и Ирландия (влакове и Luas) — показват часове на живо, когато има актуализации. „По разписание“ означава, че часът идва от разписанието.</dd>
 
             <dt>Мога ли да използвам приложението без достъп до локация?</dt>
             <dd>Да. Достъпът до локация се използва само за сортиране на близки спирки и показване на разстояния за ходене пеша. Всички останали функции работят без него.</dd>
@@ -364,7 +370,7 @@
         <p>Моля, включете: какво сте правили, какво сте очаквали да се случи, какво всъщност се е случило и ако е възможно — снимка на екрана.</p>
 
         <hr>
-        <p style="color: var(--secondary); font-size: 13px;">SPT е независимо приложение и не е свързано с или одобрено от Център за градска мобилност, Столична община, Sofia Traffic, ZVV, VBZ, VVT, IVB, ÖBB или Mobilitätsverbünde Österreich.</p>
+        <p style="color: var(--secondary); font-size: 13px;">SPT е независимо приложение и не е свързано с или одобрено от Център за градска мобилност, Столична община, Sofia Traffic, ZVV, VBZ, VVT, IVB, ÖBB, Mobilitätsverbünde Österreich, Transport for London, National Rail, Translink или друг транспортен оператор или институция.</p>
     </div>
 
 </div>
