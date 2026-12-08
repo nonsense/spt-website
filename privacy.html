@@ -252,20 +252,20 @@
     <!-- English -->
     <div lang="en" class="lang-content show">
         <h1>Privacy Policy</h1>
-        <p class="date">Last updated: December 7, 2026</p>
+        <p class="date">Last updated: December 8, 2026</p>
 
-        <p>SPT — Simple Public Transit is an independent iOS app for public transport. See the <a href="index.html#coverage">country and region list</a> for coverage. This policy explains how the app handles data.</p>
+        <p>SPT — Simple Public Transit is an independent iOS and Android app for public transport. See the <a href="index.html#coverage">country and region list</a> for coverage. This policy explains how the app handles data.</p>
 
         <h2>Data the app does not collect</h2>
         <p>SPT does not collect personal information. There is no account system, no sign-in and no user profile of any kind.</p>
         <p>The app contains no analytics, crash reporting or advertising SDKs, and SPT receives no data about how you use it.</p>
 
         <h2>Location</h2>
-        <p>The app may ask for your location to show nearby stops, centre the map and plan trips from where you are. SPT processes your location on your device and never stores it or sends it to SPT.</p>
-        <p>A few features send a location to a map service so it can answer:</p>
+        <p>The app may ask for your location while you are using it to show nearby stops, centre the map and plan trips from where you are. There is no background location access. SPT processes your location on your device and never stores it or sends it to SPT.</p>
+        <p>A few features send a location to a map or routing service so it can answer:</p>
         <ul>
-            <li>Walking directions send the start and end points to Apple Maps.</li>
-            <li>Place search sends your approximate location to Google Places to rank suggestions near you. If you are outside the covered area, or have not shared your location, the city centre is sent instead.</li>
+            <li>Walking directions send the start and end points to Apple Maps on iOS, or to OpenStreetMap routing (OSRM) on Android.</li>
+            <li>Place search sends your approximate location to Google Places on iOS, or to OpenStreetMap Photon / Nominatim on Android, to rank suggestions near you. If you are outside the covered area, or have not shared your location, the city centre is sent instead.</li>
         </ul>
         <p>You can deny location access and still use all other features of the app.</p>
 
@@ -276,8 +276,9 @@
             <li>For Stara Zagora and Blagoevgrad, the app requests timetables and live feeds from <code>sipbg.gov.bg</code>. For Pleven it uses <code>external.gtfs.ro</code> and <code>pleven-rt-feed.gtfs.ro</code>; for Yambol, <code>gtfs.livetransport.eu</code>.</li>
             <li><strong>SPT</strong> (<code>data.spt.fyi</code>) — prebuilt timetables for the selected area, and live transit relays for Switzerland and Liechtenstein, Germany (DELFI, VBB, KVV), Austria (Styria), the United Kingdom (Great Britain BODS buses, National Rail departure boards, London TfL boards, Tube arrivals and line status), Norway (Entur), Finland (HSL, Föli, VR) and Estonia (Elron and Tallinn). Requests include only the selected area or opened stop or station ID, not your coordinates.</li>
             <li><strong>Direct live departure APIs</strong> — when you open a matching stop, the app may request live departures directly from <code>transport.opendata.ch</code> (Zürich), <code>wienerlinien.at</code> (Vienna), <code>api.tfl.gov.uk</code> (London fallback), <code>api.irishrail.ie</code> and <code>luasforecasts.rpa.ie</code> (Ireland), or <code>transport.tallinn.ee</code> (Tallinn). The request includes that stop or station's ID.</li>
-            <li><strong>Apple</strong> — the map itself, walking directions, the approximate address of places you save, and a check for a newer app version on the App Store.</li>
-            <li><strong>Google Places</strong> — suggestions while you search for a place. The request includes the text you type and the approximate location described above. Google handles it under its <a href="https://policies.google.com/privacy">privacy policy</a>.</li>
+            <li><strong>Apple (iOS)</strong> — the map itself, walking directions, the approximate address of places you save, and a check for a newer app version on the App Store.</li>
+            <li><strong>OpenFreeMap &amp; OpenStreetMap services (Android)</strong> — vector map tiles (<code>tiles.openfreemap.org</code>), walking directions (<code>routing.openstreetmap.de</code>), and place search (<code>photon.komoot.io</code> and <code>nominatim.openstreetmap.org</code>).</li>
+            <li><strong>Google Places (iOS, optional on Android)</strong> — suggestions while you search for a place when configured. The request includes the text you type and the approximate location described above. Google handles it under its <a href="https://policies.google.com/privacy">privacy policy</a>.</li>
         </ul>
         <p>Timetables are saved in a local database on your device. Live vehicle positions, departure updates and predictions are kept in memory only and are not saved.</p>
 
@@ -307,20 +308,20 @@
     <!-- Bulgarian -->
     <div lang="bg" class="lang-content">
         <h1>Политика за поверителност</h1>
-        <p class="date">Последна актуализация: 7 декември 2026 г.</p>
+        <p class="date">Последна актуализация: 8 декември 2026 г.</p>
 
-        <p>SPT — Simple Public Transit е независимо iOS приложение за обществен транспорт. Вижте <a href="index.html#coverage">списъка на държавите и районите</a> за информация за покритието. Тази политика обяснява как приложението обработва данните.</p>
+        <p>SPT — Simple Public Transit е независимо iOS и Android приложение за обществен транспорт. Вижте <a href="index.html#coverage">списъка на държавите и районите</a> за информация за покритието. Тази политика обяснява как приложението обработва данните.</p>
 
         <h2>Данни, които приложението не събира</h2>
         <p>SPT не събира лична информация. Няма система за акаунти, няма вход и няма потребителски профил от какъвто и да е вид.</p>
         <p>Приложението не съдържа SDK за анализ, докладване на грешки или реклами и SPT не получава данни за това как го използвате.</p>
 
         <h2>Локация</h2>
-        <p>Приложението може да поиска достъп до локацията ви, за да покаже близки спирки, да центрира картата и да планира пътувания от мястото, където се намирате. SPT обработва локацията ви на устройството и никога не я съхранява и не я изпраща към SPT.</p>
-        <p>Някои функции изпращат местоположение към картографска услуга, за да получат отговор:</p>
+        <p>Приложението може да поиска достъп до локацията ви, докато го използвате, за да покаже близки спирки, да центрира картата и да планира пътувания от мястото, където се намирате. Няма достъп до локацията във фонов режим. SPT обработва локацията ви на устройството и никога не я съхранява и не я изпраща към SPT.</p>
+        <p>Някои функции изпращат местоположение към картографска или маршрутизираща услуга, за да получат отговор:</p>
         <ul>
-            <li>Пешеходните маршрути изпращат началната и крайната точка към Apple Maps.</li>
-            <li>Търсенето на места изпраща приблизителното ви местоположение към Google Places, за да подреди предложенията около вас. Ако сте извън обхванатия район или не сте споделили локацията си, вместо това се изпраща центърът на града.</li>
+            <li>Пешеходните маршрути изпращат началната и крайната точка към Apple Maps на iOS или към OpenStreetMap маршрутизиране (OSRM) на Android.</li>
+            <li>Търсенето на места изпраща приблизителното ви местоположение към Google Places на iOS или към OpenStreetMap Photon / Nominatim на Android, за да подреди предложенията около вас. Ако сте извън обхванатия район или не сте споделили локацията си, вместо това се изпраща центърът на града.</li>
         </ul>
         <p>Можете да откажете достъп до локация и пак да използвате всички останали функции на приложението.</p>
 
@@ -331,8 +332,9 @@
             <li>За Стара Загора и Благоевград приложението получава разписания и данни на живо от <code>sipbg.gov.bg</code>. За Плевен използва <code>external.gtfs.ro</code> и <code>pleven-rt-feed.gtfs.ro</code>, а за Ямбол — <code>gtfs.livetransport.eu</code>.</li>
             <li><strong>SPT</strong> (<code>data.spt.fyi</code>) — разписания за избрания район и данни на живо за Швейцария и Лихтенщайн, Германия (DELFI, VBB, KVV), Австрия (Щирия), Обединеното кралство (автобуси по BODS във Великобритания, табла на National Rail, табла на TfL в Лондон, пристигания на Tube и статус на линиите), Норвегия (Entur), Финландия (HSL, Föli, VR) и Естония (Elron и Талин). Заявките съдържат само избрания район или идентификатора на отворената спирка или гара, не координатите ви.</li>
             <li><strong>Директни API услуги за табла на живо</strong> — когато отворите съответна спирка, приложението може да поиска актуални тръгвания директно от <code>transport.opendata.ch</code> (Цюрих), <code>wienerlinien.at</code> (Виена), <code>api.tfl.gov.uk</code> (резервен източник за Лондон), <code>api.irishrail.ie</code> и <code>luasforecasts.rpa.ie</code> (Ирландия), или <code>transport.tallinn.ee</code> (Талин). Заявката съдържа идентификатора на спирката или гарата.</li>
-            <li><strong>Apple</strong> — самата карта, пешеходните маршрути, приблизителният адрес на запазените от вас места и проверка за по-нова версия на приложението в App Store.</li>
-            <li><strong>Google Places</strong> — предложения, докато търсите място. Заявката съдържа въведения от вас текст и приблизителното местоположение, описано по-горе. Google ги обработва съгласно своята <a href="https://policies.google.com/privacy">политика за поверителност</a>.</li>
+            <li><strong>Apple (iOS)</strong> — самата карта, пешеходните маршрути, приблизителният адрес на запазените от вас места и проверка за по-нова версия на приложението в App Store.</li>
+            <li><strong>OpenFreeMap и OpenStreetMap услуги (Android)</strong> — векторни карти (<code>tiles.openfreemap.org</code>), пешеходни маршрути (<code>routing.openstreetmap.de</code>) и търсене на места (<code>photon.komoot.io</code> и <code>nominatim.openstreetmap.org</code>).</li>
+            <li><strong>Google Places (iOS, по избор за Android)</strong> — предложения, докато търсите място, когато услугата е настроена. Заявката съдържа въведения от вас текст и приблизителното местоположение, описано по-горе. Google ги обработва съгласно своята <a href="https://policies.google.com/privacy">политика за поверителност</a>.</li>
         </ul>
         <p>Разписанията се записват в локална база данни на устройството. Позициите на живо, актуализациите на тръгванията и прогнозите се пазят само в паметта и не се записват.</p>
 
