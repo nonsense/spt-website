@@ -659,12 +659,13 @@ export const SCREENSHOTS = {
     },
     'oslo-vy-train': {
         webp: '/screenshots/oslo-vy-train.webp', fallback: '/screenshots/oslo-vy-train.jpg', width: 828, height: 1800,
-        link: { en: '/norway/', bg: '/bg/norway/', no: '/no/norway/' },
-        city: { en: 'Norway — Live Vy train', bg: 'Норвегия — Влак Vy на живо', no: 'Norge — Vy-tog i sanntid' },
+        link: { en: '/norway/', bg: '/bg/norway/', de: '/de/norway/', no: '/no/norway/' },
+        city: { en: 'Oslo S — Live Vy R13, metro & trams', bg: 'Осло С — Влак Vy R13, метро и трамваи', no: 'Oslo S — Vy R13, T-bane og trikk', de: 'Oslo S — Vy R13, T-bane & Tram' },
         alt: {
-            en: 'Live Norwegian Vy train position and stop timeline from Entur in SPT',
-            bg: 'Позиция на живо на норвежки влак Vy и график по спирки от Entur в SPT',
-            no: 'Vy-tog i sanntid med holdeplassoversikt fra Entur i SPT',
+            en: 'Zoomed-in Oslo Central Station and Bjørvika map showing live Vy train R13, metro lines 1 and 5, trams 12 and 17 and buses',
+            bg: 'Детайлна карта на централната гара Осло С в SPT с влак Vy R13, метро 1 и 5, трамваи 12 и 17 и автобуси',
+            no: 'Detaljkart ved Oslo S og Bjørvika i SPT med Vy-tog R13, T-bane 1 og 5, trikk 12 og 17 og busser',
+            de: 'Detailkarte am Hauptbahnhof Oslo S in SPT mit Vy-Zug R13, T-bane 1 & 5, Trams 12 & 17 und Bussen',
         },
     },
     'oslo-departures': {
@@ -700,12 +701,13 @@ export const SCREENSHOTS = {
     },
     'finland-vr-train': {
         webp: '/screenshots/finland-vr-train.webp', fallback: '/screenshots/finland-vr-train.jpg', width: 828, height: 1800,
-        link: { en: '/finland/', bg: '/bg/finland/', fi: '/fi/finland/' },
-        city: { en: 'Finland — Live VR train', bg: 'Финландия — Влак VR на живо', fi: 'Suomi — VR-juna kartalla' },
+        link: { en: '/finland/', bg: '/bg/finland/', de: '/de/finland/', fi: '/fi/finland/' },
+        city: { en: 'Helsinki — Live trams, metro, rail & ferry', bg: 'Хелзинки — Трамваи, метро, влакове и ферибот', fi: 'Helsinki — Ratikat, metro, junat ja lautta', de: 'Helsinki — Tram, Metro, Bahn & Fähre' },
         alt: {
-            en: 'Live Finnish VR intercity train S 971 from Helsinki to Turku in SPT',
-            bg: 'Проследяване на живо на финландски влак VR S 971 Хелзинки – Турку в SPT',
-            fi: 'VR-juna S 971 Helsinki–Turku reaaliaikaisessa seurannassa SPT-sovelluksessa',
+            en: 'Live Helsinki transit map in SPT showing HSL metro M1 and M2, trams, Suomenlinna ferry 19, VR commuter trains and buses',
+            bg: 'Карта на живо в Хелзинки в SPT с метро M1 и M2, трамваи, ферибот 19 до Суоменлина, влакове VR и автобуси',
+            fi: 'Helsingin live-kartta SPT:ssä: HSL-metro M1 ja M2, raitiovaunut, Suomenlinnan lautta 19, VR-lähijunat ja bussit',
+            de: 'Live-Karte von Helsinki in SPT mit HSL Metro M1 & M2, Trams, Suomenlinna-Fähre 19, VR-Zügen und Bussen',
         },
     },
     'finland-vr-departures': {
