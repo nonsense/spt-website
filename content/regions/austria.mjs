@@ -21,7 +21,7 @@ function austriaScheduledArea({ slug, nameEn, nameBg, nativeName, citiesEn, citi
                 bg: notesBg || 'Тръгванията, офлайн планирането на маршрути и прогнозните позиции на картата следват официалните регионални и жп разписания на Mobilitätsverbünde Österreich.',
             },
         },
-        screenshots: ['vienna-stephansplatz', 'graz-bus-live'],
+        screenshots: ['tyrol-innsbruck', 'vienna-stephansplatz', 'graz-bus-live'],
         neighbours,
     };
 }
@@ -42,7 +42,7 @@ export const austria = {
         en: 'Seven regional transport association areas covering all of Austria plus ÖBB trains. Vienna includes live Wiener Linien U-Bahn, tram and bus departure boards; Styria includes live delay updates; other regions follow the official timetable.',
         bg: 'Седем регионални транспортни зони, покриващи цяла Австрия заедно с влаковете на ÖBB. Виена включва табла на живо на Wiener Linien за U-Bahn, трамваи и автобуси; Щирия има актуални данни за закъсненията; останалите региони са по разписание.',
     },
-    screenshots: ['vienna-stephansplatz', 'graz-bus-live', 'graz-departures'],
+    screenshots: ['vienna-stephansplatz', 'graz-bus-live', 'graz-departures', 'tyrol-innsbruck'],
     dataSourcesSummary: {
         en: 'Official regional & Austrian rail timetables from Mobilitätsverbünde Österreich OG (data.mobilitaetsverbuende.at), live Vienna departure boards from Wiener Linien Open Data (CC BY 4.0), and live Styria delay updates from Verbund Linie.',
         bg: 'Официални регионални и железопътни разписания от Mobilitätsverbünde Österreich OG (data.mobilitaetsverbuende.at), табла на живо във Виена от Wiener Linien Open Data (CC BY 4.0) и закъснения в Щирия от Verbund Linie.',

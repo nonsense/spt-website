@@ -4,6 +4,8 @@ import { germany } from './regions/germany.mjs';
 import { switzerland } from './regions/switzerland.mjs';
 import { austria } from './regions/austria.mjs';
 import { nationwideCountries } from './regions/nationwide.mjs';
+import { DE_COUNTRIES, DE_AREA_NAMES } from './locales/de.mjs';
+import { NATIVE_COUNTRIES, NATIVE_AREAS } from './locales/europe-native.mjs';
 
 export const COUNTRIES = [
     bulgaria,
@@ -20,18 +22,75 @@ export const TOTAL_AREAS = COUNTRIES.reduce(
     0
 );
 
+export const HOME_LANGS = ['en', 'bg', 'de'];
+
+export function countrySupportedLangs(country) {
+    const langs = ['en', 'bg'];
+    if (DE_COUNTRIES[country.slug]) langs.push('de');
+    for (const [lang, map] of Object.entries(NATIVE_COUNTRIES)) {
+        if (map[country.slug]) langs.push(lang);
+    }
+    return langs;
+}
+
+export function areaSupportedLangs(country, area) {
+    const langs = ['en', 'bg'];
+    if (DE_COUNTRIES[country.slug]) langs.push('de');
+    for (const [lang, countryMap] of Object.entries(NATIVE_AREAS)) {
+        if (countryMap[country.slug]?.[area.slug]) langs.push(lang);
+    }
+    return langs;
+}
+
 export function countryPath(country, lang = 'en') {
-    return lang === 'bg' ? `/bg/${country.slug}/` : `/${country.slug}/`;
+    if (lang === 'en') return `/${country.slug}/`;
+    const supported = countrySupportedLangs(country);
+    if (!supported.includes(lang)) return `/${country.slug}/`;
+    return `/${lang}/${country.slug}/`;
 }
 
 export function areaPath(country, area, lang = 'en') {
-    return lang === 'bg'
-        ? `/bg/${country.slug}/${area.slug}/`
-        : `/${country.slug}/${area.slug}/`;
+    if (lang === 'en') return `/${country.slug}/${area.slug}/`;
+    const supported = areaSupportedLangs(country, area);
+    if (!supported.includes(lang)) return `/${country.slug}/${area.slug}/`;
+    return `/${lang}/${country.slug}/${area.slug}/`;
+}
+
+export function homeAlternatePaths() {
+    return { en: '/', bg: '/bg/', de: '/de/' };
+}
+
+export function countryAlternatePaths(country) {
+    const map = {};
+    for (const lang of countrySupportedLangs(country)) {
+        map[lang] = lang === 'en' ? `/${country.slug}/` : `/${lang}/${country.slug}/`;
+    }
+    return map;
+}
+
+export function areaAlternatePaths(country, area) {
+    const map = {};
+    for (const lang of areaSupportedLangs(country, area)) {
+        map[lang] = lang === 'en'
+            ? `/${country.slug}/${area.slug}/`
+            : `/${lang}/${country.slug}/${area.slug}/`;
+    }
+    return map;
+}
+
+export function localizedCountryName(country, lang) {
+    if (lang === 'en' || lang === 'bg') return country.name[lang];
+    if (lang === 'de') return DE_COUNTRIES[country.slug]?.name || country.name.en;
+    return NATIVE_COUNTRIES[lang]?.[country.slug]?.countryName || country.name.en;
+}
+
+export function localizedAreaName(country, area, lang) {
+    if (lang === 'en' || lang === 'bg') return area.name[lang];
+    if (lang === 'de') return DE_AREA_NAMES[country.slug]?.[area.slug] || area.name.en;
+    return NATIVE_AREAS[lang]?.[country.slug]?.[area.slug]?.name || area.name.en;
 }
 
 export function getFeaturedPlaces(lang = 'en') {
-    // Spotlight where SPT works best — Bulgaria/Sofia first on BG, balanced flagship showcase on EN
     if (lang === 'bg') {
         return [
             { code: 'BG', name: 'София', subtitle: 'Автобуси, трамваи и тролейбуси на живо (GPS), известия от ЦГМ и метро.', badge: 'Карта на живо + Известия', href: '/bg/bulgaria/sofia/' },

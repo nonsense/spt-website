@@ -2,11 +2,13 @@ import {
     SITE_URL,
     APP_STORE_ID,
     APP_STORE_URL,
+    OG_LOCALE,
+    LANG_SHORT_LABEL,
     GOOGLE_PLAY_URL,
     UI,
     SCREENSHOTS,
 } from '../content/site.mjs';
-import { COUNTRIES, countryPath } from '../content/countries.mjs';
+import { COUNTRIES, countryPath, localizedCountryName } from '../content/countries.mjs';
 
 export function esc(str = '') {
     return String(str)
@@ -25,11 +27,11 @@ export function androidSvg() {
 }
 
 export function renderStoreActions(lang) {
-    const t = UI[lang];
-    const androidHref = lang === 'bg' ? '/bg/android/' : '/android/';
+    const t = UI[lang] || UI.en;
+    const storeUrl = APP_STORE_URL[lang] || APP_STORE_URL.en;
     return `<div class="hero-actions">
-        <a href="${esc(APP_STORE_URL[lang])}" class="store-btn" rel="noopener">${appleSvg()}<span>${esc(t.cta.appStore)}</span></a>
-        <a href="${androidHref}" class="store-btn secondary">${androidSvg()}<span>${esc(t.cta.android)}</span></a>
+        <a href="${esc(storeUrl)}" class="store-btn" rel="noopener">${appleSvg()}<span>${esc(t.cta.appStore)}</span></a>
+        <a href="${esc(t.androidHref)}" class="store-btn secondary">${androidSvg()}<span>${esc(t.cta.android)}</span></a>
     </div>`;
 }
 
@@ -59,16 +61,17 @@ export function breadcrumbJsonLd(items) {
 }
 
 export function softwareAppJsonLd({ lang, description, areaServed }) {
+    const t = UI[lang] || UI.en;
     const schema = {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
         name: 'SPT — Simple Public Transit',
         operatingSystem: 'iOS 17+, Android 8+',
         applicationCategory: 'TravelApplication',
-        inLanguage: lang === 'bg' ? ['bg', 'en'] : ['en', 'bg'],
+        inLanguage: ['en', 'bg'],
         description,
-        url: `${SITE_URL}${lang === 'bg' ? '/bg/' : '/'}`,
-        downloadUrl: APP_STORE_URL[lang],
+        url: `${SITE_URL}${t.homeHref}`,
+        downloadUrl: APP_STORE_URL[lang] || APP_STORE_URL.en,
         sameAs: [APP_STORE_URL.en, GOOGLE_PLAY_URL],
         offers: {
             '@type': 'Offer',
@@ -99,14 +102,15 @@ export function faqJsonLd(faqs) {
 }
 
 export function renderScreenshotsCarousel({ shotKeys, lang, heading, subtitle, linkCaptions = true, bandClass = 'screenshots' }) {
-    const t = UI[lang];
+    const t = UI[lang] || UI.en;
     const valid = shotKeys.map(key => SCREENSHOTS[key]).filter(Boolean);
     if (valid.length === 0) return '';
 
     const slides = valid.map(shot => {
         const captionText = shot.city[lang] || shot.city.en;
-        const captionHtml = linkCaptions && shot.link?.[lang]
-            ? `<a href="${esc(shot.link[lang])}">${esc(captionText)}</a>`
+        const linkHref = shot.link?.[lang] || shot.link?.en;
+        const captionHtml = linkCaptions && linkHref
+            ? `<a href="${esc(linkHref)}">${esc(captionText)}</a>`
             : esc(captionText);
         return `<figure class="shot-slide">
             <div class="phone-frame">
@@ -147,20 +151,30 @@ export function renderPage({
     jsonLd = [],
     bodyHtml,
 }) {
-    const t = UI[lang];
-    const homeHref = lang === 'bg' ? '/bg/' : '/';
-    const coverageHref = lang === 'bg' ? '/bg/#coverage' : '/#coverage';
-    const androidHref = lang === 'bg' ? '/bg/android/' : '/android/';
-    const dataSourcesHref = lang === 'bg' ? '/bg/data-sources/' : '/data-sources/';
-    const supportHref = lang === 'bg' ? '/bg/support/' : '/support/';
-    const privacyHref = lang === 'bg' ? '/bg/privacy/' : '/privacy/';
-
+    const t = UI[lang] || UI.en;
+    const altEntries = Object.entries(alternatePaths || { en: '/', bg: '/bg/' });
     const enHref = alternatePaths?.en || '/';
-    const bgHref = alternatePaths?.bg || '/bg/';
     const canonicalUrl = `${SITE_URL}${canonicalPath}`;
     const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`;
-    const ogLocale = lang === 'bg' ? 'bg_BG' : 'en_GB';
-    const ogAltLocale = lang === 'bg' ? 'en_GB' : 'bg_BG';
+    const ogLocale = OG_LOCALE[lang] || 'en_GB';
+
+    const hreflangTags = [
+        ...altEntries.map(([code, href]) =>
+            `<link rel="alternate" hreflang="${esc(code)}" href="${esc(SITE_URL + href)}">`
+        ),
+        `<link rel="alternate" hreflang="x-default" href="${esc(SITE_URL + enHref)}">`,
+    ].join('\n    ');
+
+    const ogAltLocaleTags = altEntries
+        .filter(([code]) => code !== lang)
+        .map(([code]) => `<meta property="og:locale:alternate" content="${OG_LOCALE[code] || 'en_GB'}">`)
+        .join('\n    ');
+
+    const langToggleLinks = altEntries.map(([code, href]) => {
+        const label = LANG_SHORT_LABEL[code] || code.toUpperCase();
+        const activeAttr = code === lang ? ' class="active" aria-current="true"' : '';
+        return `<a href="${esc(href)}" hreflang="${esc(code)}"${activeAttr}>${esc(label)}</a>`;
+    }).join('\n            ');
 
     const ldScripts = jsonLd
         .filter(Boolean)
@@ -168,11 +182,11 @@ export function renderPage({
         .join('\n    ');
 
     const footerCountries = COUNTRIES.map(c =>
-        `<a href="${esc(countryPath(c, lang))}">${esc(c.name[lang])}</a>`
+        `<a href="${esc(countryPath(c, lang))}">${esc(localizedCountryName(c, lang))}</a>`
     ).join('\n            ');
 
     return `<!DOCTYPE html>
-<html lang="${lang}">
+<html lang="${esc(lang)}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -180,9 +194,7 @@ export function renderPage({
     <meta name="description" content="${esc(description)}">
     <meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}">
     <link rel="canonical" href="${esc(canonicalUrl)}">
-    <link rel="alternate" hreflang="en" href="${esc(SITE_URL + enHref)}">
-    <link rel="alternate" hreflang="bg" href="${esc(SITE_URL + bgHref)}">
-    <link rel="alternate" hreflang="x-default" href="${esc(SITE_URL + enHref)}">
+    ${hreflangTags}
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="${esc(t.fullBrand)}">
     <meta property="og:title" content="${esc(title)}">
@@ -190,7 +202,7 @@ export function renderPage({
     <meta property="og:url" content="${esc(canonicalUrl)}">
     <meta property="og:image" content="${esc(ogImageUrl)}">
     <meta property="og:locale" content="${ogLocale}">
-    <meta property="og:locale:alternate" content="${ogAltLocale}">
+    ${ogAltLocaleTags}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${esc(title)}">
     <meta name="twitter:description" content="${esc(description)}">
@@ -203,7 +215,7 @@ export function renderPage({
 </head>
 <body>
 <header class="site-header">
-    <a class="site-brand" href="${homeHref}">
+    <a class="site-brand" href="${esc(t.homeHref)}">
         <img src="/icon-256.png" alt="" width="28" height="28" class="brand-icon">
         <span>${esc(t.brand)}</span>
     </a>
@@ -212,16 +224,15 @@ export function renderPage({
     </button>
     <div class="header-dropdown" id="headerDropdown">
         <nav class="site-nav" aria-label="Main navigation">
-            <a href="${homeHref}"${activeNav === 'home' ? ' aria-current="page"' : ''}>${esc(t.nav.home)}</a>
-            <a href="${coverageHref}"${activeNav === 'coverage' ? ' aria-current="page"' : ''}>${esc(t.nav.coverage)}</a>
-            <a href="${androidHref}"${activeNav === 'android' ? ' aria-current="page"' : ''}>${esc(t.nav.android)}</a>
-            <a href="${dataSourcesHref}"${activeNav === 'data-sources' ? ' aria-current="page"' : ''}>${esc(t.nav.dataSources)}</a>
-            <a href="${supportHref}"${activeNav === 'support' ? ' aria-current="page"' : ''}>${esc(t.nav.support)}</a>
-            <a href="${privacyHref}"${activeNav === 'privacy' ? ' aria-current="page"' : ''}>${esc(t.nav.privacy)}</a>
+            <a href="${esc(t.homeHref)}"${activeNav === 'home' ? ' aria-current="page"' : ''}>${esc(t.nav.home)}</a>
+            <a href="${esc(t.coverageHref)}"${activeNav === 'coverage' ? ' aria-current="page"' : ''}>${esc(t.nav.coverage)}</a>
+            <a href="${esc(t.androidHref)}"${activeNav === 'android' ? ' aria-current="page"' : ''}>${esc(t.nav.android)}</a>
+            <a href="${esc(t.dataSourcesHref)}"${activeNav === 'data-sources' ? ' aria-current="page"' : ''}>${esc(t.nav.dataSources)}</a>
+            <a href="${esc(t.supportHref)}"${activeNav === 'support' ? ' aria-current="page"' : ''}>${esc(t.nav.support)}</a>
+            <a href="${esc(t.privacyHref)}"${activeNav === 'privacy' ? ' aria-current="page"' : ''}>${esc(t.nav.privacy)}</a>
         </nav>
         <div class="lang-toggle" aria-label="Language">
-            <a href="${esc(enHref)}" hreflang="en"${lang === 'en' ? ' class="active" aria-current="true"' : ''}>EN</a>
-            <a href="${esc(bgHref)}" hreflang="bg"${lang === 'bg' ? ' class="active" aria-current="true"' : ''}>BG</a>
+            ${langToggleLinks}
         </div>
     </div>
 </header>
@@ -233,11 +244,11 @@ ${bodyHtml}
 <footer>
     <div class="footer-inner">
         <div class="footer-links">
-            <a href="${homeHref}">${esc(t.nav.home)}</a>
-            <a href="${androidHref}">${esc(t.nav.android)}</a>
-            <a href="${dataSourcesHref}">${esc(t.nav.dataSources)}</a>
-            <a href="${privacyHref}">${esc(t.nav.privacy)}</a>
-            <a href="${supportHref}">${esc(t.nav.support)}</a>
+            <a href="${esc(t.homeHref)}">${esc(t.nav.home)}</a>
+            <a href="${esc(t.androidHref)}">${esc(t.nav.android)}</a>
+            <a href="${esc(t.dataSourcesHref)}">${esc(t.nav.dataSources)}</a>
+            <a href="${esc(t.privacyHref)}">${esc(t.nav.privacy)}</a>
+            <a href="${esc(t.supportHref)}">${esc(t.nav.support)}</a>
         </div>
         <div class="footer-countries" aria-label="${esc(t.footer.countriesHeading)}">
             ${footerCountries}

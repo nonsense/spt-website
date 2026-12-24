@@ -367,7 +367,7 @@ export const nationwideCountries = [
             en: 'One timetable covers all 11 municipalities, including LIEmobil buses and cross-border trains (such as Feldkirch–Buchs). Official Swiss live predictions update departures and estimated vehicle positions when available.',
             bg: 'Едно разписание покрива всички 11 общини, включително автобусите на LIEmobil и международните влакове (Фелдкирх–Бухс). Швейцарските прогнози на живо коригират тръгванията и прогнозните позиции.',
         },
-        screenshots: ['vienna-stephansplatz', 'berlin-alexanderplatz'],
+        screenshots: ['zurich-map', 'tyrol-innsbruck'],
         dataSourcesSummary: {
             en: 'Derived from the official Swiss national GTFS timetable and live predictions at opentransportdata.swiss.',
             bg: 'Извлечено от официалното швейцарско национално разписание и прогнозите на живо от opentransportdata.swiss.',
@@ -443,7 +443,7 @@ export const nationwideCountries = [
             en: 'One download covers trains, trams and buses across all of Luxembourg. Departures, journey planning and estimated map positions follow the official national schedule.',
             bg: 'Едно изтегляне обхваща влакове, трамваи и автобуси в цял Люксембург. Тръгванията, планирането на маршрути и позициите на картата са по официалното разписание.',
         },
-        screenshots: ['berlin-alexanderplatz', 'vienna-stephansplatz'],
+        screenshots: ['luxembourg-map'],
         dataSourcesSummary: {
             en: 'Official national public transport GTFS timetable from Luxembourg’s Open Data Portal (data.public.lu, CC0).',
             bg: 'Официалното национално разписание от портала за отворени данни на Люксембург (data.public.lu, CC0).',
@@ -520,7 +520,7 @@ export const nationwideCountries = [
             en: 'Plan trips on buses, trains, light rail and ferries across Denmark, including connections to the Copenhagen metro. Departures and estimated map positions follow the Rejseplanen timetable.',
             bg: 'Планирайте пътувания с автобус, влак и ферибот в Дания, включително с прекачване на метрото в Копенхаген. Тръгванията и позициите на картата са по разписанието на Rejseplanen.',
         },
-        screenshots: ['oslo-departures', 'helsinki-metro'],
+        screenshots: ['copenhagen-map'],
         dataSourcesSummary: {
             en: 'Official national GTFS timetable published by Rejseplanen / Rejsekort & Rejseplan A/S (CC BY 4.0).',
             bg: 'Официално национално разписание от Rejseplanen / Rejsekort & Rejseplan A/S (CC BY 4.0).',
@@ -597,7 +597,7 @@ export const nationwideCountries = [
             en: 'Nationwide timetables cover city and regional buses, trains, trams, ferries and the Stockholm metro from Samtrafiken / Trafiklab. Map positions are timetable estimates along straight lines between stops.',
             bg: 'Националните разписания от Samtrafiken / Trafiklab обхващат автобуси, влакове, трамваи, фериботи и метрото в Стокхолм. Позициите на картата се изчисляват по разписание по права линия между спирките.',
         },
-        screenshots: ['helsinki-metro', 'oslo-metro'],
+        screenshots: ['stockholm-map'],
         dataSourcesSummary: {
             en: 'Official national GTFS timetable (GTFS Sverige 2) published by Samtrafiken / Trafiklab under CC0 1.0.',
             bg: 'Официално национално разписание (GTFS Sverige 2) от Samtrafiken / Trafiklab под лиценз CC0 1.0.',

@@ -1,7 +1,15 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { SITE_URL, LAST_MODIFIED } from '../content/site.mjs';
-import { COUNTRIES, countryPath, areaPath } from '../content/countries.mjs';
+import {
+    COUNTRIES,
+    HOME_LANGS,
+    homeAlternatePaths,
+    countrySupportedLangs,
+    areaSupportedLangs,
+    countryAlternatePaths,
+    areaAlternatePaths,
+} from '../content/countries.mjs';
 import { renderHomePage } from '../templates/home.mjs';
 import { renderCountryPage, renderAreaPage } from '../templates/place.mjs';
 import { renderStaticPage, STATIC_PAGE_SLUGS } from '../templates/static-pages.mjs';
@@ -24,15 +32,17 @@ function xmlEsc(str) {
 function buildSitemapXml(entries) {
     const urls = entries.map(entry => {
         const loc = `${SITE_URL}${entry.loc}`;
-        const enUrl = `${SITE_URL}${entry.alternates.en}`;
-        const bgUrl = `${SITE_URL}${entry.alternates.bg}`;
+        const xLinks = Object.entries(entry.alternates).map(([code, href]) =>
+            `    <xhtml:link rel="alternate" hreflang="${xmlEsc(code)}" href="${xmlEsc(SITE_URL + href)}" />`
+        );
+        xLinks.push(
+            `    <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEsc(SITE_URL + entry.alternates.en)}" />`
+        );
         return `  <url>
     <loc>${xmlEsc(loc)}</loc>
     <lastmod>${LAST_MODIFIED}</lastmod>
     <priority>${entry.priority}</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="${xmlEsc(enUrl)}" />
-    <xhtml:link rel="alternate" hreflang="bg" href="${xmlEsc(bgUrl)}" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEsc(enUrl)}" />
+${xLinks.join('\n')}
   </url>`;
     }).join('\n');
 
@@ -66,51 +76,42 @@ export async function generateSite({ root, dist }) {
     const writes = [];
     const sitemapEntries = [];
 
-    function addBilingualPage({ enPath, bgPath, priority, renderEn, renderBg }) {
-        const alternates = { en: enPath, bg: bgPath };
-        writes.push(writeRouteHtml(dist, enPath, renderEn()));
-        writes.push(writeRouteHtml(dist, bgPath, renderBg()));
-        sitemapEntries.push({ loc: enPath, alternates, priority });
-        sitemapEntries.push({ loc: bgPath, alternates, priority });
+    function addRouteGroup({ alternates, priority, render }) {
+        for (const [lang, urlPath] of Object.entries(alternates)) {
+            writes.push(writeRouteHtml(dist, urlPath, render(lang)));
+            sitemapEntries.push({ loc: urlPath, alternates, priority });
+        }
     }
 
-    // 1. Homepage (EN + BG)
-    addBilingualPage({
-        enPath: '/',
-        bgPath: '/bg/',
+    // 1. Homepage (EN, BG, DE)
+    addRouteGroup({
+        alternates: homeAlternatePaths(),
         priority: '1.0',
-        renderEn: () => renderHomePage('en'),
-        renderBg: () => renderHomePage('bg'),
+        render: (lang) => renderHomePage(lang),
     });
 
-    // 2. Core static pages (android, data-sources, support, privacy)
+    // 2. Core static pages (EN + BG)
     for (const slug of STATIC_PAGE_SLUGS) {
-        addBilingualPage({
-            enPath: `/${slug}/`,
-            bgPath: `/bg/${slug}/`,
+        addRouteGroup({
+            alternates: { en: `/${slug}/`, bg: `/bg/${slug}/` },
             priority: slug === 'android' || slug === 'data-sources' ? '0.8' : '0.6',
-            renderEn: () => renderStaticPage(root, slug, 'en'),
-            renderBg: () => renderStaticPage(root, slug, 'bg'),
+            render: (lang) => renderStaticPage(root, slug, lang),
         });
     }
 
-    // 3. Country & Area pages (13 countries, 74 areas -> 79 distinct paths per language)
+    // 3. Country & Area pages (EN + BG + native European languages: DE, FR, IT, NO, FI, ET, DA, SV)
     for (const country of COUNTRIES) {
-        addBilingualPage({
-            enPath: countryPath(country, 'en'),
-            bgPath: countryPath(country, 'bg'),
+        addRouteGroup({
+            alternates: countryAlternatePaths(country),
             priority: country.tier === 1 ? '0.9' : '0.8',
-            renderEn: () => renderCountryPage(country, 'en'),
-            renderBg: () => renderCountryPage(country, 'bg'),
+            render: (lang) => renderCountryPage(country, lang),
         });
 
         for (const area of country.areas) {
-            addBilingualPage({
-                enPath: areaPath(country, area, 'en'),
-                bgPath: areaPath(country, area, 'bg'),
+            addRouteGroup({
+                alternates: areaAlternatePaths(country, area),
                 priority: area.tier === 1 ? '0.9' : '0.7',
-                renderEn: () => renderAreaPage(country, area, 'en'),
-                renderBg: () => renderAreaPage(country, area, 'bg'),
+                render: (lang) => renderAreaPage(country, area, lang),
             });
         }
     }
@@ -123,5 +124,9 @@ export async function generateSite({ root, dist }) {
     return {
         pagesGenerated: sitemapEntries.length,
         countriesCount: COUNTRIES.length,
+        languagesCount: new Set([...HOME_LANGS, ...COUNTRIES.flatMap(c => [
+            ...countrySupportedLangs(c),
+            ...c.areas.flatMap(a => areaSupportedLangs(c, a)),
+        ])]).size,
     };
 }

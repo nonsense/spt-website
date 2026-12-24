@@ -1,4 +1,4 @@
-function swissCanton({ slug, tier = 2, nameEn, nameBg, nativeName, citiesEn, citiesBg, operatorsEn, operatorsBg, modesEn, modesBg, neighbours, customCopy }) {
+function swissCanton({ slug, tier = 2, nameEn, nameBg, nativeName, citiesEn, citiesBg, operatorsEn, operatorsBg, modesEn, modesBg, screenshots = ['zurich-map', 'geneva-map'], neighbours, customCopy }) {
     return {
         slug,
         tier,
@@ -21,7 +21,7 @@ function swissCanton({ slug, tier = 2, nameEn, nameBg, nativeName, citiesEn, cit
                 bg: 'Официалните швейцарски прогнози за закъснения и отмени от opentransportdata.swiss обновяват таблата за заминавания, планирането на маршрути и прогнозните позиции на картата в целия кантон. Включени са и целите курсове извън границата на кантона.',
             },
         },
-        screenshots: ['vienna-stephansplatz', 'berlin-alexanderplatz'],
+        screenshots,
         neighbours,
         customCopy,
     };
@@ -43,7 +43,7 @@ export const switzerland = {
         en: 'Download any of Switzerland’s 26 cantons, including complete through trips beyond cantonal borders. All 26 cantons use official Swiss live predictions for departures, routing and estimated vehicle positions, with extra stop predictions and official VBZ/ZVV colours in Zürich.',
         bg: 'Изтеглете всеки от 26-те швейцарски кантона с целите курсове, които спират в него. Във всички 26 кантона тръгванията, маршрутите и прогнозните позиции отчитат официалните швейцарски данни на живо, а в Цюрих има допълнителни прогнози и официалните цветове и трасета на VBZ/ZVV.',
     },
-    screenshots: ['vienna-stephansplatz', 'berlin-alexanderplatz'],
+    screenshots: ['zurich-map', 'geneva-map'],
     dataSourcesSummary: {
         en: 'Official Swiss national GTFS timetable and live GTFS-RT predictions from opentransportdata.swiss, enriched in Zürich with VBZ/ZVV colours & route shapes (Stadt Zürich), SBB Infrastructure track geometry, and transport.opendata.ch stop departures.',
         bg: 'Официалното швейцарско национално GTFS разписание и прогнози на живо от opentransportdata.swiss, обогатени за Цюрих с цветове и трасета на VBZ/ZVV, жп трасета от SBB Infrastructure и табла от transport.opendata.ch.',
@@ -130,7 +130,7 @@ export const switzerland = {
                     bg: 'Официалните прогнози от opentransportdata.swiss обновяват тръгванията, маршрутите и прогнозните позиции на картата, допълнени от таблата на transport.opendata.ch. Включва официалните цветове и трасета на VBZ/ZVV и железопътната геометрия на SBB.',
                 },
             },
-            screenshots: ['vienna-stephansplatz', 'berlin-alexanderplatz'],
+            screenshots: ['zurich-map', 'geneva-map'],
             neighbours: ['aargau', 'zug', 'schwyz', 'st-gallen', 'thurgau', 'schaffhausen'],
             customCopy: {
                 title: {
@@ -152,7 +152,7 @@ export const switzerland = {
             },
         },
         swissCanton({ slug: 'bern', tier: 1, nameEn: 'Bern', nameBg: 'Берн', nativeName: 'Bern / Berne', citiesEn: ['Bern', 'Biel/Bienne', 'Thun', 'Interlaken', 'Köniz', 'Burgdorf'], citiesBg: ['Берн', 'Бил/Биен', 'Тун', 'Интерлакен'], operatorsEn: 'BERNMOBIL, Libero, BLS, RBS, SBB, PostAuto', operatorsBg: 'BERNMOBIL, Libero, BLS, RBS, SBB, PostAuto', modesEn: 'Bern trams & buses, S-Bahn Bern, BLS & SBB trains, mountain railways and lake boats', modesBg: 'Трамваи и автобуси в Берн, S-Bahn, влакове BLS и SBB, кораби', neighbours: ['fribourg', 'solothurn', 'luzern', 'aargau', 'valais', 'vaud'] }),
-        swissCanton({ slug: 'geneva', tier: 1, nameEn: 'Geneva', nameBg: 'Женева', nativeName: 'Genève (TPG / Léman Express)', citiesEn: ['Geneva', 'Geneva Airport', 'Carouge', 'Vernier', 'Meyrin', 'Annemasse links'], citiesBg: ['Женева', 'Летище Женева', 'Каруж', 'Верние'], operatorsEn: 'TPG (Transports publics genevois), Léman Express, SBB/CFF, Mouettes Genevoises', operatorsBg: 'TPG, Léman Express, SBB/CFF, Mouettes Genevoises', modesEn: 'Geneva trams, trolleybuses, buses, Léman Express cross-border rail, CFF trains and lake shuttles', modesBg: 'Трамваи, тролейбуси и автобуси TPG, Léman Express, влакове CFF и корабчета', neighbours: ['vaud'] }),
+        swissCanton({ slug: 'geneva', tier: 1, nameEn: 'Geneva', nameBg: 'Женева', nativeName: 'Genève (TPG / Léman Express)', citiesEn: ['Geneva', 'Geneva Airport', 'Carouge', 'Vernier', 'Meyrin', 'Annemasse links'], citiesBg: ['Женева', 'Летище Женева', 'Каруж', 'Верние'], operatorsEn: 'TPG (Transports publics genevois), Léman Express, SBB/CFF, Mouettes Genevoises', operatorsBg: 'TPG, Léman Express, SBB/CFF, Mouettes Genevoises', modesEn: 'Geneva trams, trolleybuses, buses, Léman Express cross-border rail, CFF trains and lake shuttles', modesBg: 'Трамваи, тролейбуси и автобуси TPG, Léman Express, влакове CFF и корабчета', screenshots: ['geneva-map', 'zurich-map'], neighbours: ['vaud'] }),
         swissCanton({ slug: 'basel-stadt', tier: 1, nameEn: 'Basel-Stadt', nameBg: 'Базел-град', nativeName: 'Basel-Stadt (BVB / TNW)', citiesEn: ['Basel', 'Basel SBB', 'Basel Badischer Bahnhof', 'Riehen', 'Bettingen'], citiesBg: ['Базел', 'Basel SBB', 'Риен'], operatorsEn: 'BVB (Basler Verkehrs-Betriebe), BLT, TNW, SBB, S-Bahn Basel', operatorsBg: 'BVB, BLT, TNW, SBB, S-Bahn Базел', modesEn: 'Basel trams (including cross-border lines), city buses and S-Bahn / SBB trains', modesBg: 'Трамваи в Базел, градски автобуси и влакове S-Bahn / SBB', neighbours: ['basel-landschaft', 'aargau', 'solothurn'] }),
         swissCanton({ slug: 'vaud', tier: 1, nameEn: 'Vaud', nameBg: 'Во', nativeName: 'Vaud / Lausanne', citiesEn: ['Lausanne', 'Montreux', 'Vevey', 'Yverdon-les-Bains', 'Nyon', 'Morges'], citiesBg: ['Лозана', 'Монтрьо', 'Веве', 'Ивердон', 'Нион'], operatorsEn: 'tl (Transports publics lausannois), Mobilis, LEB, MBC, CFF/SBB, CGN Lake Geneva boats', operatorsBg: 'tl Лозана, Mobilis, LEB, CFF/SBB, кораби CGN', modesEn: 'Lausanne Metro (M1 & M2), trolleybuses, buses, RER Vaud, CFF trains and Lake Geneva ferries', modesBg: 'Метро в Лозана (M1, M2), тролейбуси, автобуси, влакове RER/CFF и кораби', neighbours: ['geneva', 'fribourg', 'neuchatel', 'valais', 'bern'] }),
         swissCanton({ slug: 'lucerne', tier: 1, nameEn: 'Lucerne', nameBg: 'Люцерн', nativeName: 'Luzern', citiesEn: ['Lucerne (Luzern)', 'Emmen', 'Kriens', 'Horw', 'Sursee', 'Ebikon'], citiesBg: ['Люцерн', 'Емен', 'Кринс', 'Сурзе'], operatorsEn: 'vbl (Verkehrsbetriebe Luzern), Passepartout, SBB, Zentralbahn, BLS, SGV Lake Lucerne boats', operatorsBg: 'vbl Люцерн, Passepartout, SBB, Zentralbahn, кораби SGV', modesEn: 'Trolleybuses, buses, S-Bahn Luzern, SBB & Zentralbahn trains (with SBB track geometry on IR75) and lake boats', modesBg: 'Тролейбуси, автобуси, S-Bahn, влакове SBB и Zentralbahn и кораби по Люцернското езеро', neighbours: ['zug', 'aargau', 'bern', 'nidwalden', 'obwalden', 'schwyz'] }),

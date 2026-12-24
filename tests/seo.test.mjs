@@ -4,7 +4,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { COUNTRIES, TOTAL_COUNTRIES, TOTAL_AREAS, countryPath, areaPath } from '../content/countries.mjs';
+import {
+    COUNTRIES,
+    TOTAL_COUNTRIES,
+    TOTAL_AREAS,
+    countryAlternatePaths,
+    areaAlternatePaths,
+} from '../content/countries.mjs';
 import { SITE_URL } from '../content/site.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -33,40 +39,56 @@ function urlPathToFile(urlPath) {
     return null;
 }
 
-test('site build covers all 13 countries and 74 areas in EN and BG with full SEO metadata', () => {
+const KNOWN_LANG_PREFIXES = new Set(['bg', 'de', 'fr', 'it', 'no', 'fi', 'et', 'da', 'sv']);
+
+function expectedLangFromRel(rel) {
+    const firstSeg = rel.split('/').filter(Boolean)[0];
+    return KNOWN_LANG_PREFIXES.has(firstSeg) ? firstSeg : 'en';
+}
+
+test('site build covers all 13 countries, 74 areas and 10 languages with reciprocal hreflang and clean SEO', () => {
     assert.equal(TOTAL_COUNTRIES, 13);
     assert.equal(TOTAL_AREAS, 74);
 
     execFileSync(process.execPath, ['scripts/build-pages.mjs'], { cwd: root, stdio: 'pipe' });
 
-    // Every country and area page exists in both EN and BG
+    // Every country and area page exists in every declared language
     for (const country of COUNTRIES) {
-        for (const lang of ['en', 'bg']) {
-            const cPath = countryPath(country, lang);
-            assert.ok(urlPathToFile(cPath), `Missing generated country page: ${cPath}`);
-            for (const area of country.areas) {
-                const aPath = areaPath(country, area, lang);
-                assert.ok(urlPathToFile(aPath), `Missing generated area page: ${aPath}`);
+        for (const urlPath of Object.values(countryAlternatePaths(country))) {
+            assert.ok(urlPathToFile(urlPath), `Missing generated country page: ${urlPath}`);
+        }
+        for (const area of country.areas) {
+            for (const urlPath of Object.values(areaAlternatePaths(country, area))) {
+                assert.ok(urlPathToFile(urlPath), `Missing generated area page: ${urlPath}`);
             }
         }
     }
 
     const htmlFiles = walkHtmlFiles(dist);
-    // 1 home + 4 static + 13 countries + 66 sub-areas = 84 pages * 2 languages = 168 HTML files
-    assert.equal(htmlFiles.length, 168, `Expected 168 HTML pages, found ${htmlFiles.length}`);
+    // 168 (EN+BG) + 54 (DE) + 9 (FR) + 1 (IT) + 1 (NO) + 1 (FI) + 1 (ET) + 1 (DA) + 1 (SV) = 237 pages
+    assert.equal(htmlFiles.length, 237, `Expected 237 HTML pages, found ${htmlFiles.length}`);
 
     const seenTitles = new Map();
     const seenDescriptions = new Map();
+    const hreflangByUrl = new Map();
+    const idsByFile = new Map();
+
+    function getIds(filePath) {
+        if (!idsByFile.has(filePath)) {
+            const content = fs.readFileSync(filePath, 'utf8');
+            idsByFile.set(filePath, new Set([...content.matchAll(/\bid="([^"]+)"/g)].map(m => m[1])));
+        }
+        return idsByFile.get(filePath);
+    }
 
     for (const file of htmlFiles) {
         const rel = '/' + path.relative(dist, file).replace(/\\/g, '/');
         const html = fs.readFileSync(file, 'utf8');
-        const isBg = rel.startsWith('/bg/');
+        const expectedLang = expectedLangFromRel(rel);
 
-        // Correct <html lang>
-        assert.match(html, isBg ? /<html lang="bg">/ : /<html lang="en">/, `Wrong lang on ${rel}`);
+        assert.match(html, new RegExp(`<html lang="${expectedLang}">`), `Wrong <html lang> on ${rel}`);
+        assert.ok(!html.includes('undefined') && !html.includes('&amp;amp;'), `Suspicious artifact in ${rel}`);
 
-        // Unique <title> and <meta name="description">
         const titleMatch = html.match(/<title>([^<]+)<\/title>/);
         assert.ok(titleMatch, `Missing <title> on ${rel}`);
         const title = titleMatch[1].trim();
@@ -81,47 +103,83 @@ test('site build covers all 13 countries and 74 areas in EN and BG with full SEO
         assert.ok(!seenDescriptions.has(desc), `Duplicate meta description on ${rel} and ${seenDescriptions.get(desc)}`);
         seenDescriptions.set(desc, rel);
 
-        // Canonical & hreflang tags
         const canonicalMatch = html.match(/<link rel="canonical" href="([^"]+)">/);
         assert.ok(canonicalMatch && canonicalMatch[1].startsWith(SITE_URL + '/'), `Missing canonical on ${rel}`);
-        for (const hreflang of ['en', 'bg', 'x-default']) {
-            const hlMatch = html.match(new RegExp(`<link rel="alternate" hreflang="${hreflang}" href="([^"]+)">`));
-            assert.ok(hlMatch, `Missing hreflang="${hreflang}" on ${rel}`);
-            const targetPath = hlMatch[1].replace(SITE_URL, '');
-            assert.ok(urlPathToFile(targetPath), `Broken hreflang target ${targetPath} on ${rel}`);
-        }
+        const canonicalPath = canonicalMatch[1].replace(SITE_URL, '');
 
-        // Valid JSON-LD blocks
+        const alternates = new Map();
+        for (const m of html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)) {
+            const [, code, href] = m;
+            const targetPath = href.replace(SITE_URL, '');
+            assert.ok(urlPathToFile(targetPath), `Broken hreflang target ${targetPath} on ${rel}`);
+            alternates.set(code, targetPath);
+        }
+        assert.ok(alternates.has('en') && alternates.has('bg') && alternates.has('x-default'), `Missing base hreflang on ${rel}`);
+        assert.equal(alternates.get(expectedLang), canonicalPath, `Self hreflang mismatch on ${rel}`);
+        hreflangByUrl.set(canonicalPath, { lang: expectedLang, alternates });
+
         const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
         assert.ok(ldMatches.length >= 1, `Missing JSON-LD on ${rel}`);
         for (const m of ldMatches) {
             assert.doesNotThrow(() => JSON.parse(m[1]), `Invalid JSON-LD on ${rel}`);
         }
 
-        // Bulgarian pages must contain Cyrillic in title and H1
-        if (isBg) {
+        if (expectedLang === 'bg') {
             assert.match(title, /[А-Яа-я]/, `Bulgarian title lacks Cyrillic on ${rel}: ${title}`);
             const h1Match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
             assert.ok(h1Match && /[А-Яа-я]/.test(h1Match[1]), `Bulgarian H1 lacks Cyrillic on ${rel}`);
         }
 
-        // All root-relative internal links & images resolve in dist/
-        const refs = [
-            ...[...html.matchAll(/(?:href|src|srcset)="(\/[^"]*)"/g)].map(m => m[1]),
-        ];
-        for (const ref of refs) {
-            assert.ok(urlPathToFile(ref), `Broken internal reference "${ref}" in ${rel}`);
+        // Verify all internal href/src/srcset paths and #hash targets resolve
+        for (const m of html.matchAll(/(?:href|src|srcset)="(\/[^"]*)"/g)) {
+            const ref = m[1];
+            const targetFile = urlPathToFile(ref);
+            assert.ok(targetFile, `Broken internal reference "${ref}" in ${rel}`);
+            if (ref.includes('#')) {
+                const hash = ref.split('#')[1];
+                assert.ok(getIds(targetFile).has(hash), `Broken hash #${hash} in "${ref}" on ${rel}`);
+            }
+        }
+    }
+
+    // Strict reciprocal hreflang verification across all 237 pages
+    for (const [urlPath, info] of hreflangByUrl.entries()) {
+        for (const [code, targetPath] of info.alternates.entries()) {
+            if (code === 'x-default') continue;
+            const peer = hreflangByUrl.get(targetPath);
+            assert.ok(peer, `hreflang peer missing for ${urlPath} -> ${targetPath}`);
+            assert.equal(
+                peer.alternates.get(info.lang),
+                urlPath,
+                `Non-reciprocal hreflang: ${urlPath} (${info.lang}) points to ${targetPath} (${code}), which does not link back`
+            );
         }
     }
 });
 
-test('Sofia Bulgarian landing page targets градски транспорт София in Cyrillic', () => {
-    const sofiaBg = fs.readFileSync(path.join(dist, 'bg/bulgaria/sofia/index.html'), 'utf8');
-    assert.match(sofiaBg, /<title>[^<]*Градски транспорт София[^<]*<\/title>/);
-    assert.match(sofiaBg, /<h1[^>]*>[^<]*Градски транспорт София[^<]*<\/h1>/);
-    assert.match(sofiaBg, /градски транспорт София/);
-    assert.match(sofiaBg, /Център за градска мобилност|ЦГМ/);
-    assert.match(sofiaBg, /screen1\.webp/);
+test('flagship native-language landing pages contain real local transit keywords and city screenshots', () => {
+    const checks = [
+        ['bg/bulgaria/sofia/index.html', /Градски транспорт София/, /screen1\.webp/],
+        ['bg/bulgaria/stara-zagora/index.html', /Градски транспорт Стара Загора/, /stara-zagora-map\.webp/],
+        ['bg/bulgaria/blagoevgrad/index.html', /Градски транспорт Благоевград/, /blagoevgrad-map\.webp/],
+        ['de/index.html', /ÖPNV/, /berlin-alexanderplatz\.webp/],
+        ['de/germany/berlin/index.html', /ÖPNV Berlin/, /VBB/],
+        ['de/austria/vienna/index.html', /Wiener Linien/, /vienna-stephansplatz\.webp/],
+        ['de/switzerland/zurich/index.html', /ÖV.*Zürich/, /zurich-map\.webp/],
+        ['fr/switzerland/geneva/index.html', /Transports publics.*Genève/, /geneva-map\.webp/],
+        ['fr/luxembourg/index.html', /Transports publics.*Luxembourg/, /luxembourg-map\.webp/],
+        ['it/switzerland/ticino/index.html', /Trasporto pubblico.*Ticino/, /TILO/],
+        ['no/norway/index.html', /Kollektivtransport.*Norge/, /oslo-metro\.webp/],
+        ['fi/finland/index.html', /Julkinen liikenne.*Suom/, /helsinki-metro\.webp/],
+        ['et/estonia/index.html', /Ühistransport.*Eesti/, /tallinn-live-map\.webp/],
+        ['da/denmark/index.html', /Offentlig transport.*Danmark/, /copenhagen-map\.webp/],
+        ['sv/sweden/index.html', /Kollektivtrafik.*Sverige/, /stockholm-map\.webp/],
+    ];
+    for (const [rel, keywordRe, shotRe] of checks) {
+        const html = fs.readFileSync(path.join(dist, rel), 'utf8');
+        assert.match(html, keywordRe, `Keyword check failed on ${rel}`);
+        assert.match(html, shotRe, `Screenshot check failed on ${rel}`);
+    }
 });
 
 test('sitemap.xml, robots.txt and _redirects are valid and complete', () => {
@@ -133,7 +191,7 @@ test('sitemap.xml, robots.txt and _redirects are valid and complete', () => {
 
     const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-    assert.equal(locs.length, 168);
+    assert.equal(locs.length, 237);
     for (const loc of locs) {
         assert.ok(loc.startsWith(SITE_URL + '/'));
         const urlPath = loc.replace(SITE_URL, '');

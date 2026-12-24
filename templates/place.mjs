@@ -1,5 +1,14 @@
 import { UI, SCREENSHOTS } from '../content/site.mjs';
-import { countryPath, areaPath } from '../content/countries.mjs';
+import {
+    countryPath,
+    areaPath,
+    countryAlternatePaths,
+    areaAlternatePaths,
+    localizedCountryName,
+    localizedAreaName,
+} from '../content/countries.mjs';
+import { DE_COUNTRIES, buildGermanAreaCopy } from '../content/locales/de.mjs';
+import { NATIVE_COUNTRIES, NATIVE_AREAS } from '../content/locales/europe-native.mjs';
 import {
     esc,
     renderPage,
@@ -12,6 +21,58 @@ import {
 } from './layout.mjs';
 
 function buildDefaultAreaCopy(country, area, lang) {
+    if (lang === 'de') {
+        const de = buildGermanAreaCopy(country, area);
+        return {
+            title: de.title,
+            description: de.description,
+            h1: de.h1,
+            lead: de.lead,
+            editorial: de.editorial,
+            faqs: de.faqs,
+            liveSummary: de.liveSummary,
+            badges: de.badges,
+            modes: area.modes.en,
+            operators: area.operators.en,
+            cities: area.cities.en,
+        };
+    }
+
+    if (lang !== 'en' && lang !== 'bg') {
+        const native = NATIVE_AREAS[lang]?.[country.slug]?.[area.slug];
+        if (!native) throw new Error(`Missing native area copy for ${lang}/${country.slug}/${area.slug}`);
+        const badges = lang === 'fr'
+            ? ['Prévisions temps réel', 'Horaires hors ligne', 'Sans publicité']
+            : ['Previsioni in tempo reale', 'Orari offline', 'Senza pubblicità'];
+        const faqs = lang === 'fr'
+            ? [
+                { q: `Quels transports sont couverts dans le canton (${native.name}) ?`, a: `${native.modes}, opérés par ${native.operators}.` },
+                { q: `Les retards en temps réel sont-ils inclus pour ${native.name} ?`, a: native.liveSummary },
+                { q: `Puis-je utiliser SPT hors ligne à ${native.name} ?`, a: `Oui. Après le téléchargement du canton dans les réglages, la recherche d’arrêts, les horaires et les itinéraires fonctionnent sans connexion.` },
+            ]
+            : [
+                { q: `Quali mezzi sono coperti in ${native.name}?`, a: `${native.modes} gestiti da ${native.operators}.` },
+                { q: `Sono inclusi i ritardi in tempo reale per il ${native.name}?`, a: native.liveSummary },
+                { q: `Posso usare SPT offline in ${native.name}?`, a: `Sì. Dopo aver scaricato il cantone nelle impostazioni, fermate, orari e percorsi funzionano anche offline.` },
+            ];
+        return {
+            title: native.title,
+            description: native.description,
+            h1: native.h1,
+            lead: native.lead,
+            editorial: [
+                `<strong>${esc(native.name)}</strong> — ${esc(native.lead)}`,
+                esc(native.liveSummary),
+            ],
+            faqs,
+            liveSummary: native.liveSummary,
+            badges,
+            modes: native.modes,
+            operators: native.operators,
+            cities: native.cities,
+        };
+    }
+
     const isBg = lang === 'bg';
     const areaName = area.name[lang];
     const countryName = country.name[lang];
@@ -40,19 +101,15 @@ function buildDefaultAreaCopy(country, area, lang) {
                 `${esc(area.liveCapabilities.summary.bg)}`,
             ],
             faqs: [
-                {
-                    q: `Кои видове транспорт са включени в ${areaName}?`,
-                    a: `${area.modes.bg}, предоставени чрез ${area.operators.bg}.`,
-                },
-                {
-                    q: `Има ли данни на живо за ${areaName}?`,
-                    a: area.liveCapabilities.summary.bg,
-                },
-                {
-                    q: `Работи ли SPT офлайн в ${areaName}?`,
-                    a: `Да. След като изтеглите пакета за ${areaName} в Настройки, разглеждането на спирки, разписанията и планирането на маршрути работят и без мобилен интернет.`,
-                },
+                { q: `Кои видове транспорт са включени в ${areaName}?`, a: `${area.modes.bg}, предоставени чрез ${area.operators.bg}.` },
+                { q: `Има ли данни на живо за ${areaName}?`, a: area.liveCapabilities.summary.bg },
+                { q: `Работи ли SPT офлайн в ${areaName}?`, a: `Да. След като изтеглите пакета за ${areaName} в Настройки, разглеждането на спирки, разписанията и планирането на маршрути работят и без мобилен интернет.` },
             ],
+            liveSummary: area.liveCapabilities.summary.bg,
+            badges: area.liveCapabilities.badges.bg,
+            modes: area.modes.bg,
+            operators: area.operators.bg,
+            cities: area.cities.bg,
         };
     }
 
@@ -77,25 +134,80 @@ function buildDefaultAreaCopy(country, area, lang) {
             `${esc(area.liveCapabilities.summary.en)}`,
         ],
         faqs: [
-            {
-                q: `What public transport is covered in ${areaName}?`,
-                a: `SPT covers ${area.modes.en} across ${area.cities.en.join(', ')} using official schedules from ${area.operators.en}.`,
-            },
-            {
-                q: `Does ${areaName} have live departures or live vehicles in SPT?`,
-                a: area.liveCapabilities.summary.en,
-            },
-            {
-                q: `Can I use SPT offline in ${areaName}?`,
-                a: `Yes. Once you download ${areaName} in Settings, nearby stop lookup, line timetables and transfer journey planning all work offline with zero ads or account required.`,
-            },
+            { q: `What public transport is covered in ${areaName}?`, a: `SPT covers ${area.modes.en} across ${area.cities.en.join(', ')} using official schedules from ${area.operators.en}.` },
+            { q: `Does ${areaName} have live departures or live vehicles in SPT?`, a: area.liveCapabilities.summary.en },
+            { q: `Can I use SPT offline in ${areaName}?`, a: `Yes. Once you download ${areaName} in Settings, nearby stop lookup, line timetables and transfer journey planning all work offline with zero ads or account required.` },
         ],
+        liveSummary: area.liveCapabilities.summary.en,
+        badges: area.liveCapabilities.badges.en,
+        modes: area.modes.en,
+        operators: area.operators.en,
+        cities: area.cities.en,
+    };
+}
+
+function resolveCountryCopy(country, lang) {
+    if (lang === 'en' || lang === 'bg') {
+        return {
+            name: country.name[lang],
+            countLabel: country.countLabel[lang],
+            title: country.seo.title[lang],
+            description: country.seo.description[lang],
+            h1: country.seo.h1[lang],
+            lead: country.seo.lead[lang],
+            badges: country.liveBadges[lang],
+            summary: country.summary[lang],
+            dataSourcesSummary: country.dataSourcesSummary[lang],
+            editorial: country.seo.editorial?.[lang] || [],
+            faqs: country.seo.faqs?.[lang] || [],
+            modes: country.modes?.[lang],
+            operators: country.operators?.[lang],
+            cities: country.cities?.[lang],
+        };
+    }
+    if (lang === 'de') {
+        const de = DE_COUNTRIES[country.slug];
+        if (!de) throw new Error(`Missing German country copy for ${country.slug}`);
+        return {
+            name: de.name,
+            countLabel: de.countLabel,
+            title: de.title,
+            description: de.description,
+            h1: de.h1,
+            lead: de.lead,
+            badges: de.badges,
+            summary: de.liveSummary || de.summary,
+            dataSourcesSummary: de.dataSourcesSummary,
+            editorial: de.editorial || [],
+            faqs: de.faqs || [],
+            modes: de.modes,
+            operators: de.operators,
+            cities: de.cities,
+        };
+    }
+    const native = NATIVE_COUNTRIES[lang]?.[country.slug];
+    if (!native) throw new Error(`Missing native country copy for ${lang}/${country.slug}`);
+    return {
+        name: native.countryName,
+        countLabel: native.countLabel,
+        title: native.title,
+        description: native.description,
+        h1: native.h1,
+        lead: native.lead,
+        badges: native.badges,
+        summary: native.liveSummary,
+        dataSourcesSummary: native.dataSourcesSummary,
+        editorial: native.editorial || [],
+        faqs: native.faqs || [],
+        modes: native.modes,
+        operators: native.operators,
+        cities: native.cities,
     };
 }
 
 function renderFaqsSection(faqs, lang) {
     if (!faqs || faqs.length === 0) return '';
-    const t = UI[lang];
+    const t = UI[lang] || UI.en;
     return `<section class="place-section" aria-labelledby="faq-title">
         <div class="page-wrap">
             <h2 id="faq-title" class="section-heading">${esc(t.labels.faqTitle)}</h2>
@@ -110,18 +222,18 @@ function renderFaqsSection(faqs, lang) {
 }
 
 export function renderCountryPage(country, lang = 'en') {
-    const isBg = lang === 'bg';
-    const t = UI[lang];
-    const homeHref = isBg ? '/bg/' : '/';
+    const t = UI[lang] || UI.en;
+    const copy = resolveCountryCopy(country, lang);
     const cHref = countryPath(country, lang);
-    const dataSourcesHref = `${isBg ? '/bg/data-sources/' : '/data-sources/'}#${lang}-${country.dataSourceAnchor}`;
+    const dataSourceLangAnchor = lang === 'bg' ? 'bg' : 'en';
+    const dataSourcesHref = `${t.dataSourcesHref}#${dataSourceLangAnchor}-${country.dataSourceAnchor}`;
 
     const breadcrumbs = [
-        { label: t.labels.home, href: homeHref },
-        { label: country.name[lang], href: cHref },
+        { label: t.labels.home, href: t.homeHref },
+        { label: copy.name, href: cHref },
     ];
 
-    const badgesHtml = country.liveBadges[lang].map(b =>
+    const badgesHtml = copy.badges.map(b =>
         `<span class="badge${country.tier === 1 ? ' live' : ''}">${esc(b)}</span>`
     ).join('');
 
@@ -135,13 +247,13 @@ export function renderCountryPage(country, lang = 'en') {
                 <div class="info-grid">
                     <div class="info-card">
                         <h2>${esc(t.labels.modesAndCities)}</h2>
-                        <p><strong>${esc(isBg ? 'Видове транспорт:' : 'Modes:')}</strong> ${esc(country.modes[lang])}</p>
-                        <p><strong>${esc(isBg ? 'Оператори:' : 'Operators:')}</strong> ${esc(country.operators[lang])}</p>
-                        <ul class="city-chips">${country.cities[lang].map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+                        <p><strong>${esc(t.labels.modesPrefix)}</strong> ${esc(copy.modes)}</p>
+                        <p><strong>${esc(t.labels.operatorsPrefix)}</strong> ${esc(copy.operators)}</p>
+                        <ul class="city-chips">${copy.cities.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
                     </div>
                     <div class="info-card">
                         <h2>${esc(t.labels.liveData)}</h2>
-                        <p>${esc(country.summary[lang])}</p>
+                        <p>${esc(copy.summary)}</p>
                     </div>
                     <div class="info-card">
                         <h2>${esc(t.labels.offlineRouting)}</h2>
@@ -149,7 +261,7 @@ export function renderCountryPage(country, lang = 'en') {
                     </div>
                     <div class="info-card">
                         <h2>${esc(t.labels.dataSourcesCard)}</h2>
-                        <p>${esc(country.dataSourcesSummary[lang])}</p>
+                        <p>${esc(copy.dataSourcesSummary)}</p>
                         <p><a href="${esc(dataSourcesHref)}">${esc(t.labels.dataSourcesLink)}</a></p>
                     </div>
                 </div>
@@ -158,11 +270,19 @@ export function renderCountryPage(country, lang = 'en') {
     } else {
         const areaCards = country.areas.map(area => {
             const href = areaPath(country, area, lang);
+            const aName = localizedAreaName(country, area, lang);
             const hasLive = area.liveCapabilities.positions || area.liveCapabilities.delays || area.liveCapabilities.boards;
-            const liveLabel = area.liveCapabilities.badges[lang][0];
+            const liveLabel = lang === 'bg'
+                ? area.liveCapabilities.badges.bg[0]
+                : lang === 'de'
+                    ? buildGermanAreaCopy(country, area).badges[0]
+                    : lang === 'fr'
+                        ? 'Prévisions temps réel'
+                        : area.liveCapabilities.badges.en[0];
+            const cityList = (lang === 'bg' ? area.cities.bg : area.cities.en).slice(0, 4).join(' · ');
             return `<a class="area-card" href="${esc(href)}">
-                <h3>${esc(area.name[lang])}</h3>
-                <span class="area-cities">${esc(area.cities[lang].slice(0, 4).join(' · '))}</span>
+                <h3>${esc(aName)}</h3>
+                <span class="area-cities">${esc(cityList)}</span>
                 <div class="area-badges">
                     <span class="badge${hasLive ? ' live' : ''}">${esc(liveLabel)}</span>
                 </div>
@@ -171,11 +291,7 @@ export function renderCountryPage(country, lang = 'en') {
 
         detailsCards = `<section class="place-section" aria-labelledby="areas-title">
             <div class="page-wrap">
-                <h2 id="areas-title" class="section-heading">${esc(t.labels.areasIn(country.name[lang]))}</h2>
-                <p class="section-sub">${esc(isBg
-                    ? `Изберете конкретен град или регион в ${country.name.bg}, за да видите покритите линии, данни на живо и разписания.`
-                    : `Select any area in ${country.name.en} to view covered cities, operators, live capabilities and offline timetables.`
-                )}</p>
+                <h2 id="areas-title" class="section-heading">${esc(t.labels.areasIn(copy.name))}</h2>
                 <div class="area-grid">
                     ${areaCards}
                 </div>
@@ -186,11 +302,11 @@ export function renderCountryPage(country, lang = 'en') {
                 <div class="info-grid">
                     <div class="info-card">
                         <h2>${esc(t.labels.liveData)}</h2>
-                        <p>${esc(country.summary[lang])}</p>
+                        <p>${esc(copy.summary)}</p>
                     </div>
                     <div class="info-card">
                         <h2>${esc(t.labels.dataSourcesCard)}</h2>
-                        <p>${esc(country.dataSourcesSummary[lang])}</p>
+                        <p>${esc(copy.dataSourcesSummary)}</p>
                         <p><a href="${esc(dataSourcesHref)}">${esc(t.labels.dataSourcesLink)}</a></p>
                     </div>
                 </div>
@@ -198,22 +314,20 @@ export function renderCountryPage(country, lang = 'en') {
         </section>`;
     }
 
-    const editorialHtml = country.seo.editorial?.[lang]?.length
-        ? `<section class="place-section"><div class="page-wrap"><div class="editorial-block">${country.seo.editorial[lang].map(p => `<p>${p}</p>`).join('\n')}</div></div></section>`
-        : '';
+    const editorialHtml = copy.editorial.length
+        ? `<section class="place-section"><div class="page-wrap"><div class="editorial-block">${copy.editorial.map(p => `<p>${p}</p>`).join('\n')}</div>${t.labels.appUiNote ? `<div class="note-box">${esc(t.labels.appUiNote)}</div>` : ''}</div></section>`
+        : (t.labels.appUiNote ? `<section class="place-section"><div class="page-wrap"><div class="note-box">${esc(t.labels.appUiNote)}</div></div></section>` : '');
 
     const shotsSection = country.screenshots?.length
         ? renderScreenshotsCarousel({
             shotKeys: country.screenshots,
             lang,
-            heading: isBg ? `SPT в ${country.name.bg}` : `SPT in ${country.name.en}`,
+            heading: t.labels.shotsIn(copy.name),
             subtitle: '',
             linkCaptions: false,
             bandClass: 'place-shots-band',
         })
         : '';
-
-    const faqs = country.seo.faqs?.[lang] || [];
 
     const bodyHtml = `
 ${renderBreadcrumbs(breadcrumbs)}
@@ -222,10 +336,10 @@ ${renderBreadcrumbs(breadcrumbs)}
         <div class="place-hero-card">
             <div class="place-eyebrow">
                 <span class="code-badge" aria-hidden="true">${esc(country.code)}</span>
-                <span>${esc(country.name[lang])} · ${esc(country.countLabel[lang])}</span>
+                <span>${esc(copy.name)} · ${esc(copy.countLabel)}</span>
             </div>
-            <h1>${esc(country.seo.h1[lang])}</h1>
-            <p class="place-lead">${esc(country.seo.lead[lang])}</p>
+            <h1>${esc(copy.h1)}</h1>
+            <p class="place-lead">${esc(copy.lead)}</p>
             <div class="badge-row">${badgesHtml}</div>
             ${renderStoreActions(lang)}
         </div>
@@ -234,57 +348,61 @@ ${renderBreadcrumbs(breadcrumbs)}
 ${shotsSection}
 ${editorialHtml}
 ${detailsCards}
-${renderFaqsSection(faqs, lang)}
+${renderFaqsSection(copy.faqs, lang)}
 `;
 
     return renderPage({
         lang,
-        title: country.seo.title[lang],
-        description: country.seo.description[lang],
+        title: copy.title,
+        description: copy.description,
         canonicalPath: cHref,
-        alternatePaths: {
-            en: countryPath(country, 'en'),
-            bg: countryPath(country, 'bg'),
-        },
+        alternatePaths: countryAlternatePaths(country),
         activeNav: 'coverage',
         ogImage,
         jsonLd: [
             softwareAppJsonLd({
                 lang,
-                description: country.seo.description[lang],
+                description: copy.description,
                 areaServed: country.name.en,
             }),
             breadcrumbJsonLd(breadcrumbs),
-            faqJsonLd(faqs),
+            faqJsonLd(copy.faqs),
         ],
         bodyHtml,
     });
 }
 
 export function renderAreaPage(country, area, lang = 'en') {
-    const isBg = lang === 'bg';
-    const t = UI[lang];
-    const homeHref = isBg ? '/bg/' : '/';
+    const t = UI[lang] || UI.en;
+    const cName = localizedCountryName(country, lang);
+    const aName = localizedAreaName(country, area, lang);
     const cHref = countryPath(country, lang);
     const aHref = areaPath(country, area, lang);
-    const dataSourcesHref = `${isBg ? '/bg/data-sources/' : '/data-sources/'}#${lang}-${country.dataSourceAnchor}`;
+    const dataSourceLangAnchor = lang === 'bg' ? 'bg' : 'en';
+    const dataSourcesHref = `${t.dataSourcesHref}#${dataSourceLangAnchor}-${country.dataSourceAnchor}`;
 
     const defaults = buildDefaultAreaCopy(country, area, lang);
-    const title = area.customCopy?.title?.[lang] || defaults.title;
-    const description = area.customCopy?.description?.[lang] || defaults.description;
-    const h1 = area.customCopy?.h1?.[lang] || defaults.h1;
-    const lead = area.customCopy?.lead?.[lang] || defaults.lead;
-    const editorial = area.customCopy?.editorial?.[lang] || defaults.editorial;
-    const faqs = area.customCopy?.faqs?.[lang] || defaults.faqs;
+    const title = (lang === 'en' || lang === 'bg') && area.customCopy?.title?.[lang] ? area.customCopy.title[lang] : defaults.title;
+    const description = (lang === 'en' || lang === 'bg') && area.customCopy?.description?.[lang] ? area.customCopy.description[lang] : defaults.description;
+    const h1 = (lang === 'en' || lang === 'bg') && area.customCopy?.h1?.[lang] ? area.customCopy.h1[lang] : defaults.h1;
+    const lead = (lang === 'en' || lang === 'bg') && area.customCopy?.lead?.[lang] ? area.customCopy.lead[lang] : defaults.lead;
+    const editorial = (lang === 'en' || lang === 'bg') && area.customCopy?.editorial?.[lang] ? area.customCopy.editorial[lang] : defaults.editorial;
+    const faqs = (lang === 'en' || lang === 'bg') && area.customCopy?.faqs?.[lang] ? area.customCopy.faqs[lang] : defaults.faqs;
+
+    const dataSourcesSummary = lang === 'bg'
+        ? country.dataSourcesSummary.bg
+        : lang === 'de'
+            ? (DE_COUNTRIES[country.slug]?.dataSourcesSummary || country.dataSourcesSummary.en)
+            : (NATIVE_COUNTRIES[lang]?.[country.slug]?.dataSourcesSummary || country.dataSourcesSummary.en);
 
     const breadcrumbs = [
-        { label: t.labels.home, href: homeHref },
-        { label: country.name[lang], href: cHref },
-        { label: area.name[lang], href: aHref },
+        { label: t.labels.home, href: t.homeHref },
+        { label: cName, href: cHref },
+        { label: aName, href: aHref },
     ];
 
     const hasLive = area.liveCapabilities.positions || area.liveCapabilities.delays || area.liveCapabilities.boards;
-    const badgesHtml = area.liveCapabilities.badges[lang].map((b, i) =>
+    const badgesHtml = defaults.badges.map((b, i) =>
         `<span class="badge${hasLive && i < 2 ? ' live' : ''}">${esc(b)}</span>`
     ).join('');
 
@@ -296,7 +414,7 @@ export function renderAreaPage(country, area, lang = 'en') {
         ? renderScreenshotsCarousel({
             shotKeys,
             lang,
-            heading: isBg ? `Как изглежда SPT за ${area.name.bg}` : `See SPT in action`,
+            heading: t.labels.shotsIn(aName),
             subtitle: '',
             linkCaptions: false,
             bandClass: 'place-shots-band',
@@ -310,10 +428,10 @@ export function renderAreaPage(country, area, lang = 'en') {
 
     const neighbourHtml = `<section class="place-section" aria-labelledby="related-title">
         <div class="page-wrap">
-            <h2 id="related-title" class="section-heading">${esc(t.labels.relatedAreas(country.name[lang]))}</h2>
+            <h2 id="related-title" class="section-heading">${esc(t.labels.relatedAreas(cName))}</h2>
             <ul class="neighbor-list">
-                <li><a href="${esc(cHref)}">← ${esc(isBg ? `Всички райони в ${country.name.bg}` : `All areas in ${country.name.en}`)}</a></li>
-                ${neighbours.map(n => `<li><a href="${esc(areaPath(country, n, lang))}">${esc(n.name[lang])}</a></li>`).join('\n                ')}
+                <li><a href="${esc(cHref)}">← ${esc(t.labels.allAreasIn(cName))}</a></li>
+                ${neighbours.map(n => `<li><a href="${esc(areaPath(country, n, lang))}">${esc(localizedAreaName(country, n, lang))}</a></li>`).join('\n                ')}
             </ul>
         </div>
     </section>`;
@@ -325,7 +443,7 @@ ${renderBreadcrumbs(breadcrumbs)}
         <div class="place-hero-card">
             <div class="place-eyebrow">
                 <span class="code-badge" aria-hidden="true">${esc(country.code)}</span>
-                <span>${esc(country.name[lang])} · ${esc(area.nativeName || area.name[lang])}</span>
+                <span>${esc(cName)} · ${esc(area.nativeName || aName)}</span>
             </div>
             <h1>${esc(h1)}</h1>
             <p class="place-lead">${esc(lead)}</p>
@@ -340,6 +458,7 @@ ${shotsSection}
         <div class="editorial-block">
             ${editorial.map(p => `<p>${p}</p>`).join('\n            ')}
         </div>
+        ${t.labels.appUiNote ? `<div class="note-box">${esc(t.labels.appUiNote)}</div>` : ''}
     </div>
 </section>
 <section class="place-section">
@@ -347,13 +466,13 @@ ${shotsSection}
         <div class="info-grid">
             <div class="info-card">
                 <h2>${esc(t.labels.modesAndCities)}</h2>
-                <p><strong>${esc(isBg ? 'Транспорт:' : 'Modes:')}</strong> ${esc(area.modes[lang])}</p>
-                <p><strong>${esc(isBg ? 'Оператори:' : 'Operators:')}</strong> ${esc(area.operators[lang])}</p>
-                <ul class="city-chips">${area.cities[lang].map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+                <p><strong>${esc(t.labels.modesPrefix)}</strong> ${esc(defaults.modes)}</p>
+                <p><strong>${esc(t.labels.operatorsPrefix)}</strong> ${esc(defaults.operators)}</p>
+                <ul class="city-chips">${defaults.cities.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
             </div>
             <div class="info-card">
                 <h2>${esc(t.labels.liveData)}</h2>
-                <p>${esc(area.liveCapabilities.summary[lang])}</p>
+                <p>${esc(defaults.liveSummary)}</p>
             </div>
             <div class="info-card">
                 <h2>${esc(t.labels.offlineRouting)}</h2>
@@ -361,7 +480,7 @@ ${shotsSection}
             </div>
             <div class="info-card">
                 <h2>${esc(t.labels.dataSourcesCard)}</h2>
-                <p>${esc(country.dataSourcesSummary[lang])}</p>
+                <p>${esc(dataSourcesSummary)}</p>
                 <p><a href="${esc(dataSourcesHref)}">${esc(t.labels.dataSourcesLink)}</a></p>
             </div>
         </div>
@@ -376,10 +495,7 @@ ${renderFaqsSection(faqs, lang)}
         title,
         description,
         canonicalPath: aHref,
-        alternatePaths: {
-            en: areaPath(country, area, 'en'),
-            bg: areaPath(country, area, 'bg'),
-        },
+        alternatePaths: areaAlternatePaths(country, area),
         activeNav: 'coverage',
         ogImage,
         jsonLd: [

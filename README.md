@@ -8,19 +8,19 @@ The [coverage section](https://spt.fyi/#coverage) lists the areas in the release
 
 ## Pages
 
-The static site generator (`scripts/generate-site.mjs`, invoked by `npm run build`) produces crawlable English (`/`) and Bulgarian (`/bg/`) pages into `dist/`:
+The static site generator (`scripts/generate-site.mjs`, invoked by `npm run build`) produces **237 crawlable static HTML pages across 10 languages** (`en`, `bg`, `de`, `fr`, `it`, `no`, `fi`, `et`, `da`, `sv`) into `dist/`:
 
-- **Homepage** (`/` and `/bg/`) — Hero, feature grid, live-data spotlight, multi-city screenshot carousel, and linked 13-country / 74-area coverage index
-- **Country & area landing pages** (`/<country>/`, `/<country>/<area>/`, and `/bg/...`) — 79 distinct geographic pages per language (13 countries, 74 timetable areas) with local copy, screenshots, live vs. timetable details, structured data (`SoftwareApplication`, `BreadcrumbList`, `FAQPage`), and cross-links
+- **Homepage** (`/`, `/bg/`, `/de/`) — Hero, feature grid, live-data spotlight, multi-city screenshot carousel, and linked 13-country / 74-area coverage index
+- **Country & area landing pages** (`/<country>/`, `/<country>/<area>/`, `/bg/...`, plus native local-language pages in `/de/` for DACH + Liechtenstein, `/fr/` for French-speaking Switzerland & Luxembourg, `/it/` for Ticino, `/no/` for Norway, `/fi/` for Finland, `/et/` for Estonia, `/da/` for Denmark, and `/sv/` for Sweden) — every page has local copy, city screenshots, live vs. timetable details, reciprocal `hreflang`, and JSON-LD (`SoftwareApplication`, `BreadcrumbList`, `FAQPage`)
 - **Core pages** (`/android/`, `/data-sources/`, `/support/`, `/privacy/` and `/bg/...`, with `.html` 301 redirects in `_redirects`) — generated from the tracked `android.html`, `data-sources.html`, `support.html`, and `privacy.html` source files
-- **SEO artifacts** — `sitemap.xml` (with `hreflang` alternates), `robots.txt`, and `_redirects`
+- **SEO artifacts** — `sitemap.xml` (with reciprocal `hreflang` alternates), `robots.txt`, and `_redirects`
 
 ## Content & Assets
 
-- `content/` — Site strings, screenshot registry, and structured coverage data for all 13 countries and 74 areas
+- `content/` — Site strings, screenshot registry, structured coverage data for all 13 countries and 74 areas, and native European locale copy (`content/locales/`)
 - `templates/` — Shared HTML layout, homepage, country/area pages, and static page wrappers
 - `assets/` — Shared stylesheet (`styles.css`) and script (`site.js`)
-- `screenshots/` — Optimized WebP + JPEG screenshots from London, Oslo, Helsinki, VR Finland, Vienna, Graz, Berlin, Hesse, Tallinn, Elron Estonia, and Dublin
+- `screenshots/` — Optimized WebP + JPEG screenshots across all 13 countries (London, Oslo, Helsinki, VR Finland, Vienna, Graz, Innsbruck/Tyrol, Berlin, Hesse, Zürich, Geneva, Stara Zagora, Blagoevgrad, Tallinn, Elron Estonia, Dublin, Luxembourg, Copenhagen, and Stockholm)
 - `screen1.png` through `screen9.png` (and `.webp`) — Sofia app screenshots
 - `icon.png`, `icon-256.png`, `icon-512.png`, `apple-touch-icon.png`, `favicon.ico`, `favicon-32.png` — App icons and favicons
 
