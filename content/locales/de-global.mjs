@@ -1,7 +1,51 @@
-// German (de) translations for the remaining 9 countries + 17 areas (non-DACHL)
+// German (de) translations for the remaining 11 countries + 17 areas (non-DACHL)
 // so that German (/de/) is a complete first-class language across every single page.
 
 export const DE_OTHER_COUNTRIES = {
+    netherlands: {
+        name: 'Niederlande',
+        countLabel: 'Landesweit',
+        title: 'ÖPNV Niederlande — Amsterdam GVB, NS-Züge & OVapi Live-Karte | SPT',
+        description: 'Live-Fahrzeugkarte, Echtzeit-Verspätungen, Ausfälle und Störungsmeldungen für die gesamten Niederlande über OVapi: Amsterdam (GVB), Rotterdam (RET), Den Haag, Utrecht & NS-Züge.',
+        h1: 'Öffentlicher Verkehr in den Niederlanden — OVapi Live-Karte & NS-Züge',
+        lead: 'Ein landesweiter Download für die gesamten Niederlande: Live-GPS-Positionen, Verspätungen und Verkehrsmeldungen für Amsterdam (GVB), Rotterdam (RET), Den Haag (HTM), Utrecht, Schiphol und NS-Züge.',
+        badges: ['Live-GPS landesweit', 'Live-Verspätungen & Ausfälle', 'Live-Verkehrsmeldungen'],
+        modes: 'NS Intercity- & Sprinter-Züge, Regionalbahnen, Metro (Amsterdam & Rotterdam), Straßenbahnen (Amsterdam, Rotterdam, Den Haag, Utrecht), Stadt- & R-net-Busse und IJ-Fähren',
+        operators: 'OVapi nationale Open-Data-Plattform — NS, GVB (Amsterdam), RET (Rotterdam), HTM (Den Haag), U-OV, Arriva, Connexxion, Keolis, Qbuzz, EBS, Transdev & Waterbus',
+        cities: ['Amsterdam (GVB)', 'Rotterdam (RET)', 'Den Haag (HTM)', 'Utrecht (U-OV)', 'Eindhoven', 'Groningen', 'Maastricht', 'Flughafen Schiphol & NS'],
+        summary: 'Ein landesweiter Download deckt NS-Züge, Metro, Trams, Busse und Fähren in den gesamten Niederlanden ab. Live-Feeds von OVapi liefern GPS-Positionen, Verspätungen, Ausfälle und Meldungen landesweit.',
+        dataSourcesSummary: 'Offizieller niederländischer Nationalfahrplan und Live-GTFS-RT-Daten (Fahrzeugpositionen, Verspätungen & Meldungen) von OVapi (gtfs.ovapi.nl, CC0 1.0).',
+        editorial: [
+            '<strong>Vollständige Live-Abdeckung für die gesamten Niederlande.</strong> Über die offenen OVapi-Daten vereint ein Download alle NS-Züge, GVB-Trams, Metro und IJ-Fähren in Amsterdam, RET in Rotterdam, HTM in Den Haag, U-OV in Utrecht sowie sämtliche Regionalbusse.',
+            'Echte GPS-Positionen aktualisieren die Karte fortlaufend, während Live-Verspätungen und Störungsmeldungen Abfahrtstafeln und Umsteigeverbindungen auf aktuellem Stand halten — komplett ohne Werbung.',
+        ],
+        faqs: [
+            { q: 'Zeigt SPT Live-Fahrzeuge in Amsterdam, Rotterdam und für NS-Züge?', a: 'Ja. SPT nutzt die landesweiten OVapi-GTFS-Realtime-Feeds für Live-Positionen, Verspätungen und Störungsmeldungen bei GVB, RET, HTM, U-OV, NS und Regionalbetreibern.' },
+            { q: 'Sind Züge zum Flughafen Schiphol und die Amsterdamer IJ-Fähren enthalten?', a: 'Ja. Sowohl NS-Züge und R-net-Busse nach Schiphol als auch die kostenlosen GVB-Fähren über das IJ (F3, F4, F6, F7) sind enthalten.' },
+        ],
+    },
+    lithuania: {
+        name: 'Litauen',
+        countLabel: 'Landesweit',
+        title: 'ÖPNV Litauen — Vilnius, Kaunas, Klaipėda & LTG Link Live-Karte | SPT',
+        description: 'Live-Busse und O-Busse auf der Karte in Vilnius, Kaunas und Klaipėda, Echtzeit-Verspätungen, Verkehrsmeldungen sowie Fahrpläne für LTG-Link-Züge und Überlandbusse in ganz Litauen.',
+        h1: 'Öffentlicher Verkehr in Litauen — Vilnius Live-Karte, Kaunas & Bahn',
+        lead: 'Verfolgen Sie Stadtbusse, Expressbusse (1G–6G) und O-Busse live in Vilnius (JUDU), Kaunas und Klaipėda — samt Live-Verspätungen, Meldungen und Offline-Fahrplänen für LTG-Link-Züge.',
+        badges: ['Live-GPS-Positionen', 'Echtzeit-Verspätungen', 'Live-Meldungen'],
+        modes: 'O-Busse in Vilnius & Kaunas, Expressbusse (1G–6G), Stadt- & Überlandbusse, LTG-Link-Reisezüge und Fähren in Klaipėda',
+        operators: 'VisiMaršrutai.lt (LTSA National Access Point) — JUDU / VVT Vilnius, Kauno autobusai, Klaipėda, LTG Link & Regionalbusse',
+        cities: ['Vilnius (JUDU / VVT)', 'Kaunas', 'Klaipėda', 'Šiauliai', 'Panevėžys', 'Alytus', 'Trakai', 'LTG-Link-Züge'],
+        summary: 'Ein landesweiter Download deckt den Stadtverkehr in Vilnius, Kaunas, Klaipėda, Šiauliai und Panevėžys sowie Überlandbusse und LTG-Link-Züge ab. Live-Feeds von VisiMaršrutai liefern GPS-Positionen, Verspätungen und Meldungen.',
+        dataSourcesSummary: 'Offizieller litauischer Nationalfahrplan und Live-GTFS-RT-Daten (Positionen, Verspätungen & Meldungen) von VisiMaršrutai.lt (LTSA).',
+        editorial: [
+            '<strong>Ganz Litauen in einem kompakten Offline-Download.</strong> Über das offizielle Portal VisiMaršrutai.lt vereint SPT den gesamten Stadtverkehr in Vilnius, Kaunas, Klaipėda, Šiauliai und Panevėžys mit Überlandbussen und LTG-Link-Zügen.',
+            'Live-GPS-Positionen, Verspätungen und Verkehrsmeldungen aktualisieren Karte und Haltestellen laufend, während Fahrpläne und Routenplanung auch offline funktionieren.',
+        ],
+        faqs: [
+            { q: 'Zeigt SPT Busse und O-Busse in Vilnius, Kaunas und Klaipėda live?', a: 'Ja. SPT empfängt die landesweiten VisiMaršrutai.lt-GTFS-Realtime-Feeds für Live-GPS-Positionen, Verspätungen und Verkehrsmeldungen.' },
+            { q: 'Sind LTG-Link-Züge und der Flughafenbus in Vilnius enthalten?', a: 'Ja. Alle LTG-Link-Zugverbindungen (z. B. Vilnius–Kaunas, Vilnius–Klaipėda, Vilnius–Trakai) sowie die Busse zum Flughafen Vilnius sind enthalten.' },
+        ],
+    },
     bulgaria: {
         name: 'Bulgarien',
         countLabel: '5 Städte',

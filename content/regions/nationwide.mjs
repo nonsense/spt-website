@@ -85,6 +85,91 @@ export const nationwideCountries = [
         areas: [],
     },
     {
+        slug: 'netherlands',
+        code: 'NL',
+        tier: 1,
+        nationwide: true,
+        dataSourceAnchor: 'nl',
+        name: { en: 'Netherlands', bg: 'Нидерландия' },
+        countLabel: { en: 'Nationwide', bg: 'Цялата страна' },
+        liveBadges: {
+            en: ['Live Vehicle GPS Nationwide', 'Live Delays & Cancellations', 'Live Service Alerts'],
+            bg: ['Позиции на живо (OVapi)', 'Закъснения и отмени на живо', 'Известия в реално време'],
+        },
+        cities: {
+            en: ['Amsterdam (GVB)', 'Rotterdam (RET)', 'The Hague (HTM)', 'Utrecht (U-OV)', 'Eindhoven', 'Groningen', 'Maastricht', 'Schiphol Airport & NS rail'],
+            bg: ['Амстердам (GVB)', 'Ротердам (RET)', 'Хага (HTM)', 'Утрехт (U-OV)', 'Айндховен', 'Грьонинген', 'Летище Схипхол и влакове NS'],
+        },
+        operators: {
+            en: 'OVapi national open transit data — NS (Nederlandse Spoorwegen), GVB (Amsterdam), RET (Rotterdam), HTM (The Hague), U-OV, Arriva, Connexxion, Keolis, Qbuzz, EBS, Transdev & Waterbus',
+            bg: 'Национална отворена система OVapi — влакове NS, GVB (Амстердам), RET (Ротердам), HTM (Хага), U-OV, Arriva, Connexxion, Keolis, Qbuzz, EBS и фериботи',
+        },
+        modes: {
+            en: 'NS Intercity & Sprinter trains, regional rail, Amsterdam & Rotterdam metro, trams (Amsterdam, Rotterdam, The Hague, Utrecht), city & R-net buses and IJ / Waterbus ferries',
+            bg: 'Влакове NS (Intercity и Sprinter), метро в Амстердам и Ротердам, трамваи (Амстердам, Ротердам, Хага, Утрехт), градски и R-net автобуси и фериботи',
+        },
+        summary: {
+            en: 'One nationwide download covers NS trains, metro, trams, buses and ferries across the Netherlands. Live OVapi GTFS-Realtime feeds stream vehicle GPS positions, delays, cancellations and service alerts nationwide.',
+            bg: 'Едно изтегляне покрива влаковете NS, метро, трамваи, автобуси и фериботи в цяла Нидерландия. Данните на живо от OVapi показват реални GPS позиции, закъснения, отмени и известия в цялата страна.',
+        },
+        screenshots: ['amsterdam-centraal', 'amsterdam-damrak'],
+        dataSourcesSummary: {
+            en: 'Official Dutch national GTFS timetable and live GTFS-Realtime feeds (vehicle positions, trip updates & service alerts) from OVapi (gtfs.ovapi.nl, CC0 1.0).',
+            bg: 'Национално нидерландско GTFS разписание и канали на живо (позиции, закъснения и известия) от OVapi (gtfs.ovapi.nl, CC0 1.0).',
+        },
+        seo: {
+            title: {
+                en: 'Netherlands Public Transport App — Live Amsterdam GVB, NS Trains & OVapi Map | SPT',
+                bg: 'Обществен транспорт в Нидерландия — Амстердам, влакове NS и карта на живо | SPT',
+            },
+            description: {
+                en: 'Follow live buses, trams, metro, IJ ferries and NS trains across the Netherlands with real-time OVapi vehicle GPS, live delays, service alerts and offline routing.',
+                bg: 'Следете автобуси, трамваи, метро, фериботи и влакове NS в цяла Нидерландия с реални GPS позиции, закъснения и известия на живо от OVapi.',
+            },
+            h1: {
+                en: 'Netherlands Public Transport — Live OVapi Map, NS Trains & GVB',
+                bg: 'Обществен транспорт в Нидерландия — карта на живо, Амстердам и влакове NS',
+            },
+            lead: {
+                en: 'One nationwide download for the Netherlands: live vehicle GPS, real-time delays and service alerts across Amsterdam (GVB), Rotterdam (RET), The Hague (HTM), Utrecht, Schiphol Airport and NS trains.',
+                bg: 'Едно изтегляне за цяла Нидерландия: реални GPS позиции, закъснения и известия на живо за Амстердам (GVB), Ротердам (RET), Хага (HTM), Утрехт, Схипхол и влаковете NS.',
+            },
+            editorial: {
+                en: [
+                    '<strong>Full-stack live data across the entire Netherlands.</strong> Powered by OVapi’s unified open dataset, one download covers NS Intercity and Sprinter trains, GVB trams, metro and IJ ferries in Amsterdam, RET in Rotterdam, HTM in The Hague, U-OV in Utrecht and regional operators nationwide.',
+                    'Live reported vehicle GPS positions update the map automatically, while real-time trip updates and service alerts keep stop departures, platform progress and multi-modal journey plans accurate.',
+                ],
+                bg: [
+                    '<strong>Пълни данни на живо за цяла Нидерландия.</strong> Благодарение на отворените данни на OVapi един пакет обхваща влаковете NS, трамваите, метрото и фериботите GVB в Амстердам, RET в Ротердам, HTM в Хага, U-OV в Утрехт и регионалните автобуси в страната.',
+                    'Реалните GPS позиции на превозните средства се обновяват автоматично върху картата, а закъсненията, отмените и известията поддържат таблата и маршрутите винаги точни.',
+                ],
+            },
+            faqs: {
+                en: [
+                    {
+                        q: 'Does SPT show live vehicles for Amsterdam (GVB), Rotterdam (RET) and NS trains?',
+                        a: 'Yes. SPT streams nationwide OVapi GTFS-Realtime vehicle positions, delay updates and service alerts covering GVB (Amsterdam), RET (Rotterdam), HTM (The Hague), U-OV, regional operators and NS rail wherever live telemetry is published.',
+                    },
+                    {
+                        q: 'Are Schiphol Airport trains, buses and Amsterdam IJ ferries included?',
+                        a: 'Yes. Direct NS trains and R-net buses to Schiphol Airport as well as Amsterdam’s free GVB IJ ferries (F3, F4, F6, F7) are all included in the Netherlands pack.',
+                    },
+                ],
+                bg: [
+                    {
+                        q: 'Показва ли SPT превозните средства на живо в Амстердам, Ротердам и за влаковете NS?',
+                        a: 'Да. SPT получава националните канали на живо от OVapi за GPS позиции, закъснения и известия за GVB (Амстердам), RET (Ротердам), HTM (Хага), U-OV, регионалните автобуси и влаковете NS.',
+                    },
+                    {
+                        q: 'Включени ли са връзките до летище Схипхол и фериботите в Амстердам?',
+                        a: 'Да. Влаковете NS и автобусите R-net до летище Схипхол, както и фериботите на GVB през река IJ в Амстердам са включени в пакета за Нидерландия.',
+                    },
+                ],
+            },
+        },
+        areas: [],
+    },
+    {
         slug: 'finland',
         code: 'FI',
         tier: 1,
@@ -248,6 +333,91 @@ export const nationwideCountries = [
                     {
                         q: 'Включени ли са Тарту и фериботите в Естония?',
                         a: 'Да. Градските автобуси в Тарту, регионалните автобуси и фериботите са част от единния пакет за Естония.',
+                    },
+                ],
+            },
+        },
+        areas: [],
+    },
+    {
+        slug: 'lithuania',
+        code: 'LT',
+        tier: 1,
+        nationwide: true,
+        dataSourceAnchor: 'lt',
+        name: { en: 'Lithuania', bg: 'Литва' },
+        countLabel: { en: 'Nationwide', bg: 'Цялата страна' },
+        liveBadges: {
+            en: ['Live Vehicle GPS', 'Live Delays & Updates', 'Live Service Alerts'],
+            bg: ['Позиции на живо (GPS)', 'Закъснения в реално време', 'Известия на живо'],
+        },
+        cities: {
+            en: ['Vilnius (JUDU / VVT)', 'Kaunas', 'Klaipėda', 'Šiauliai', 'Panevėžys', 'Alytus', 'Trakai', 'LTG Link rail'],
+            bg: ['Вилнюс (JUDU / VVT)', 'Каунас', 'Клайпеда', 'Шяуляй', 'Паневежис', 'Алитус', 'влакове LTG Link'],
+        },
+        operators: {
+            en: 'VisiMaršrutai.lt (LTSA National Access Point) — JUDU / Vilniaus viešasis transportas, Kauno autobusai, Klaipėdos keleivinis transportas, LTG Link passenger rail & regional bus operators',
+            bg: 'VisiMaršrutai.lt (Национална точка за достъп на Литва) — JUDU / VVT (Вилнюс), Каунас, Клайпеда, влакове LTG Link и регионални автобуси',
+        },
+        modes: {
+            en: 'Vilnius & Kaunas trolleybuses, express buses (Greitieji 1G–6G), city & intercity buses, LTG Link national trains and Klaipėda ferries',
+            bg: 'Тролейбуси във Вилнюс и Каунас, експресни автобуси (1G–6G), градски и междуградски автобуси, влакове LTG Link и фериботи в Клайпеда',
+        },
+        summary: {
+            en: 'One nationwide download covers city transit across Vilnius, Kaunas, Klaipėda, Šiauliai and Panevėžys alongside intercity buses and LTG Link trains. Live VisiMaršrutai GTFS-Realtime feeds show real-time vehicle GPS, delays and service alerts.',
+            bg: 'Едно изтегляне обхваща градския транспорт във Вилнюс, Каунас, Клайпеда, Шяуляй и Паневежис заедно с междуградските автобуси и влаковете LTG Link. Данните на живо от VisiMaršrutai показват реални GPS позиции, закъснения и известия.',
+        },
+        screenshots: ['vilnius-map', 'vilnius-station'],
+        dataSourcesSummary: {
+            en: 'Official Lithuanian national GTFS timetable and live GTFS-Realtime feeds (vehicle positions, trip updates & service alerts) from VisiMaršrutai.lt (Lithuanian Transport Safety Administration).',
+            bg: 'Официално литовско национално GTFS разписание и канали на живо (позиции, закъснения и известия) от VisiMaršrutai.lt (LTSA).',
+        },
+        seo: {
+            title: {
+                en: 'Lithuania Public Transport App — Live Vilnius, Kaunas, Klaipėda & LTG Link | SPT',
+                bg: 'Обществен транспорт в Литва — Вилнюс, Каунас, Клайпеда и влакове на живо | SPT',
+            },
+            description: {
+                en: 'Track live buses and trolleybuses in Vilnius, Kaunas and Klaipėda, check real-time delays and service alerts, and plan LTG Link train and intercity trips across Lithuania.',
+                bg: 'Следете автобуси и тролейбуси на живо във Вилнюс, Каунас и Клайпеда, проверявайте закъснения и известия и планирайте пътувания с влаковете LTG Link в цяла Литва.',
+            },
+            h1: {
+                en: 'Lithuania Public Transport — Live Vilnius Map, Kaunas & LTG Link Rail',
+                bg: 'Обществен транспорт в Литва — карта на живо за Вилнюс, Каунас и влакове',
+            },
+            lead: {
+                en: 'Follow live buses and trolleybuses across Vilnius (JUDU), Kaunas and Klaipėda with real-time delays and service alerts, plus complete offline timetables for LTG Link trains and intercity routes.',
+                bg: 'Следете автобусите и тролейбусите на живо във Вилнюс (JUDU), Каунас и Клайпеда със закъснения и известия в реално време, плюс пълни офлайн разписания за влаковете LTG Link и страната.',
+            },
+            editorial: {
+                en: [
+                    '<strong>All of Lithuania in one fast, ad-free download.</strong> Powered by Lithuania’s national VisiMaršrutai.lt open data portal, SPT combines Vilnius express buses (1G–6G), trolleybuses and city lines with Kaunas, Klaipėda, Šiauliai, Panevėžys, intercity coaches and LTG Link passenger trains.',
+                    'Live GTFS-Realtime vehicle GPS positions, delay updates and service alerts keep the map and stop departures current wherever Lithuanian operators report live telemetry, while offline routing works even without mobile data.',
+                ],
+                bg: [
+                    '<strong>Цяла Литва в едно бързо изтегляне без реклами.</strong> Чрез националния портал VisiMaršrutai.lt SPT обединява експресните автобуси (1G–6G), тролейбусите и градските линии във Вилнюс с Каунас, Клайпеда, Шяуляй, Паневежис, междуградските автобуси и влаковете LTG Link.',
+                    'Реалните GPS позиции, закъсненията и известията в реално време обновяват картата и таблата по спирките, а офлайн маршрутизирането работи и без мобилен интернет.',
+                ],
+            },
+            faqs: {
+                en: [
+                    {
+                        q: 'Does SPT show live buses and trolleybuses in Vilnius, Kaunas and Klaipėda?',
+                        a: 'Yes. SPT streams Lithuania’s national VisiMaršrutai.lt GTFS-Realtime feeds, showing live vehicle GPS positions, delay forecasts and service alerts across supported Lithuanian city and regional networks.',
+                    },
+                    {
+                        q: 'Are LTG Link trains and Vilnius Airport buses included?',
+                        a: 'Yes. LTG Link national passenger trains (such as Vilnius–Kaunas, Vilnius–Klaipėda and Vilnius–Trakai) as well as Vilnius Airport bus connections are included in the Lithuania download.',
+                    },
+                ],
+                bg: [
+                    {
+                        q: 'Показва ли SPT автобусите и тролейбусите на живо във Вилнюс, Каунас и Клайпеда?',
+                        a: 'Да. SPT използва националните канали на живо от VisiMaršrutai.lt за GPS позиции, актуални закъснения и известия за поддържаните градски и регионални мрежи в Литва.',
+                    },
+                    {
+                        q: 'Включени ли са влаковете LTG Link и автобусите до летище Вилнюс?',
+                        a: 'Да. Пътническите влакове на LTG Link (включително Вилнюс–Каунас, Вилнюс–Клайпеда и Вилнюс–Тракай), както и автобусите до летище Вилнюс са включени в пакета за Литва.',
                     },
                 ],
             },

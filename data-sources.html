@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Sources — SPT</title>
-    <meta name="description" content="Where SPT gets its timetables, route maps and live transit information, and how data is used in each of the 13 supported countries.">
+    <meta name="description" content="Where SPT gets its timetables, route maps and live transit information, and how data is used in each of the 15 supported countries.">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -391,7 +391,7 @@
     <!-- English -->
     <div lang="en" class="lang-content show">
         <h1>Data Sources &amp; Live Information</h1>
-        <p class="lead">Where SPT gets its timetables, route maps and live updates, and how the app uses them in each of the 13 supported countries.</p>
+        <p class="lead">Where SPT gets its timetables, route maps and live updates, and how the app uses them in each of the 15 supported countries.</p>
 
         <nav class="toc" aria-label="Jump to country">
             <a href="#en-how-it-works">How SPT uses data</a>
@@ -401,6 +401,8 @@
             <a href="#en-de"><span class="code">DE</span> Germany</a>
             <a href="#en-ch"><span class="code">CH</span> Switzerland</a>
             <a href="#en-at"><span class="code">AT</span> Austria</a>
+            <a href="#en-nl"><span class="code">NL</span> Netherlands</a>
+            <a href="#en-lt"><span class="code">LT</span> Lithuania</a>
             <a href="#en-lu"><span class="code">LU</span> Luxembourg</a>
             <a href="#en-li"><span class="code">LI</span> Liechtenstein</a>
             <a href="#en-dk"><span class="code">DK</span> Denmark</a>
@@ -451,6 +453,8 @@
                     <tr><td><a href="#en-de">Germany</a></td><td>16 states</td><td>Delay-adjusted estimates where available (DELFI nationwide, VBB in Berlin &amp; Brandenburg, KVV in Baden-Württemberg)</td><td>Live delays where available (DELFI, VBB, KVV)</td><td>—</td></tr>
                     <tr><td><a href="#en-ch">Switzerland</a></td><td>26 cantons</td><td>Delay-adjusted estimates nationwide</td><td>Live predictions nationwide, plus extra stop predictions in Zürich</td><td>—</td></tr>
                     <tr><td><a href="#en-at">Austria</a></td><td>7 regions</td><td>Delay-adjusted estimates in Styria; timetable elsewhere</td><td>Live stop boards in Vienna (Wiener Linien); live delays in Styria; timetable elsewhere</td><td>—</td></tr>
+                    <tr><td><a href="#en-nl">Netherlands</a></td><td>Nationwide</td><td>Live positions &amp; delay-adjusted estimates nationwide (OVapi)</td><td>Live delays &amp; cancellations nationwide (OVapi)</td><td>Nationwide (OVapi)</td></tr>
+                    <tr><td><a href="#en-lt">Lithuania</a></td><td>Nationwide</td><td>Live positions &amp; delay-adjusted estimates across supported cities</td><td>Live delays &amp; updates (VisiMaršrutai)</td><td>Nationwide (VisiMaršrutai)</td></tr>
                     <tr><td><a href="#en-lu">Luxembourg</a></td><td>Nationwide</td><td>Timetable estimates</td><td>Timetable</td><td>—</td></tr>
                     <tr><td><a href="#en-li">Liechtenstein</a></td><td>Nationwide</td><td>Delay-adjusted estimates</td><td>Live predictions</td><td>—</td></tr>
                     <tr><td><a href="#en-dk">Denmark</a></td><td>Nationwide</td><td>Timetable estimates</td><td>Timetable</td><td>—</td></tr>
@@ -880,6 +884,58 @@
             </dl>
         </section>
 
+        <!-- NL -->
+        <section class="country-doc" id="en-nl">
+            <div class="country-header">
+                <span class="code">NL</span>
+                <h3>Netherlands</h3>
+                <div class="country-meta">
+                    <span class="badge">Nationwide</span>
+                    <span class="badge live">Live Positions · Delays · Alerts</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>Nationwide trains (NS, Arriva, Keolis, Qbuzz, Connexxion), Amsterdam and Rotterdam metro, trams (Amsterdam, Rotterdam, The Hague, Utrecht), city and regional R-net buses, and ferries (GVB IJ ferries, Waterbus).</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>Official Dutch national public transport timetable published by <a href="https://gtfs.ovapi.nl/nl/">OVapi</a> under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Public Domain</a>.</dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>Nationwide GTFS-Realtime feeds from <a href="https://gtfs.ovapi.nl/nl/">OVapi</a> (CC0 1.0) provide live vehicle GPS positions on the map, live trip delay and cancellation updates for departures and routing, and live service alerts across Dutch transit operators.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- LT -->
+        <section class="country-doc" id="en-lt">
+            <div class="country-header">
+                <span class="code">LT</span>
+                <h3>Lithuania</h3>
+                <div class="country-meta">
+                    <span class="badge">Nationwide</span>
+                    <span class="badge live">Live Positions · Delays · Alerts</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>City transit across Vilnius (JUDU / VVT), Kaunas, Klaipėda, Šiauliai, Panevėžys and Alytus, intercity and regional buses, LTG Link national passenger trains, and Klaipėda ferries.</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>Official Lithuanian national public transport timetable published by <a href="https://www.visimarsrutai.lt/">VisiMaršrutai.lt</a> (Lithuanian Transport Safety Administration / National Access Point).</dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>Nationwide GTFS-Realtime feeds from <a href="https://www.visimarsrutai.lt/">VisiMaršrutai.lt</a> provide live vehicle GPS positions on the map, live trip delay updates and service alerts across supported Lithuanian operators.</dd>
+                </div>
+            </dl>
+        </section>
+
         <h2>Maps, walking directions &amp; place search</h2>
         <ul>
             <li><strong>Map &amp; walking routes:</strong> Apple Maps displays the base map and calculates walking directions to and from stops.</li>
@@ -894,7 +950,7 @@
     <!-- Bulgarian -->
     <div lang="bg" class="lang-content">
         <h1>Източници на данни и информация на живо</h1>
-        <p class="lead">Откъде SPT получава разписанията, трасетата и данните на живо и как приложението ги използва във всяка от 13-те поддържани държави.</p>
+        <p class="lead">Откъде SPT получава разписанията, трасетата и данните на живо и как приложението ги използва във всяка от 15-те поддържани държави.</p>
 
         <nav class="toc" aria-label="Бърз избор на държава">
             <a href="#bg-how-it-works">Как SPT използва данните</a>
@@ -904,6 +960,8 @@
             <a href="#bg-de"><span class="code">DE</span> Германия</a>
             <a href="#bg-ch"><span class="code">CH</span> Швейцария</a>
             <a href="#bg-at"><span class="code">AT</span> Австрия</a>
+            <a href="#bg-nl"><span class="code">NL</span> Нидерландия</a>
+            <a href="#bg-lt"><span class="code">LT</span> Литва</a>
             <a href="#bg-lu"><span class="code">LU</span> Люксембург</a>
             <a href="#bg-li"><span class="code">LI</span> Лихтенщайн</a>
             <a href="#bg-dk"><span class="code">DK</span> Дания</a>
@@ -954,6 +1012,8 @@
                     <tr><td><a href="#bg-de">Германия</a></td><td>16 провинции</td><td>Прогнозни позиции със закъснения (DELFI в цялата страна, VBB в Берлин и Бранденбург, KVV в Баден-Вюртемберг)</td><td>Закъснения на живо, където са налични (DELFI, VBB, KVV)</td><td>—</td></tr>
                     <tr><td><a href="#bg-ch">Швейцария</a></td><td>26 кантона</td><td>Прогнозни позиции със закъснения в цялата страна</td><td>Прогнози на живо в цялата страна, плюс допълнителни прогнози за спирки в Цюрих</td><td>—</td></tr>
                     <tr><td><a href="#bg-at">Австрия</a></td><td>7 региона</td><td>Прогнозни позиции със закъснения в Щирия; по разписание в останалите</td><td>Табла на живо във Виена (Wiener Linien); закъснения на живо в Щирия; по разписание в останалите</td><td>—</td></tr>
+                    <tr><td><a href="#bg-nl">Нидерландия</a></td><td>Цялата страна</td><td>Позиции на живо и прогнозни със закъснения в цялата страна (OVapi)</td><td>Закъснения и отмени на живо в цялата страна (OVapi)</td><td>Цялата страна (OVapi)</td></tr>
+                    <tr><td><a href="#bg-lt">Литва</a></td><td>Цялата страна</td><td>Позиции на живо и прогнозни със закъснения в поддържаните градове</td><td>Закъснения и актуализации на живо (VisiMaršrutai)</td><td>Цялата страна (VisiMaršrutai)</td></tr>
                     <tr><td><a href="#bg-lu">Люксембург</a></td><td>Цялата страна</td><td>По разписание</td><td>По разписание</td><td>—</td></tr>
                     <tr><td><a href="#bg-li">Лихтенщайн</a></td><td>Цялата страна</td><td>Прогнозни позиции със закъснения</td><td>Прогнози на живо</td><td>—</td></tr>
                     <tr><td><a href="#bg-dk">Дания</a></td><td>Цялата страна</td><td>По разписание</td><td>По разписание</td><td>—</td></tr>
@@ -1379,6 +1439,58 @@
                 <div>
                     <dt>Как се използват данните на живо</dt>
                     <dd>Само по разписание. Тъй като националното разписание не включва пътна или релсова геометрия за много линии, SPT изчислява позициите по права линия между спирките.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- NL -->
+        <section class="country-doc" id="bg-nl">
+            <div class="country-header">
+                <span class="code">NL</span>
+                <h3>Нидерландия</h3>
+                <div class="country-meta">
+                    <span class="badge">Цялата страна</span>
+                    <span class="badge live">Позиции на живо · Закъснения · Известия</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>Влакове в цялата страна (NS, Arriva, Keolis, Qbuzz, Connexxion), метро в Амстердам и Ротердам, трамваи (Амстердам, Ротердам, Хага, Утрехт), градски и R-net автобуси и фериботи (GVB IJ, Waterbus).</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>Националното нидерландско разписание, публикувано от <a href="https://gtfs.ovapi.nl/nl/">OVapi</a> под лиценз <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>Националните GTFS-Realtime канали на <a href="https://gtfs.ovapi.nl/nl/">OVapi</a> (CC0 1.0) предоставят реални GPS позиции на картата, закъснения и отмени за тръгванията и маршрутите, както и актуални известия в цяла Нидерландия.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- LT -->
+        <section class="country-doc" id="bg-lt">
+            <div class="country-header">
+                <span class="code">LT</span>
+                <h3>Литва</h3>
+                <div class="country-meta">
+                    <span class="badge">Цялата страна</span>
+                    <span class="badge live">Позиции на живо · Закъснения · Известия</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>Градски транспорт във Вилнюс (JUDU / VVT), Каунас, Клайпеда, Шяуляй, Паневежис и Алитус, междуградски и регионални автобуси, пътнически влакове LTG Link и фериботи в Клайпеда.</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>Официалното литовско национално разписание, публикувано от <a href="https://www.visimarsrutai.lt/">VisiMaršrutai.lt</a> (Литовска администрация за транспортна безопасност / Национална точка за достъп).</dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>Националните GTFS-Realtime канали от <a href="https://www.visimarsrutai.lt/">VisiMaršrutai.lt</a> показват реални GPS позиции на картата, закъснения и известия за поддържаните литовски превозвачи.</dd>
                 </div>
             </dl>
         </section>

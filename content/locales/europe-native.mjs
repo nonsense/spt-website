@@ -1,7 +1,75 @@
 // Native local-language SEO landing page content for non-DACHL European markets
-// (FR: Switzerland & Luxembourg; IT: Ticino; NO: Norway; FI: Finland; ET: Estonia; DA: Denmark; SV: Sweden)
+// (FR: Switzerland & Luxembourg; IT: Ticino; NO: Norway; FI: Finland; ET: Estonia; DA: Denmark; SV: Sweden; NL: Netherlands; LT: Lithuania)
 
 export const NATIVE_COUNTRIES = {
+    nl: {
+        netherlands: {
+            countryName: 'Nederland',
+            countLabel: 'Heel Nederland',
+            title: 'Openbaar vervoer Nederland — Live kaart voor NS, GVB, RET & HTM | SPT',
+            description: 'Volg bussen, trams, metro’s, IJ-veren en NS-treinen live op de kaart in heel Nederland via OVapi: actuele vertrektijden, vertragingen, meldingen en offline reisplanner.',
+            h1: 'Openbaar vervoer in Nederland — live kaart, vertrektijden & reisplanner',
+            lead: 'Eén download voor heel Nederland: live voertuigposities, actuele vertragingen en reisinformatie via OVapi voor NS, GVB (Amsterdam), RET (Rotterdam), HTM (Den Haag), U-OV (Utrecht) en streekvervoer — zonder reclame.',
+            badges: ['Live GPS heel Nederland', 'Actuele vertragingen', 'Storingen & meldingen'],
+            modes: 'NS Intercity- en Sprintertreinen, regionale treinen, metro (Amsterdam & Rotterdam), trams (Amsterdam, Rotterdam, Den Haag, Utrecht), stads- & R-net-bussen en veerponten',
+            operators: 'OVapi nationale open OV-data — NS, GVB, RET, HTM, U-OV, Arriva, Connexxion, Keolis, Qbuzz, EBS, Transdev en Waterbus',
+            cities: ['Amsterdam (GVB)', 'Rotterdam (RET)', 'Den Haag (HTM)', 'Utrecht (U-OV)', 'Eindhoven', 'Groningen', 'Maastricht', 'Schiphol & NS-treinen'],
+            liveSummary: 'Landelijke OVapi GTFS-Realtime feeds tonen actuele GPS-posities op de kaart, passen vertrektijden en overstappen aan bij vertragingen of uitval en tonen actuele meldingen in heel Nederland.',
+            dataSourcesSummary: 'Nationale Nederlandse GTFS-dienstregeling en live GTFS-Realtime feeds (posities, vertragingen en meldingen) via OVapi (gtfs.ovapi.nl, CC0 1.0).',
+            editorial: [
+                '<strong>Het hele Nederlandse OV live op één snelle kaart.</strong> Via de landelijke OVapi-dataset combineert één download alle NS-treinen, Amsterdamse GVB-trams, metro’s en IJ-veren, Rotterdamse RET-lijnen, HTM in Den Haag, U-OV in Utrecht en alle streekvervoerders.',
+                'Live voertuiglocaties vervangen automatisch de dienstregelingsschatting op de kaart, terwijl actuele vertragingen, uitval en meldingen je vertrektijden en reisadvies direct bijwerken — helemaal zonder reclame of account.',
+            ],
+            faqs: [
+                {
+                    q: 'Toont SPT live bussen, trams, metro’s en NS-treinen in heel Nederland?',
+                    a: 'Ja. SPT gebruikt de landelijke OVapi GTFS-Realtime feeds voor live GPS-posities, actuele vertragingen en meldingen bij GVB, RET, HTM, U-OV, NS en regionale vervoerders.',
+                },
+                {
+                    q: 'Werkt de dienstregeling en reisplanner ook offline?',
+                    a: 'Ja. Na één download van het Nederland-pakket werken haltezoekfunctie, dienstregelingen en reisplanning ook zonder mobiele data.',
+                },
+                {
+                    q: 'In welke taal is de app beschikbaar?',
+                    a: 'Alle haltenamen, lijnnummers, bestemmingen en meldingen komen direct in het Nederlands uit OVapi. De app-menu’s zelf zijn in het Engels en Bulgaars.',
+                },
+            ],
+        },
+    },
+    lt: {
+        lithuania: {
+            countryName: 'Lietuva',
+            countLabel: 'Visa Lietuva',
+            title: 'Viešasis transportas Lietuvoje — Vilnius, Kaunas, Klaipėda gyvai | SPT',
+            description: 'Sekite Vilniaus, Kauno ir Klaipėdos autobusus bei troleibusus gyvai žemėlapyje, tikrinkite vėlavimus, pranešimus ir planuokite LTG Link traukinių maršrutus be reklamų.',
+            h1: 'Viešasis transportas Lietuvoje — gyvas žemėlapis ir tvarkaraščiai',
+            lead: 'Vienas atsisiuntimas visai Lietuvai: autobusų ir troleibusų GPS pozicijos gyvai Vilniuje (JUDU), Kaune ir Klaipėdoje, realaus laiko vėlavimai, pranešimai bei LTG Link traukinių ir tarpmiestinių autobusų tvarkaraščiai.',
+            badges: ['Transportas gyvai (GPS)', 'Realaus laiko vėlavimai', 'Pranešimai apie pokyčius'],
+            modes: 'Vilniaus ir Kauno troleibusai, greitieji autobusai (1G–6G), miesto ir tarpmiestiniai autobusai, LTG Link keleiviniai traukiniai bei Klaipėdos keltai',
+            operators: 'VisiMaršrutai.lt (LTSA) — JUDU / Vilniaus viešasis transportas, Kauno autobusai, Klaipėdos keleivinis transportas, LTG Link, Šiaulių, Panevėžio ir regioniniai vežėjai',
+            cities: ['Vilnius (JUDU / VVT)', 'Kaunas', 'Klaipėda', 'Šiauliai', 'Panevėžys', 'Alytus', 'Trakai', 'LTG Link traukiniai'],
+            liveSummary: 'Nacionaliniai VisiMaršrutai.lt GTFS-Realtime srautai rodo gyvas transporto priemonių GPS pozicijas žemėlapyje, realaus laiko vėlavimus stotelėse ir pranešimus apie eismo pokyčius.',
+            dataSourcesSummary: 'Oficialūs Lietuvos nacionaliniai GTFS tvarkaraščiai ir GTFS-Realtime duomenys gyvai iš VisiMaršrutai.lt (Lietuvos transporto saugos administracija).',
+            editorial: [
+                '<strong>Visos Lietuvos viešasis transportas vienoje greitoje programėlėje be reklamų.</strong> Naudodama oficialius VisiMaršrutai.lt duomenis, SPT sujungia Vilniaus greituosius autobusus (1G–6G), troleibusus ir miesto maršrutus su Kaunu, Klaipėda, Šiauliais, Panevėžiu, tarpmiestiniais autobusais ir LTG Link traukiniais.',
+                'Gyvos GPS pozicijos, vėlavimai ir pranešimai atnaujina žemėlapį bei stotelių švieslentes realiu laiku, o atsisiųsti tvarkaraščiai ir maršrutų planavimas veikia net ir be mobiliojo interneto.',
+            ],
+            faqs: [
+                {
+                    q: 'Ar SPT rodo Vilniaus, Kauno ir Klaipėdos transportą gyvai žemėlapyje?',
+                    a: 'Taip. SPT naudoja nacionalinius VisiMaršrutai.lt GTFS-Realtime duomenis, todėl žemėlapyje matysite gyvas autobusų ir troleibusų GPS pozicijas, vėlavimus ir eismo pranešimus.',
+                },
+                {
+                    q: 'Ar įtraukti LTG Link traukiniai ir maršrutai į Vilniaus oro uostą?',
+                    a: 'Taip. Į Lietuvos paketą įtraukti LTG Link traukiniai (Vilnius–Kaunas, Vilnius–Klaipėda, Vilnius–Trakai ir kt.) bei autobusų maršrutai į Vilniaus oro uostą.',
+                },
+                {
+                    q: 'Kokia kalba veikia programėlė?',
+                    a: 'Visi stotelių pavadinimai, maršrutai ir pranešimai rodomi lietuvių kalba iš oficialių VisiMaršrutai.lt duomenų. Programėlės meniu yra anglų ir bulgarų kalbomis.',
+                },
+            ],
+        },
+    },
     no: {
         norway: {
             countryName: 'Norge',

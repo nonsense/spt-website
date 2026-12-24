@@ -23,13 +23,13 @@ const STATIC_PAGE_META = {
         sourceFile: 'data-sources.html',
         navKey: 'data-sources',
         en: {
-            title: 'Transit Data Sources & Live Feeds (13 Countries) — SPT',
-            description: 'Where SPT gets its timetables, route maps and live vehicle feeds across all 13 supported European countries, including open-data licences and attributions.',
+            title: 'Transit Data Sources & Live Feeds (15 Countries) — SPT',
+            description: 'Where SPT gets its timetables, route maps and live vehicle feeds across all 15 supported European countries, including open-data licences and attributions.',
             breadcrumb: 'Data Sources',
         },
         bg: {
-            title: 'Източници на транспортни данни и информация на живо (13 държави) — SPT',
-            description: 'Откъде SPT получава разписанията, трасетата и данните на живо за всички 13 поддържани европейски държави, включително лицензите за отворени данни.',
+            title: 'Източници на транспортни данни и информация на живо (15 държави) — SPT',
+            description: 'Откъде SPT получава разписанията, трасетата и данните на живо за всички 15 поддържани европейски държави, включително лицензите за отворени данни.',
             breadcrumb: 'Източници на данни',
         },
     },

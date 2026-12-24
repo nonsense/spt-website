@@ -28,13 +28,13 @@ export function renderHomePage(lang = 'en') {
         ? DE_HOME.title
         : isBg
             ? 'SPT — Градски транспорт София, България и Европа | Карта на живо и разписания'
-            : 'SPT — Simple Public Transit | Live Maps, Departures & Timetables Across 13 Countries';
+            : `SPT — Simple Public Transit | Live Maps, Departures & Timetables Across ${TOTAL_COUNTRIES} Countries`;
 
     const description = isDe
         ? DE_HOME.description
         : isBg
-            ? `Градски транспорт София, България и още 12 европейски държави на живо: карта на превозните средства, близки спирки, разписания и планиране на маршрути в ${TOTAL_AREAS} района без реклами.`
-            : `Track live public transport vehicles, check real-time stop departures and plan journeys offline across ${TOTAL_AREAS} areas in ${TOTAL_COUNTRIES} European countries — including Sofia, London, Norway, Finland, Zürich, Vienna and Berlin.`;
+            ? `Градски транспорт София, България и още ${TOTAL_COUNTRIES - 1} европейски държави на живо: карта на превозните средства, близки спирки, разписания и планиране на маршрути в ${TOTAL_AREAS} района без реклами.`
+            : `Track live public transport vehicles, check real-time stop departures and plan journeys offline across ${TOTAL_AREAS} areas in ${TOTAL_COUNTRIES} European countries — including Sofia, London, Amsterdam, Vilnius, Norway, Finland and Zürich.`;
 
     const heroH1 = isDe
         ? DE_HOME.h1
@@ -54,7 +54,7 @@ export function renderHomePage(lang = 'en') {
             ? [
                 {
                     h: 'Карта на транспорта на живо',
-                    p: 'Следете автобуси, трамваи, тролейбуси и влакове на живо в София, Стара Загора, Благоевград, Великобритания, Норвегия, Финландия и Естония — а другаде с прогнозни позиции и актуални закъснения.',
+                    p: 'Следете автобуси, трамваи, тролейбуси и влакове на живо в София, Стара Загора, Благоевград, Великобритания, Нидерландия, Литва, Норвегия, Финландия и Естония — а другаде с прогнозни позиции и актуални закъснения.',
                 },
                 {
                     h: 'Близки спирки',
@@ -76,7 +76,7 @@ export function renderHomePage(lang = 'en') {
             : [
                 {
                     h: 'Live Vehicle Map',
-                    p: 'Follow live GPS vehicles on supported networks across Europe — including Sofia, Great Britain buses, Norway, Finland and Estonia. Elsewhere, map positions adjust to live delay forecasts or official timetables.',
+                    p: 'Follow live GPS vehicles on supported networks across Europe — including Sofia, Great Britain buses, the Netherlands, Lithuania, Norway, Finland and Estonia. Elsewhere, map positions adjust to live delay forecasts or official timetables.',
                 },
                 {
                     h: 'Nearby Stops',
@@ -147,10 +147,10 @@ export function renderHomePage(lang = 'en') {
             ? 'Разгледайте SPT в София и Европа'
             : 'Explore SPT across Europe';
     const shotsSub = isDe
-        ? 'Echte Screenshots aus Berlin, Wien, Zürich, Graz, Hessen, Innsbruck, Genf und Luxemburg.'
+        ? 'Echte Screenshots aus Berlin, Wien, Zürich, Amsterdam, Vilnius, Graz, Hessen, Innsbruck, Genf und Luxemburg.'
         : isBg
-            ? 'Истински екрани от София, Стара Загора, Благоевград, Лондон, Цюрих, Виена, Берлин и Осло.'
-            : 'Real screenshots from Sofia, London, Zürich, Vienna, Berlin, Oslo, Helsinki, Tallinn and Dublin.';
+            ? 'Истински екрани от София, Стара Загора, Благоевград, Амстердам, Вилнюс, Лондон, Цюрих, Виена, Берлин и Осло.'
+            : 'Real screenshots from Sofia, London, Amsterdam, Zürich, Vienna, Berlin, Oslo, Helsinki, Vilnius, Tallinn and Dublin.';
     const spotlightTitle = isDe
         ? DE_HOME.spotlightTitle
         : isBg
@@ -160,7 +160,7 @@ export function renderHomePage(lang = 'en') {
         ? DE_HOME.spotlightSub
         : isBg
             ? 'Отворете страницата на вашия град или държава за подробности, снимки от приложението и наличните данни в реално време.'
-            : 'Jump straight to SPT’s flagship live-data cities and countries, or browse all 74 areas below.';
+            : `Jump straight to SPT’s flagship live-data cities and countries, or browse all ${TOTAL_AREAS} areas below.`;
     const coverageLead = isDe
         ? `SPT unterstützt ${TOTAL_AREAS} Fahrplanregionen in ${TOTAL_COUNTRIES} Ländern. Wählen Sie ein Land oder eine Region für Details zu Betreibern und Echtzeitdaten.`
         : isBg

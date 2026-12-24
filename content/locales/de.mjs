@@ -1,4 +1,4 @@
-// Native German (de) SEO content for all 13 countries and 74 areas.
+// Native German (de) SEO content for all 15 countries and 76 areas.
 import {
     DE_OTHER_COUNTRIES,
     DE_OTHER_AREA_NAMES,
@@ -7,13 +7,13 @@ import {
 
 export const DE_HOME = {
     title: 'SPT — ÖPNV & Fahrplan-App für Deutschland, Österreich, Schweiz & Europa',
-    description: 'Live-Abfahrten, Verspätungen, Haltestellen in der Nähe und Offline-Routenplaner für alle 16 Bundesländer, 7 Regionen in Österreich, 26 Schweizer Kantone und 9 weitere Länder — ohne Werbung.',
+    description: 'Live-Abfahrten, Verspätungen, Haltestellen in der Nähe und Offline-Routenplaner für alle 16 Bundesländer, 7 Regionen in Österreich, 26 Schweizer Kantone und 11 weitere Länder — ohne Werbung.',
     h1: 'ÖPNV-Karte, Live-Abfahrten & Offline-Fahrpläne',
-    lead: 'Finden Sie die nächste Abfahrt, verfolgen Sie Bus, Bahn, Tram, U-Bahn und S-Bahn und planen Sie Verbindungen in 74 Regionen aus 13 europäischen Ländern — schnell, privat und völlig werbefrei.',
+    lead: 'Finden Sie die nächste Abfahrt, verfolgen Sie Bus, Bahn, Tram, U-Bahn und S-Bahn und planen Sie Verbindungen in 76 Regionen aus 15 europäischen Ländern — schnell, privat und völlig werbefrei.',
     features: [
         {
             h: 'Live-Karte & Fahrzeugpositionen',
-            p: 'Verfolgen Sie Live-Fahrzeuge in unterstützten Netzen (u. a. Sofia, Großbritannien, Norwegen, Finnland, Estland) und verspätungskorrigierte Positionen in Deutschland, der Schweiz, Liechtenstein und der Steiermark.',
+            p: 'Verfolgen Sie Live-Fahrzeuge in unterstützten Netzen (u. a. Niederlande, Litauen, Sofia, Großbritannien, Norwegen, Finnland, Estland) und verspätungskorrigierte Positionen in Deutschland, der Schweiz, Liechtenstein und der Steiermark.',
         },
         {
             h: 'Haltestellen in der Nähe',
@@ -29,11 +29,11 @@ export const DE_HOME = {
         },
         {
             h: 'Echtzeit-Abfahrten & Verspätungen',
-            p: 'Live-Prognosen u. a. über DELFI, VBB (Berlin/Brandenburg), KVV, Wiener Linien, Verbund Linie (Graz), opentransportdata.swiss (alle 26 Kantone), TfL und National Rail.',
+            p: 'Live-Prognosen u. a. über DELFI, VBB (Berlin/Brandenburg), KVV, Wiener Linien, Verbund Linie (Graz), opentransportdata.swiss (alle 26 Kantone), OVapi (Niederlande), TfL und National Rail.',
         },
     ],
     spotlightTitle: 'Wo SPT im deutschsprachigen Raum besonders stark ist',
-    spotlightSub: 'Direkt zu den beliebtesten Regionen in Deutschland, Österreich, der Schweiz und Liechtenstein — oder entdecken Sie alle 13 Länder weiter unten.',
+    spotlightSub: 'Direkt zu den beliebtesten Regionen in Deutschland, Österreich, der Schweiz und Liechtenstein — oder entdecken Sie alle 15 Länder weiter unten.',
     spotlight: [
         { code: 'DE', name: 'Berlin (VBB)', subtitle: 'Live-Verspätungen & Ausfälle von VBB für U-Bahn, S-Bahn, Tram und Bus samt straßengenauer Karte.', badge: 'VBB Echtzeit', href: '/de/germany/berlin/' },
         { code: 'AT', name: 'Wien & VOR', subtitle: 'Wiener Linien Echtzeit-Abfahrten für U-Bahn, Tram und Bus plus alle ÖBB-Züge im Verkehrsverbund Ost-Region.', badge: 'Wiener Linien Live', href: '/de/austria/vienna/' },
