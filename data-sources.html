@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Sources — SPT</title>
-    <meta name="description" content="Where SPT gets its timetables, route maps and live transit information, and how data is used in each of the 15 supported countries.">
+    <meta name="description" content="Where SPT gets its timetables, route maps and live transit information, and how data is used in each of the 20 supported countries.">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -391,7 +391,7 @@
     <!-- English -->
     <div lang="en" class="lang-content show">
         <h1>Data Sources &amp; Live Information</h1>
-        <p class="lead">Where SPT gets its timetables, route maps and live updates, and how the app uses them in each of the 15 supported countries.</p>
+        <p class="lead">Where SPT gets its timetables, route maps and live updates, and how the app uses them in each of the 20 supported countries.</p>
 
         <nav class="toc" aria-label="Jump to country">
             <a href="#en-how-it-works">How SPT uses data</a>
@@ -403,6 +403,11 @@
             <a href="#en-at"><span class="code">AT</span> Austria</a>
             <a href="#en-nl"><span class="code">NL</span> Netherlands</a>
             <a href="#en-lt"><span class="code">LT</span> Lithuania</a>
+            <a href="#en-cz"><span class="code">CZ</span> Czechia</a>
+            <a href="#en-ro"><span class="code">RO</span> Romania</a>
+            <a href="#en-hr"><span class="code">HR</span> Croatia</a>
+            <a href="#en-pt"><span class="code">PT</span> Portugal</a>
+            <a href="#en-cy"><span class="code">CY</span> Cyprus</a>
             <a href="#en-lu"><span class="code">LU</span> Luxembourg</a>
             <a href="#en-li"><span class="code">LI</span> Liechtenstein</a>
             <a href="#en-dk"><span class="code">DK</span> Denmark</a>
@@ -455,6 +460,11 @@
                     <tr><td><a href="#en-at">Austria</a></td><td>7 regions</td><td>Delay-adjusted estimates in Styria; timetable elsewhere</td><td>Live stop boards in Vienna (Wiener Linien); live delays in Styria; timetable elsewhere</td><td>—</td></tr>
                     <tr><td><a href="#en-nl">Netherlands</a></td><td>Nationwide</td><td>Live positions &amp; delay-adjusted estimates nationwide (OVapi)</td><td>Live delays &amp; cancellations nationwide (OVapi)</td><td>Nationwide (OVapi)</td></tr>
                     <tr><td><a href="#en-lt">Lithuania</a></td><td>Nationwide</td><td>Live positions &amp; delay-adjusted estimates across supported cities</td><td>Live delays &amp; updates (VisiMaršrutai)</td><td>Nationwide (VisiMaršrutai)</td></tr>
+                    <tr><td><a href="#en-cz">Czechia</a></td><td>Prague &amp; Central Bohemia</td><td>Live positions &amp; delay-adjusted estimates (PID / Golemio)</td><td>Live delays &amp; cancellations (PID / Golemio)</td><td>Prague &amp; Central Bohemia (PID)</td></tr>
+                    <tr><td><a href="#en-ro">Romania</a></td><td>Bucharest &amp; Ilfov</td><td>Live positions for STB buses, trams &amp; trolleybuses (TPBI); timetable for Metrorex</td><td>Live delays &amp; updates (TPBI)</td><td>Bucharest &amp; Ilfov (TPBI)</td></tr>
+                    <tr><td><a href="#en-hr">Croatia</a></td><td>Zagreb &amp; HŽPP rail</td><td>Live positions for ZET trams &amp; buses; timetable for HŽPP trains</td><td>Live delays for ZET trams &amp; buses; timetable for HŽPP</td><td>—</td></tr>
+                    <tr><td><a href="#en-pt">Portugal</a></td><td>Lisbon Metro Area</td><td>Live positions for Carris &amp; Carris Metropolitana; timetable for Metro &amp; CP rail</td><td>Timetable</td><td>Lisbon (Carris Metropolitana)</td></tr>
+                    <tr><td><a href="#en-cy">Cyprus</a></td><td>Nationwide</td><td>Live bus positions island-wide (Motion Bus Card)</td><td>Live delays &amp; updates island-wide (Motion Bus Card)</td><td>—</td></tr>
                     <tr><td><a href="#en-lu">Luxembourg</a></td><td>Nationwide</td><td>Timetable estimates</td><td>Timetable</td><td>—</td></tr>
                     <tr><td><a href="#en-li">Liechtenstein</a></td><td>Nationwide</td><td>Delay-adjusted estimates</td><td>Live predictions</td><td>—</td></tr>
                     <tr><td><a href="#en-dk">Denmark</a></td><td>Nationwide</td><td>Timetable estimates</td><td>Timetable</td><td>—</td></tr>
@@ -936,6 +946,136 @@
             </dl>
         </section>
 
+        <!-- CZ -->
+        <section class="country-doc" id="en-cz">
+            <div class="country-header">
+                <span class="code">CZ</span>
+                <h3>Czechia</h3>
+                <div class="country-meta">
+                    <span class="badge">Prague &amp; Central Bohemia</span>
+                    <span class="badge live">Live Positions · Delays · Alerts</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>Prague Integrated Transport (PID): Prague Metro (Lines A, B, C), day and night trams, city and regional buses, Vltava ferries, funicular and suburban S-trains across Prague and Central Bohemia.</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>Official PID static GTFS timetable published at <a href="https://data.pid.cz/">data.pid.cz</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>Live GTFS-Realtime feeds from <a href="https://golemio.cz/">Golemio / PID</a> (CC BY 4.0) stream real-time GPS vehicle positions onto the map, update departures and routing for delays and cancellations, and show official PID service alerts.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- RO -->
+        <section class="country-doc" id="en-ro">
+            <div class="country-header">
+                <span class="code">RO</span>
+                <h3>Romania</h3>
+                <div class="country-meta">
+                    <span class="badge">Bucharest &amp; Ilfov</span>
+                    <span class="badge live">Live Positions · Delays · Alerts</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>Bucharest and Ilfov County: STB buses, trams, trolleybuses, night buses (N101–N122), Airport Express 100 and all five Metrorex underground lines (M1–M5).</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>Official Bucharest-Ilfov GTFS timetable published by <a href="https://gtfs.tpbi.ro/">TPBI</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>).</dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>Live GTFS-Realtime feeds from <a href="https://gtfs.tpbi.ro/">TPBI</a> provide real-time GPS positions for STB buses, trams and trolleybuses, live delay updates and official service alerts. Metrorex trains follow the official timetable.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- HR -->
+        <section class="country-doc" id="en-hr">
+            <div class="country-header">
+                <span class="code">HR</span>
+                <h3>Croatia</h3>
+                <div class="country-meta">
+                    <span class="badge">Zagreb &amp; HŽPP Rail</span>
+                    <span class="badge live">Live ZET Positions &amp; Delays</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>ZET day and night trams, city and suburban buses, and Sljeme cable car in Zagreb merged with every HŽ Putnički prijevoz commuter and intercity train calling in the Zagreb area.</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>Official ZET Zagreb GTFS timetable (<a href="https://www.zet.hr/odredbe/datoteke-u-gtfs-formatu/669">zet.hr</a>) merged with HŽ Putnički prijevoz national rail GTFS (<a href="https://www.hzpp.hr/">hzpp.hr</a>, CC0).</dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>Official ZET Zagreb GTFS-Realtime feeds stream live tram and bus GPS positions onto the map and update stop departures for live delays. HŽPP trains follow the official timetable.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- PT -->
+        <section class="country-doc" id="en-pt">
+            <div class="country-header">
+                <span class="code">PT</span>
+                <h3>Portugal</h3>
+                <div class="country-meta">
+                    <span class="badge">Lisbon Metro Area</span>
+                    <span class="badge live">Live Carris &amp; Carris Met. GPS · Alerts</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>The Lisbon Metropolitan Area: Carris historic trams (12E, 15E, 24E, 25E, 28E) and city buses, Carris Metropolitana suburban buses, Metro de Lisboa (4 lines) and CP — Comboios de Portugal trains calling in Lisbon (including Sintra and Cascais lines).</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>Merges official GTFS datasets from <a href="https://www.carrismetropolitana.pt/">Carris Metropolitana</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <a href="https://www.carris.pt/">Carris</a> (CC0), <a href="https://www.metrolisboa.pt/">Metro de Lisboa</a> (CC0) and <a href="https://www.cp.pt/">CP — Comboios de Portugal</a> (CC0).</dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>Live GPS vehicle positions merge both Carris Metropolitana and Carris feeds onto the Lisbon map, alongside live service alerts from Carris Metropolitana. Metro de Lisboa and CP trains follow the official timetable.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- CY -->
+        <section class="country-doc" id="en-cy">
+            <div class="country-header">
+                <span class="code">CY</span>
+                <h3>Cyprus</h3>
+                <div class="country-meta">
+                    <span class="badge">Nationwide</span>
+                    <span class="badge live">Live Positions · Delays</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Coverage</dt>
+                    <dd>Island-wide urban, rural, airport and intercity buses across Nicosia, Limassol, Larnaca, Paphos and Famagusta (Cyprus Public Transport, EMEL, OSYPA, OSEA and Intercity Buses).</dd>
+                </div>
+                <div>
+                    <dt>Timetable &amp; map sources</dt>
+                    <dd>Official Cyprus national GTFS timetable published by <a href="https://www.motionbuscard.org.cy/">Motion Bus Card / Cyprus National Access Point</a> (<a href="https://www.traffic4cyprus.org.cy/">traffic4cyprus.org.cy</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</dd>
+                </div>
+                <div>
+                    <dt>How live data is used</dt>
+                    <dd>Official Cyprus GTFS-Realtime feeds from <a href="https://www.motionbuscard.org.cy/">Motion Bus Card</a> provide live bus GPS positions on the map and real-time departure delay updates across supported routes.</dd>
+                </div>
+            </dl>
+        </section>
+
         <h2>Maps, walking directions &amp; place search</h2>
         <ul>
             <li><strong>Map &amp; walking routes:</strong> Apple Maps displays the base map and calculates walking directions to and from stops.</li>
@@ -950,7 +1090,7 @@
     <!-- Bulgarian -->
     <div lang="bg" class="lang-content">
         <h1>Източници на данни и информация на живо</h1>
-        <p class="lead">Откъде SPT получава разписанията, трасетата и данните на живо и как приложението ги използва във всяка от 15-те поддържани държави.</p>
+        <p class="lead">Откъде SPT получава разписанията, трасетата и данните на живо и как приложението ги използва във всяка от 20-те поддържани държави.</p>
 
         <nav class="toc" aria-label="Бърз избор на държава">
             <a href="#bg-how-it-works">Как SPT използва данните</a>
@@ -962,6 +1102,11 @@
             <a href="#bg-at"><span class="code">AT</span> Австрия</a>
             <a href="#bg-nl"><span class="code">NL</span> Нидерландия</a>
             <a href="#bg-lt"><span class="code">LT</span> Литва</a>
+            <a href="#bg-cz"><span class="code">CZ</span> Чехия</a>
+            <a href="#bg-ro"><span class="code">RO</span> Румъния</a>
+            <a href="#bg-hr"><span class="code">HR</span> Хърватия</a>
+            <a href="#bg-pt"><span class="code">PT</span> Португалия</a>
+            <a href="#bg-cy"><span class="code">CY</span> Кипър</a>
             <a href="#bg-lu"><span class="code">LU</span> Люксембург</a>
             <a href="#bg-li"><span class="code">LI</span> Лихтенщайн</a>
             <a href="#bg-dk"><span class="code">DK</span> Дания</a>
@@ -1014,6 +1159,11 @@
                     <tr><td><a href="#bg-at">Австрия</a></td><td>7 региона</td><td>Прогнозни позиции със закъснения в Щирия; по разписание в останалите</td><td>Табла на живо във Виена (Wiener Linien); закъснения на живо в Щирия; по разписание в останалите</td><td>—</td></tr>
                     <tr><td><a href="#bg-nl">Нидерландия</a></td><td>Цялата страна</td><td>Позиции на живо и прогнозни със закъснения в цялата страна (OVapi)</td><td>Закъснения и отмени на живо в цялата страна (OVapi)</td><td>Цялата страна (OVapi)</td></tr>
                     <tr><td><a href="#bg-lt">Литва</a></td><td>Цялата страна</td><td>Позиции на живо и прогнозни със закъснения в поддържаните градове</td><td>Закъснения и актуализации на живо (VisiMaršrutai)</td><td>Цялата страна (VisiMaršrutai)</td></tr>
+                    <tr><td><a href="#bg-cz">Чехия</a></td><td>Прага и Средна Бохемия</td><td>Позиции на живо и прогнозни със закъснения (PID / Golemio)</td><td>Закъснения и отмени на живо (PID / Golemio)</td><td>Прага и Средна Бохемия (PID)</td></tr>
+                    <tr><td><a href="#bg-ro">Румъния</a></td><td>Букурещ и Илфов</td><td>Позиции на живо за автобуси, трамваи и тролейбуси STB (TPBI); по разписание за Metrorex</td><td>Закъснения и актуализации на живо (TPBI)</td><td>Букурещ и Илфов (TPBI)</td></tr>
+                    <tr><td><a href="#bg-hr">Хърватия</a></td><td>Загреб и влакове HŽPP</td><td>Позиции на живо за трамваи и автобуси ZET; по разписание за HŽPP</td><td>Закъснения на живо за ZET; по разписание за HŽPP</td><td>—</td></tr>
+                    <tr><td><a href="#bg-pt">Португалия</a></td><td>Лисабон и околности</td><td>Позиции на живо за Carris и Carris Metropolitana; по разписание за метро и CP</td><td>По разписание</td><td>Лисабон (Carris Metropolitana)</td></tr>
+                    <tr><td><a href="#bg-cy">Кипър</a></td><td>Цялата страна</td><td>Позиции на автобуси на живо (Motion Bus Card)</td><td>Закъснения на живо (Motion Bus Card)</td><td>—</td></tr>
                     <tr><td><a href="#bg-lu">Люксембург</a></td><td>Цялата страна</td><td>По разписание</td><td>По разписание</td><td>—</td></tr>
                     <tr><td><a href="#bg-li">Лихтенщайн</a></td><td>Цялата страна</td><td>Прогнозни позиции със закъснения</td><td>Прогнози на живо</td><td>—</td></tr>
                     <tr><td><a href="#bg-dk">Дания</a></td><td>Цялата страна</td><td>По разписание</td><td>По разписание</td><td>—</td></tr>
@@ -1491,6 +1641,136 @@
                 <div>
                     <dt>Как се използват данните на живо</dt>
                     <dd>Националните GTFS-Realtime канали от <a href="https://www.visimarsrutai.lt/">VisiMaršrutai.lt</a> показват реални GPS позиции на картата, закъснения и известия за поддържаните литовски превозвачи.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- CZ -->
+        <section class="country-doc" id="bg-cz">
+            <div class="country-header">
+                <span class="code">CZ</span>
+                <h3>Чехия</h3>
+                <div class="country-meta">
+                    <span class="badge">Прага и Средна Бохемия</span>
+                    <span class="badge live">Позиции на живо · Закъснения · Известия</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>Интегриран транспорт на Прага (PID): метро (линии A, B, C), дневни и нощни трамваи, градски и регионални автобуси, фериботи по Вълтава, фуникуляр и крайградски влакове в Прага и Средна Бохемия.</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>Официално статично GTFS разписание на PID от <a href="https://data.pid.cz/">data.pid.cz</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>Каналите в реално време от <a href="https://golemio.cz/">Golemio / PID</a> (CC BY 4.0) показват реални GPS позиции на картата, обновяват тръгванията и маршрутите при закъснения и отмени и показват официални известия.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- RO -->
+        <section class="country-doc" id="bg-ro">
+            <div class="country-header">
+                <span class="code">RO</span>
+                <h3>Румъния</h3>
+                <div class="country-meta">
+                    <span class="badge">Букурещ и Илфов</span>
+                    <span class="badge live">Позиции на живо · Закъснения · Известия</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>Букурещ и окръг Илфов: автобуси, трамваи, тролейбуси, нощни линии (N101–N122) и експрес 100 на STB, плюс петте линии на метрото Metrorex (M1–M5).</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>Официално GTFS разписание за Букурещ-Илфов от <a href="https://gtfs.tpbi.ro/">TPBI</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>).</dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>Каналите в реално време на <a href="https://gtfs.tpbi.ro/">TPBI</a> показват реални GPS позиции на автобусите, трамваите и тролейбусите STB, закъснения и официални известия. Метрото Metrorex следва официалното разписание.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- HR -->
+        <section class="country-doc" id="bg-hr">
+            <div class="country-header">
+                <span class="code">HR</span>
+                <h3>Хърватия</h3>
+                <div class="country-meta">
+                    <span class="badge">Загреб и влакове HŽPP</span>
+                    <span class="badge live">Позиции и закъснения на живо (ZET)</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>Дневни и нощни трамваи, градски и крайградски автобуси на ZET в Загреб, обединени с всички крайградски и междуградски влакове на HŽ Putnički prijevoz, спиращи в Загреб.</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>Официално GTFS разписание на ZET Загреб (<a href="https://www.zet.hr/odredbe/datoteke-u-gtfs-formatu/669">zet.hr</a>), обединено с жп разписанието на HŽ Putnički prijevoz (<a href="https://www.hzpp.hr/">hzpp.hr</a>, CC0).</dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>Официалните GTFS-Realtime канали на ZET Загреб показват реални GPS позиции и закъснения за трамваите и автобусите. Влаковете HŽPP следват официалното разписание.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- PT -->
+        <section class="country-doc" id="bg-pt">
+            <div class="country-header">
+                <span class="code">PT</span>
+                <h3>Португалия</h3>
+                <div class="country-meta">
+                    <span class="badge">Лисабон и околности</span>
+                    <span class="badge live">Carris и Carris Met. на живо · Известия</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>Лисабонски метрополен район: трамваи (12E, 15E, 24E, 25E, 28E) и градски автобуси Carris, крайградски автобуси Carris Metropolitana, Metro de Lisboa (4 линии) и влакове CP (включително Синтра и Кашкайш).</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>Обединява официалните GTFS данни на <a href="https://www.carrismetropolitana.pt/">Carris Metropolitana</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <a href="https://www.carris.pt/">Carris</a> (CC0), <a href="https://www.metrolisboa.pt/">Metro de Lisboa</a> (CC0) и <a href="https://www.cp.pt/">CP — Comboios de Portugal</a> (CC0).</dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>Реалните GPS позиции обединяват каналите на Carris Metropolitana и Carris върху картата на Лисабон, заедно с известия на живо от Carris Metropolitana. Метрото и влаковете CP следват официалното разписание.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- CY -->
+        <section class="country-doc" id="bg-cy">
+            <div class="country-header">
+                <span class="code">CY</span>
+                <h3>Кипър</h3>
+                <div class="country-meta">
+                    <span class="badge">Цялата страна</span>
+                    <span class="badge live">Позиции на живо · Закъснения</span>
+                </div>
+            </div>
+            <dl class="spec-list">
+                <div>
+                    <dt>Покритие</dt>
+                    <dd>Градски, регионални, летищни и междуградски автобуси в целия остров: Никозия, Лимасол, Ларнака, Пафос и Фамагуста (Cyprus Public Transport, EMEL, OSYPA, OSEA и Intercity Buses).</dd>
+                </div>
+                <div>
+                    <dt>Източници на разписания и маршрути</dt>
+                    <dd>Официалното национално GTFS разписание на Кипър от <a href="https://www.motionbuscard.org.cy/">Motion Bus Card / Национална точка за достъп на Кипър</a> (<a href="https://www.traffic4cyprus.org.cy/">traffic4cyprus.org.cy</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</dd>
+                </div>
+                <div>
+                    <dt>Как се използват данните на живо</dt>
+                    <dd>Официалните GTFS-Realtime канали от <a href="https://www.motionbuscard.org.cy/">Motion Bus Card</a> показват реални GPS позиции на автобусите и актуални закъснения по поддържаните линии.</dd>
                 </div>
             </dl>
         </section>

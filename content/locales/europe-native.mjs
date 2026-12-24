@@ -1,7 +1,114 @@
 // Native local-language SEO landing page content for non-DACHL European markets
-// (FR: Switzerland & Luxembourg; IT: Ticino; NO: Norway; FI: Finland; ET: Estonia; DA: Denmark; SV: Sweden; NL: Netherlands; LT: Lithuania)
+// (FR, IT, NO, FI, ET, DA, SV, NL, LT, CS, RO, HR, PT, EL)
 
 export const NATIVE_COUNTRIES = {
+    cs: {
+        czechia: {
+            countryName: 'Česko',
+            countLabel: 'Praha a Středočeský kraj',
+            title: 'MHD Praha a PID — Živá mapa tramvají, autobusů, metra a vlaků | SPT',
+            description: 'Sledujte tramvaje, autobusy, přívozy a příměstské vlaky v Praze a Středočeském kraji živě na mapě díky datům PID / Golemio: aktuální zpoždění, mimořádnosti a offline vyhledávač.',
+            h1: 'Veřejná doprava v Česku — živá mapa PID Praha a jízdní řády',
+            lead: 'Jeden balíček pro Prahu a celý Středočeský kraj: živé GPS polohy tramvají, autobusů a vlaků PID z Golemio, aktuální zpoždění, mimořádnosti a metro A, B, C zcela bez reklam.',
+            badges: ['Živá mapa PID (GPS)', 'Aktuální zpoždění', 'Mimořádnosti živě'],
+            liveSummary: 'Oficiální GTFS-Realtime zdroje PID / Golemio (CC BY 4.0) zobrazují živé GPS polohy vozidel, zpoždění na zastávkách i aktuální mimořádnosti v Praze a Středočeském kraji.',
+            dataSourcesSummary: 'Oficiální jízdní řády PID (data.pid.cz, CC BY 4.0) a živá data GTFS-Realtime (polohy, zpoždění, mimořádnosti) z platformy Golemio.',
+            editorial: [
+                '<strong>Praha a Středočeský kraj s plnými živými daty PID.</strong> V jedné rychlé aplikaci bez reklam najdete pražské metro (linky A, B, C), denní i noční tramvaje, městské a příměstské autobusy, přívozy i vlaky linek S.',
+                'Živé GPS polohy a aktuální zpoždění z <strong>Golemio</strong> průběžně aktualizují mapu i odjezdové tabule, zatímco stažené jízdní řády fungují i offline.',
+            ],
+            faqs: [
+                { q: 'Ukazuje SPT pražské tramvaje a autobusy živě na mapě?', a: 'Ano. Aplikace využívá oficiální otevřená data PID / Golemio pro živé GPS polohy, zpoždění i mimořádnosti v Praze a Středočeském kraji.' },
+                { q: 'Funguje vyhledávání spojení i bez internetu?', a: 'Ano. Po stažení jízdního řádu PID fungují zastávky, jízdní řády i plánování přestupů i offline.' },
+            ],
+        },
+    },
+    ro: {
+        romania: {
+            countryName: 'România',
+            countLabel: 'București și Ilfov',
+            title: 'Transport public București (STB & Metrorex) — Hartă live și orare | SPT',
+            description: 'Urmărește autobuzele, tramvaiele și troleibuzele STB din București și Ilfov live pe hartă (date TPBI): întârzieri în timp real, alerte, linii de noapte și metrou Metrorex.',
+            h1: 'Transport public în România — hartă live STB București și Metrorex',
+            lead: 'Poziții GPS în timp real, întârzieri și alerte oficiale TPBI pentru autobuzele, tramvaiele și troleibuzele STB din București și Ilfov, împreună cu orarele Metrorex (M1–M5), fără reclame.',
+            badges: ['GPS live STB', 'Întârzieri în timp real', 'Alerte oficiale TPBI'],
+            liveSummary: 'Fluxurile oficiale GTFS-Realtime ale TPBI (CC0) afișează pozițiile GPS live ale vehiculelor STB pe hartă, întârzierile la stații și alertele de trafic din București și Ilfov.',
+            dataSourcesSummary: 'Orarul oficial GTFS și fluxurile GTFS-Realtime (poziții, întârzieri, alerte) publicate de TPBI București-Ilfov (gtfs.tpbi.ro, CC0 1.0).',
+            editorial: [
+                '<strong>Tot transportul public din București și Ilfov într-un singur pachet rapid.</strong> Include autobuze, tramvaie, troleibuze, linii de noapte (N101–N122), linia expres 100 către Aeroportul Otopeni și cele 5 magistrale Metrorex.',
+                'Datele live de la <strong>TPBI</strong> actualizează în timp real harta, plecările din stații și alertele, fără reclame și fără cont.',
+            ],
+            faqs: [
+                { q: 'Afișează SPT autobuzele, tramvaiele și troleibuzele STB live pe hartă?', a: 'Da. SPT folosește datele oficiale GTFS-Realtime publicate de TPBI pentru poziții GPS live, întârzieri și alerte în București și Ilfov.' },
+                { q: 'Sunt incluse metroul Metrorex și autobuzul 100 spre Aeroportul Otopeni?', a: 'Da. Toate cele cinci magistrale Metrorex (M1–M5) și linia 100 către aeroport sunt incluse.' },
+            ],
+        },
+    },
+    hr: {
+        croatia: {
+            countryName: 'Hrvatska',
+            countLabel: 'Zagreb i HŽPP vlakovi',
+            title: 'Javni prijevoz Zagreb (ZET & HŽPP) — Tramvaji i autobusi uživo | SPT',
+            description: 'Pratite ZET tramvaje i autobuse u Zagrebu uživo na karti uz stvarna kašnjenja, pregledajte vozne redove HŽPP vlakova i planirajte presjedanja offline bez oglasa.',
+            h1: 'Javni prijevoz u Hrvatskoj — ZET Zagreb uživo i HŽPP vlakovi',
+            lead: 'Pratite zagrebačke ZET tramvaje i autobuse u stvarnom vremenu na karti uz aktualna kašnjenja, spojene s HŽPP prigradskim i međugradskim vlakovima — brzo i bez oglasa.',
+            badges: ['ZET GPS uživo', 'Kašnjenja uživo', 'HŽPP vlakovi uključeni'],
+            liveSummary: 'Službeni ZET Zagreb GTFS-Realtime podaci prikazuju stvarne GPS lokacije tramvaja i autobusa na karti te ažuriraju kašnjenja na stanicama; HŽPP vlakovi prate službeni vozni red.',
+            dataSourcesSummary: 'Službeni ZET Zagreb GTFS i GTFS-Realtime (zet.hr) objedinjeni s voznim redom HŽ Putničkog prijevoza (hzpp.hr, CC0).',
+            editorial: [
+                '<strong>ZET tramvaji i autobusi uživo uz HŽPP vlakove u jednoj aplikaciji.</strong> Pretražujte stanice, provjerite dolaske tramvaja i autobusa uživo i planirajte presjedanja na Glavnom kolodvoru i u okolici Zagreba čak i bez interneta.',
+            ],
+            faqs: [
+                { q: 'Prikazuje li SPT ZET tramvaje i autobuse uživo na karti?', a: 'Da. SPT koristi službene ZET GTFS-Realtime podatke za prikaz GPS pozicija uživo i ažuriranje kašnjenja.' },
+                { q: 'Jesu li uključeni HŽPP vlakovi?', a: 'Da. Svi HŽPP prigradski i međugradski vlakovi koji staju na području Zagreba uključeni su u paket.' },
+            ],
+        },
+    },
+    pt: {
+        portugal: {
+            countryName: 'Portugal',
+            countLabel: 'Área Metropolitana de Lisboa',
+            title: 'Transportes públicos Lisboa — Mapa live Carris, Metro e CP | SPT',
+            description: 'Acompanhe elétricos (28E, 15E) e autocarros da Carris e Carris Metropolitana em tempo real no mapa de Lisboa, com alertas, Metro de Lisboa, comboios CP e planeador offline.',
+            h1: 'Transportes públicos em Portugal — mapa ao vivo em Lisboa',
+            lead: 'Um único pacote para toda a Área Metropolitana de Lisboa: GPS em tempo real da Carris e Carris Metropolitana, alertas de serviço, as 4 linhas do Metro de Lisboa e comboios CP — sem anúncios.',
+            badges: ['GPS ao vivo Carris & CM', 'Alertas em tempo real', 'Metro de Lisboa & CP'],
+            liveSummary: 'As localizações GPS ao vivo reúnem a Carris Metropolitana e a Carris diretamente no mapa, com alertas em tempo real da Carris Metropolitana. O Metro de Lisboa e os comboios CP seguem o horário oficial.',
+            dataSourcesSummary: 'Horários oficiais GTFS e dados em tempo real da Carris Metropolitana (CC BY 4.0) e Carris (CC0), integrados com Metro de Lisboa e CP — Comboios de Portugal (CC0).',
+            editorial: [
+                '<strong>As quatro grandes redes de Lisboa numa só aplicação rápida e sem anúncios.</strong> Combine elétricos históricos (28E, 15E, 12E) e autocarros da Carris com a Carris Metropolitana (Sintra, Cascais, Almada, Setúbal), Metro de Lisboa e comboios CP.',
+            ],
+            faqs: [
+                { q: 'O SPT mostra os elétricos da Carris (28E, 15E) e a Carris Metropolitana ao vivo?', a: 'Sim. O mapa reúne as posições GPS em tempo real da Carris e da Carris Metropolitana, além de alertas de serviço da Carris Metropolitana.' },
+                { q: 'Estão incluídos o Metro de Lisboa e os comboios CP para Sintra e Cascais?', a: 'Sim. As quatro linhas do Metro de Lisboa e todos os comboios CP que param na Área Metropolitana de Lisboa estão incluídos.' },
+            ],
+        },
+    },
+    el: {
+        cyprus: {
+            countryName: 'Κύπρος',
+            countLabel: 'Όλη η Κύπρος',
+            title: 'Δημόσιες συγκοινωνίες Κύπρου — Λεωφορεία live σε Λευκωσία, Λεμεσό & Λάρνακα | SPT',
+            description: 'Δείτε ζωντανά στον χάρτη τα λεωφορεία σε όλη την Κύπρο με GPS και καθυστερήσεις σε πραγματικό χρόνο: Λευκωσία, Λεμεσός, Λάρνακα, Πάφος, Αγία Νάπα και υπεραστικά.',
+            h1: 'Δημόσιες συγκοινωνίες στην Κύπρο — ζωντανός χάρτης λεωφορείων',
+            lead: 'Και οι 7 επίσημοι φορείς λεωφορείων της Κύπρου σε μία εφαρμογή: ζωντανή θέση GPS και καθυστερήσεις για Λευκωσία, Λεμεσό, Λάρνακα, Πάφο, Αγία Νάπα, αεροδρόμια και Intercity — χωρίς διαφημίσεις.',
+            badges: ['Ζωντανό GPS σε όλη την Κύπρο', 'Καθυστερήσεις live', 'Και οι 7 φορείς'],
+            modes: 'Αστικά λεωφορεία, γραμμές αεροδρομίων, παραλιακές γραμμές και υπεραστικά λεωφορεία Intercity σε όλη την Κύπρο',
+            operators: 'Cyprus Public Transport (Λευκωσία & Λάρνακα), ΕΜΕΛ (Λεμεσός), ΟΣΥΠΑ (Πάφος), ΟΣΕΑ (Αμμόχωστος), Intercity Buses & Pame Express',
+            cities: ['Λευκωσία (NPT)', 'Λεμεσός (ΕΜΕΛ)', 'Λάρνακα (LPT)', 'Πάφος (ΟΣΥΠΑ)', 'Αγία Νάπα & Πρωταράς (ΟΣΕΑ)', 'Αεροδρόμια Λάρνακας & Πάφου', 'Υπεραστικά Intercity'],
+            liveSummary: 'Τα επίσημα δεδομένα GTFS-Realtime της Κύπρου (Motion Bus Card Open Data) εμφανίζουν ζωντανές θέσεις GPS λεωφορείων στον χάρτη και ενημερώνουν τις ώρες αναχώρησης σε πραγματικό χρόνο.',
+            dataSourcesSummary: 'Επίσημα δρομολόγια GTFS και δεδομένα πραγματικού χρόνου (GTFS-Realtime) από το Εθνικό Σημείο Πρόσβασης Κύπρου / Motion Bus Card Open Data (motionbuscard.org.cy).',
+            editorial: [
+                '<strong>Όλα τα αστικά και υπεραστικά λεωφορεία της Κύπρου ενωμένα σε ένα πακέτο.</strong> Το SPT συνδυάζει όλους τους 7 επίσημους φορείς (Λευκωσία, Λεμεσός, Λάρνακα, Πάφος, Αμμόχωστος/Αγία Νάπα, Intercity και Pame Express) με κοινές στάσεις για εύκολες μετεπιβιβάσεις.',
+                'Οι ζωντανές θέσεις GPS και οι καθυστερήσεις ενημερώνουν τον χάρτη και τις στάσεις σε πραγματικό χρόνο, ενώ τα δρομολόγια λειτουργούν και εκτός σύνδεσης χωρίς διαφημίσεις.',
+            ],
+            faqs: [
+                { q: 'Καλύπτει το SPT όλους τους φορείς λεωφορείων στην Κύπρο και τα αεροδρόμια;', a: 'Ναι. Περιλαμβάνει όλους τους 7 επίσημους φορείς (NPT Λευκωσίας, ΕΜΕΛ Λεμεσού, LPT Λάρνακας, ΟΣΥΠΑ Πάφου, ΟΣΕΑ Αμμοχώστου, Intercity και Pame Express) καθώς και τις γραμμές προς τα αεροδρόμια Λάρνακας και Πάφου.' },
+                { q: 'Φαίνονται τα λεωφορεία ζωντανά στον χάρτη με GPS;', a: 'Ναι. Όταν εκπέμπουν σήμα τα οχήματα, εμφανίζονται ζωντανά στον χάρτη μαζί με ενημερωμένους χρόνους άφιξης.' },
+                { q: 'Σε ποια γλώσσα είναι η εφαρμογή;', a: 'Τα ονόματα στάσεων και δρομολογίων εμφανίζονται απευθείας από τα επίσημα κυπριακά δεδομένα. Το μενού της εφαρμογής είναι στα αγγλικά και βουλγαρικά.' },
+            ],
+        },
+    },
     nl: {
         netherlands: {
             countryName: 'Nederland',
@@ -271,6 +378,86 @@ export const NATIVE_COUNTRIES = {
 };
 
 export const NATIVE_AREAS = {
+    cs: {
+        czechia: {
+            prague: {
+                name: 'Praha',
+                title: 'MHD Praha (PID / DPP) — Živá mapa tramvají, autobusů, metra a vlaků | SPT',
+                description: 'Živá GPS mapa tramvají, autobusů, přívozů a příměstských vlaků v Praze a Středočeském kraji (PID / Golemio), aktuální zpoždění, mimořádnosti a metro A, B, C bez reklam.',
+                h1: 'MHD Praha — živá mapa PID, odjezdy a vyhledávání spojení',
+                lead: 'Sledujte pražské tramvaje, autobusy, přívozy i příměstské vlaky S živě na mapě s aktuálními zpožděními a mimořádnostmi PID / Golemio — rychle, soukromě a zcela bez reklam.',
+                cities: ['Praha', 'Letiště Václava Havla (PRG)', 'Kladno', 'Mladá Boleslav', 'Beroun', 'Kolín', 'Středočeský kraj'],
+                operators: 'PID (Pražská integrovaná doprava), DPP, České dráhy (linky S) a regionální dopravci',
+                modes: 'Metro A, B, C, denní a noční tramvaje, městské a příměstské autobusy, přívozy a vlaky PID',
+                badges: ['Živá mapa PID (GPS)', 'Aktuální zpoždění', 'Mimořádnosti živě'],
+                liveSummary: 'Živé GPS polohy vozidel, zpoždění na zastávkách a mimořádnosti pocházejí přímo z otevřených dat PID / Golemio (CC BY 4.0); bez připojení fungují kompletní offline jízdní řády.',
+                faqs: [
+                    { q: 'Ukazuje SPT tramvaje a autobusy v Praze živě na mapě?', a: 'Ano. Oficiální data PID / Golemio zobrazují živé GPS polohy vozidel, aktuální zpoždění i mimořádnosti v provozu.' },
+                    { q: 'Je v balíčku i pražské metro a letiště Václava Havla?', a: 'Ano. Metro A, B, C, trolejbus 59 a autobusy na letiště i všechny příměstské linky PID jsou součástí balíčku.' },
+                ],
+            },
+        },
+    },
+    ro: {
+        romania: {
+            bucharest: {
+                name: 'București',
+                title: 'Transport public București (STB & Metrorex) — Hartă live și plecări | SPT',
+                description: 'Hartă live cu autobuzele, tramvaiele și troleibuzele STB din București și Ilfov, întârzieri și alerte TPBI în timp real, plus orarele Metrorex (M1–M5) și linia 100 Otopeni.',
+                h1: 'Transport public în București — hartă live STB și Metrorex',
+                lead: 'Urmărește vehiculele STB în timp real pe hartă, verifică plecările din stații cu întârzieri actualizate și alerte TPBI și planifică trasee cu autobuz, tramvai și metrou Metrorex.',
+                cities: ['București', 'Aeroportul Otopeni (OTP)', 'Voluntari', 'Popești-Leordeni', 'Bragadiru', 'Județul Ilfov'],
+                operators: 'TPBI București-Ilfov, STB SA, Metrorex SA, STV SA',
+                modes: 'Autobuze, tramvaie, troleibuze, linii de noapte (N101–N122), linia expres 100 și metrou Metrorex (M1–M5)',
+                badges: ['GPS live STB', 'Întârzieri în timp real', 'Alerte oficiale TPBI'],
+                liveSummary: 'Pozițiile GPS live ale autobuzelor, tramvaielor și troleibuzelor, întârzierile și alertele provin direct de la TPBI București-Ilfov (CC0). Metrorex urmează orarul oficial.',
+                faqs: [
+                    { q: 'Funcționează harta live pentru STB în București?', a: 'Da. Fluxurile oficiale TPBI actualizează pozițiile GPS, întârzierile din stații și alertele de circulație în timp real.' },
+                    { q: 'Sunt incluse liniile de noapte și metroul?', a: 'Da. Toate liniile de noapte (N101–N122), linia 100 către Otopeni și magistralele Metrorex M1–M5 sunt incluse.' },
+                ],
+            },
+        },
+    },
+    hr: {
+        croatia: {
+            zagreb: {
+                name: 'Zagreb',
+                title: 'ZET Zagreb uživo — Karta tramvaja, autobusa i HŽPP vlakova | SPT',
+                description: 'Pratite ZET tramvaje i autobuse u Zagrebu uživo na karti uz stvarna kašnjenja, provjerite polaske sa stanica i planirajte presjedanja s HŽPP vlakovima potpuno bez oglasa.',
+                h1: 'Javni prijevoz u Zagrebu — ZET karta uživo i HŽPP vlakovi',
+                lead: 'ZET dnevni i noćni tramvaji i autobusi uživo na karti uz aktualna kašnjenja, spojeni s HŽPP prigradskim i međugradskim vlakovima sa zagrebačkog Glavnog kolodvora.',
+                cities: ['Zagreb', 'Velika Gorica i Zračna luka (ZAG)', 'Zaprešić', 'Sesvete', 'Dugo Selo'],
+                operators: 'ZET (Zagrebački električni tramvaj) i HŽ Putnički prijevoz',
+                modes: 'ZET dnevni i noćni tramvaji, gradski i prigradski autobusi, žičara i HŽPP vlakovi',
+                badges: ['ZET GPS uživo', 'Kašnjenja uživo', 'HŽPP vlakovi'],
+                liveSummary: 'Stvarne GPS lokacije tramvaja i autobusa te kašnjenja na stanicama stižu uživo iz službenog ZET Zagreb sustava; HŽPP vlakovi prate službeni vozni red.',
+                faqs: [
+                    { q: 'Prikazuje li SPT ZET tramvaje i autobuse uživo?', a: 'Da. Službeni ZET GTFS-Realtime podaci prikazuju tramvaje i autobuse u stvarnom vremenu i ažuriraju vrijeme dolaska.' },
+                    { q: 'Radi li SPT u Zagrebu bez interneta?', a: 'Da. Nakon preuzimanja zagrebačkog paketa, sve stanice, vozni redovi i planiranje ruta rade i offline.' },
+                ],
+            },
+        },
+    },
+    pt: {
+        portugal: {
+            lisbon: {
+                name: 'Lisboa',
+                title: 'Transportes públicos Lisboa — Carris (28E, 15E), Metro e CP ao vivo | SPT',
+                description: 'Veja elétricos (28E, 15E) e autocarros da Carris e Carris Metropolitana ao vivo no mapa de Lisboa, com alertas em tempo real, Metro de Lisboa e comboios CP offline.',
+                h1: 'Transportes públicos em Lisboa — Carris ao vivo, Metro e CP',
+                lead: 'Acompanhe os elétricos e autocarros da Carris e Carris Metropolitana ao vivo no mapa, consulte alertas de serviço e planeie viagens com o Metro de Lisboa e comboios CP sem anúncios.',
+                cities: ['Lisboa', 'Aeroporto de Lisboa (LIS)', 'Sintra', 'Cascais', 'Oeiras', 'Almada', 'Amadora', 'Setúbal'],
+                operators: 'Carris Metropolitana, Carris, Metro de Lisboa e CP (Comboios de Portugal)',
+                modes: 'Elétricos Carris (12E, 15E, 28E), autocarros urbanos e metropolitanos, Metro de Lisboa (4 linhas) e comboios CP',
+                badges: ['GPS ao vivo Carris & CM', 'Alertas em tempo real', 'Metro & CP incluídos'],
+                liveSummary: 'As posições GPS ao vivo combinam Carris Metropolitana e Carris no mesmo mapa, com alertas em tempo real da Carris Metropolitana. O Metro de Lisboa e os comboios CP seguem o horário oficial.',
+                faqs: [
+                    { q: 'O elétrico 28E e a Carris Metropolitana aparecem ao vivo?', a: 'Sim. As localizações GPS em tempo real da Carris e da Carris Metropolitana aparecem diretamente no mapa de Lisboa.' },
+                    { q: 'Posso usar os horários de Lisboa offline?', a: 'Sim. Após descarregar o pacote de Lisboa nas definições, paragens, horários e rotas funcionam sem dados móveis.' },
+                ],
+            },
+        },
+    },
     fr: {
         switzerland: {
             geneva: {

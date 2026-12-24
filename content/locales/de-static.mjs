@@ -30,7 +30,7 @@ export const DE_STATIC_PAGES = {
                 </svg>
                 <span>F-Droid-Repository hinzufügen</span>
             </a>
-            <a href="https://spt.fyi/fdroid/0694756889f09fd97b194d9c6a7036c09ec7b2b088da65ca/repo/com.nonsense.spt_612241235.apk" class="btn btn-secondary" download>
+            <a href="https://spt.fyi/fdroid/0694756889f09fd97b194d9c6a7036c09ec7b2b088da65ca/repo/com.nonsense.spt_612241236.apk" class="btn btn-secondary" download>
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                     <polyline points="7 10 12 15 17 10"/>
@@ -41,7 +41,7 @@ export const DE_STATIC_PAGES = {
         </div>
 
         <div class="meta-pill-row">
-            <span class="meta-pill">Version 1.0.0 (612241235)</span>
+            <span class="meta-pill">Version 1.0.0 (612241236)</span>
             <span class="meta-pill">Android 8.0+ (API 26)</span>
             <span class="meta-pill">Google Maps (Play) &amp; OpenStreetMap (F-Droid)</span>
             <span class="meta-pill">Ohne Werbung &amp; Tracking</span>
@@ -52,7 +52,7 @@ export const DE_STATIC_PAGES = {
         </div>
 
         <h2 id="google-play-testing-de">Google Play Closed Testing beitreten</h2>
-        <p>Die Google-Play-Version (<code>1.0.0</code>, Build <code>612241235</code>) bietet sowohl <strong>Google Maps</strong> als auch <strong>OpenStreetMap</strong> (in den Einstellungen umschaltbar) sowie automatische Updates:</p>
+        <p>Die Google-Play-Version (<code>1.0.0</code>, Build <code>612241236</code>) bietet sowohl <strong>Google Maps</strong> als auch <strong>OpenStreetMap</strong> (in den Einstellungen umschaltbar) sowie automatische Updates:</p>
         <div class="card">
             <ol style="margin-bottom: 18px;">
                 <li><strong>Tester-Google-Gruppe beitreten:</strong> Tippen Sie unten auf <em>1. Google-Gruppe</em> und auf <em>Gruppe beitreten</em> (sofortiger Zugang ohne Freigabe).</li>
@@ -92,10 +92,10 @@ export const DE_STATIC_PAGES = {
         <p>Sie können die signierte universelle FOSS-APK auch direkt installieren (Android fragt nach der Berechtigung für Installationen aus dem Browser; spätere Updates werden manuell geladen).</p>
         <div class="card">
             <p style="margin-bottom: 12px;"><strong>Simple Public Transit 1.0.0 — FOSS</strong> (<code>com.nonsense.spt</code>, ca. 57 MB)</p>
-            <a href="https://spt.fyi/fdroid/0694756889f09fd97b194d9c6a7036c09ec7b2b088da65ca/repo/com.nonsense.spt_612241235.apk" class="btn btn-primary" download>
-                com.nonsense.spt_612241235.apk herunterladen
+            <a href="https://spt.fyi/fdroid/0694756889f09fd97b194d9c6a7036c09ec7b2b088da65ca/repo/com.nonsense.spt_612241236.apk" class="btn btn-primary" download>
+                com.nonsense.spt_612241236.apk herunterladen
             </a>
-            <p class="checksum">APK SHA-256: <code>e3594edda6245c37af0927f014078d9f296494a07873a9a6f9626093a9ebefce</code></p>
+            <p class="checksum">APK SHA-256: <code>833be41139655a6cfa47175c6e71457093077b3a4b3b384bfc7da68695df6d1c</code></p>
             <p class="checksum">Signaturzertifikat SHA-256: <code>DA:98:50:20:29:B9:CC:C7:1E:E5:D8:08:99:71:14:6C:F8:C3:DF:A3:27:37:1C:6A:36:9F:36:F4:7D:E9:59:75</code></p>
         </div>
 
@@ -112,12 +112,12 @@ export const DE_STATIC_PAGES = {
 `,
     },
     'data-sources': {
-        title: 'Datenquellen & Live-Informationen (15 Länder) — SPT',
-        description: 'Woher SPT Fahrpläne, Streckenverläufe und Echtzeitdaten in allen 15 unterstützten europäischen Ländern bezieht — inklusive Open-Data-Lizenzen.',
+        title: 'Datenquellen & Live-Informationen (20 Länder) — SPT',
+        description: 'Woher SPT Fahrpläne, Streckenverläufe und Echtzeitdaten in allen 20 unterstützten europäischen Ländern bezieht — inklusive Open-Data-Lizenzen.',
         breadcrumb: 'Datenquellen',
         html: `
         <h1>Datenquellen &amp; Live-Informationen</h1>
-        <p class="lead">Woher SPT seine Fahrpläne, Streckenverläufe und Live-Updates bezieht und wie die Daten in jedem der 15 unterstützten Länder genutzt werden.</p>
+        <p class="lead">Woher SPT seine Fahrpläne, Streckenverläufe und Live-Updates bezieht und wie die Daten in jedem der 20 unterstützten Länder genutzt werden.</p>
 
         <nav class="toc" aria-label="Zum Land springen">
             <a href="#de-how-it-works">Wie SPT Daten nutzt</a>
@@ -127,6 +127,11 @@ export const DE_STATIC_PAGES = {
             <a href="#de-ch"><span class="code">CH</span> Schweiz</a>
             <a href="#de-li"><span class="code">LI</span> Liechtenstein</a>
             <a href="#de-nl"><span class="code">NL</span> Niederlande</a>
+            <a href="#de-cz"><span class="code">CZ</span> Tschechien</a>
+            <a href="#de-ro"><span class="code">RO</span> Rumänien</a>
+            <a href="#de-hr"><span class="code">HR</span> Kroatien</a>
+            <a href="#de-pt"><span class="code">PT</span> Portugal</a>
+            <a href="#de-cy"><span class="code">CY</span> Zypern</a>
             <a href="#de-bg"><span class="code">BG</span> Bulgarien</a>
             <a href="#de-uk"><span class="code">UK</span> Vereinigtes Königreich</a>
             <a href="#de-lu"><span class="code">LU</span> Luxemburg</a>
@@ -177,6 +182,11 @@ export const DE_STATIC_PAGES = {
                     <tr><td><a href="#de-ch">Schweiz</a></td><td>26 Kantone</td><td>Verspätungskorrigierte Schätzungen schweizweit</td><td>Offizielle Live-Prognosen schweizweit + Extra-Tafeln in Zürich</td><td>—</td></tr>
                     <tr><td><a href="#de-li">Liechtenstein</a></td><td>Landesweit</td><td>Verspätungskorrigierte Schätzungen</td><td>Live-Prognosen</td><td>—</td></tr>
                     <tr><td><a href="#de-nl">Niederlande</a></td><td>Landesweit</td><td>Live-Positionen &amp; verspätungskorrigierte Schätzungen (OVapi)</td><td>Live-Verspätungen &amp; Ausfälle landesweit (OVapi)</td><td>Landesweit (OVapi)</td></tr>
+                    <tr><td><a href="#de-cz">Tschechien</a></td><td>Prag &amp; Mittelböhmen</td><td>Live-Positionen &amp; verspätungskorrigierte Schätzungen (PID / Golemio)</td><td>Live-Verspätungen &amp; Ausfälle (PID / Golemio)</td><td>Prag &amp; Mittelböhmen (PID)</td></tr>
+                    <tr><td><a href="#de-ro">Rumänien</a></td><td>Bukarest &amp; Ilfov</td><td>Live-Positionen für STB-Busse, Trams &amp; O-Busse (TPBI); Fahrplan für Metrorex</td><td>Live-Verspätungen &amp; Updates (TPBI)</td><td>Bukarest &amp; Ilfov (TPBI)</td></tr>
+                    <tr><td><a href="#de-hr">Kroatien</a></td><td>Zagreb &amp; HŽPP-Bahn</td><td>Live-Positionen für ZET-Trams &amp; Busse; Fahrplan für HŽPP-Züge</td><td>Live-Verspätungen für ZET; Fahrplan für HŽPP</td><td>—</td></tr>
+                    <tr><td><a href="#de-pt">Portugal</a></td><td>Großraum Lissabon</td><td>Live-Positionen für Carris &amp; Carris Metropolitana; Fahrplan für Metro &amp; CP</td><td>Fahrplan</td><td>Lissabon (Carris Metropolitana)</td></tr>
+                    <tr><td><a href="#de-cy">Zypern</a></td><td>Landesweit</td><td>Live-Buspositionen inselweit (Motion Bus Card)</td><td>Live-Verspätungen inselweit (Motion Bus Card)</td><td>—</td></tr>
                     <tr><td><a href="#de-bg">Bulgarien</a></td><td>5 Städte</td><td>Live-Positionen (Sofia Bus/Tram/O-Bus, Stara Sagora, Blagoewgrad); verspätungskorrigiert (Plewen, Jambol); Fahrplan (Sofia Metro)</td><td>Live-Verspätungen in allen 5 Städten</td><td>Sofia</td></tr>
                     <tr><td><a href="#de-uk">Vereinigtes Königreich</a></td><td>12 Regionen</td><td>Live-Busse (BODS) in ganz Großbritannien; Tube verspätungskorrigiert in London; Fahrplan für Bahn &amp; Nordirland</td><td>Live-Tafeln National Rail (mit Gleisen), Live-Tafeln TfL London, Live-Busverspätungen; Fahrplan in Nordirland</td><td>London (TfL)</td></tr>
                     <tr><td><a href="#de-lu">Luxemburg</a></td><td>Landesweit</td><td>Fahrplan-Schätzungen</td><td>Fahrplan</td><td>—</td></tr>
@@ -216,6 +226,31 @@ export const DE_STATIC_PAGES = {
         <section class="country-doc" id="de-nl">
             <div class="country-header"><span class="code">NL</span><h3>Niederlande</h3><div class="country-meta"><span class="badge">Landesweit</span><span class="badge live">OVapi Live · Positionen · Meldungen</span></div></div>
             <p>Offizieller niederländischer Nationalfahrplan und landesweite GTFS-Realtime-Feeds (Live-Fahrzeugpositionen, Verspätungen, Ausfälle und Meldungen) von <a href="https://gtfs.ovapi.nl/nl/">OVapi</a> (CC0 1.0) für NS-Züge, GVB (Amsterdam), RET (Rotterdam), HTM (Den Haag), U-OV, Regionalbusse und Fähren. <a href="/de/netherlands/">Zur Niederlande-Seite →</a></p>
+        </section>
+
+        <section class="country-doc" id="de-cz">
+            <div class="country-header"><span class="code">CZ</span><h3>Tschechien</h3><div class="country-meta"><span class="badge">Prag &amp; Mittelböhmen</span><span class="badge live">PID / Golemio Live · Positionen · Meldungen</span></div></div>
+            <p>Offizieller PID-Fahrplan (<a href="https://data.pid.cz/">data.pid.cz</a>, CC BY 4.0) und GTFS-Realtime-Feeds von <a href="https://golemio.cz/">Golemio</a> (Live-GPS, Verspätungen, Meldungen) für Metro, Straßenbahnen, Busse, Fähren und S-Bahnen in Prag und Mittelböhmen. <a href="/de/czechia/">Zur Tschechien-Seite →</a></p>
+        </section>
+
+        <section class="country-doc" id="de-ro">
+            <div class="country-header"><span class="code">RO</span><h3>Rumänien</h3><div class="country-meta"><span class="badge">Bukarest &amp; Ilfov</span><span class="badge live">TPBI / STB Live · Positionen · Meldungen</span></div></div>
+            <p>Offizieller Fahrplan und GTFS-Realtime-Feeds für Bukarest-Ilfov von <a href="https://gtfs.tpbi.ro/">TPBI</a> (CC0 1.0) mit Live-GPS, Verspätungen und Meldungen für STB-Busse, Trams &amp; O-Busse sowie Metrorex-Fahrplänen (M1–M5). <a href="/de/romania/">Zur Rumänien-Seite →</a></p>
+        </section>
+
+        <section class="country-doc" id="de-hr">
+            <div class="country-header"><span class="code">HR</span><h3>Kroatien</h3><div class="country-meta"><span class="badge">Zagreb &amp; HŽPP-Bahn</span><span class="badge live">ZET Live · Positionen &amp; Verspätungen</span></div></div>
+            <p>Offizieller ZET-Fahrplan und GTFS-Realtime-Feed (<a href="https://www.zet.hr/odredbe/datoteke-u-gtfs-formatu/669">zet.hr</a>) für Trams &amp; Busse in Zagreb, kombiniert mit Zügen von HŽ Putnički prijevoz (<a href="https://www.hzpp.hr/">hzpp.hr</a>, CC0). <a href="/de/croatia/">Zur Kroatien-Seite →</a></p>
+        </section>
+
+        <section class="country-doc" id="de-pt">
+            <div class="country-header"><span class="code">PT</span><h3>Portugal</h3><div class="country-meta"><span class="badge">Großraum Lissabon</span><span class="badge live">Carris &amp; Carris Met. Live · Meldungen</span></div></div>
+            <p>Kombinierte offizielle GTFS-Fahrpläne von <a href="https://www.carrismetropolitana.pt/">Carris Metropolitana</a> (CC BY 4.0), <a href="https://www.carris.pt/">Carris</a> (CC0), <a href="https://www.metrolisboa.pt/">Metro de Lisboa</a> und <a href="https://www.cp.pt/">CP</a> mit Live-GPS für Carris &amp; Carris Metropolitana sowie Live-Meldungen. <a href="/de/portugal/">Zur Portugal-Seite →</a></p>
+        </section>
+
+        <section class="country-doc" id="de-cy">
+            <div class="country-header"><span class="code">CY</span><h3>Zypern</h3><div class="country-meta"><span class="badge">Landesweit</span><span class="badge live">Motion Bus Card Live · Positionen &amp; Verspätungen</span></div></div>
+            <p>Offizieller nationaler GTFS-Fahrplan und GTFS-Realtime-Feeds (Live-Buspositionen &amp; Verspätungen) von <a href="https://www.motionbuscard.org.cy/">Motion Bus Card</a> / <a href="https://www.traffic4cyprus.org.cy/">traffic4cyprus.org.cy</a> (CC BY 4.0) für Nikosia, Limassol, Larnaka, Paphos, Famagusta und Überlandbusse. <a href="/de/cyprus/">Zur Zypern-Seite →</a></p>
         </section>
 
         <section class="country-doc" id="de-bg">
@@ -281,7 +316,7 @@ export const DE_STATIC_PAGES = {
         <p>Antworten auf häufige Fragen zu SPT — Simple Public Transit für iOS und Android.</p>
 
         <h2>Über die App</h2>
-        <p>SPT unterstützt 76 Fahrplanregionen in 15 europäischen Ländern (siehe <a href="/de/#coverage">Länder- und Regionenübersicht</a>) mit Live-Positionen, Echtzeit-Verspätungen oder Live-Abfahrtstafeln in unterstützten Netzen sowie schnellen Offline-Fahrplänen überall sonst. Details zu allen Datenquellen finden Sie unter <a href="/de/data-sources/">Datenquellen</a>.</p>
+        <p>SPT unterstützt 81 Fahrplanregionen in 20 europäischen Ländern (siehe <a href="/de/#coverage">Länder- und Regionenübersicht</a>) mit Live-Positionen, Echtzeit-Verspätungen oder Live-Abfahrtstafeln in unterstützten Netzen sowie schnellen Offline-Fahrplänen überall sonst. Details zu allen Datenquellen finden Sie unter <a href="/de/data-sources/">Datenquellen</a>.</p>
 
         <h2>Häufige Fragen</h2>
         <dl class="faq">
@@ -298,7 +333,7 @@ export const DE_STATIC_PAGES = {
             <dd>Öffnen Sie die Einstellungen und starten Sie die Aktualisierung der Fahrplandaten. Fertige Datenbanken werden von <code>data.spt.fyi</code> geladen und automatisch aktualisiert.</dd>
 
             <dt>Warum zeigen manche Abfahrten „Scheduled“ und andere Echtzeit?</dt>
-            <dd>In Netzen mit Live-Feeds — wie Deutschland (DELFI/VBB/KVV), Niederlande (OVapi), Litauen (VisiMaršrutai), Schweiz, Liechtenstein, Wien, Steiermark, Sofia, Großbritannien (London TfL, National Rail, BODS), Norwegen, Finnland, Tallinn und Irland — erscheinen Echtzeitwerte, sobald Updates vorliegen. „Scheduled“ bedeutet Fahrplanzeit.</dd>
+            <dd>In Netzen mit Live-Feeds — wie Deutschland (DELFI/VBB/KVV), Niederlande (OVapi), Litauen (VisiMaršrutai), Prag (PID), Bukarest (TPBI/STB), Zagreb (ZET), Lissabon (Carris), Zypern (Motion Bus Card), Schweiz, Liechtenstein, Wien, Steiermark, Sofia, Großbritannien (London TfL, National Rail, BODS), Norwegen, Finnland, Tallinn und Irland — erscheinen Echtzeitwerte, sobald Updates vorliegen. „Scheduled“ bedeutet Fahrplanzeit.</dd>
 
             <dt>Was deckt Tirol (inkl. Mayrhofen &amp; Zillertal) ab?</dt>
             <dd>Ganz Tirol mit Schwerpunkt Innsbruck und Zillertal: IVB-Trams und Busse, Stubaitalbahn, Hungerburgbahn, Zillertalbahn (Jenbach–Mayrhofen), VVT-Regionalbusse (inkl. Mayrhofen–Hintertux und Gerlos) sowie ÖBB-Züge. Bergbahnen und einige reine Orts-Skibusse sind nicht enthalten. Siehe auch unsere <a href="/de/austria/mayrhofen-zillertal/">Mayrhofen- &amp; Zillertal-Seite</a>.</dd>
@@ -340,7 +375,7 @@ export const DE_STATIC_PAGES = {
         <h2>Netzwerkanfragen</h2>
         <p>Die App verbindet sich mit den folgenden Diensten und sendet dabei keinerlei Konto-, Geräte- oder Werbekennungen. Wie bei jeder Internetverbindung sehen diese Dienste Ihre IP-Adresse:</p>
         <ul>
-            <li><strong>SPT</strong> (<code>data.spt.fyi</code>) — vorbereitete Fahrplandatenbanken für die gewählte Region sowie Live-Relays für Schweiz &amp; Liechtenstein, Deutschland (DELFI, VBB, KVV), Österreich (Steiermark), Vereinigtes Königreich (BODS-Busse, National-Rail-Tafeln, London TfL), Niederlande (OVapi), Litauen (VisiMaršrutai), Norwegen (Entur), Finnland (HSL, Föli, VR) und Estland (Elron &amp; Tallinn). Anfragen enthalten nur die gewählte Region oder geöffnete Haltestellen-ID, niemals Ihre GPS-Koordinaten.</li>
+            <li><strong>SPT</strong> (<code>data.spt.fyi</code>) — vorbereitete Fahrplandatenbanken für die gewählte Region sowie Live-Relays für Schweiz &amp; Liechtenstein, Deutschland (DELFI, VBB, KVV), Österreich (Steiermark), Vereinigtes Königreich (BODS-Busse, National-Rail-Tafeln, London TfL), Niederlande (OVapi), Litauen (VisiMaršrutai), Tschechien (PID/Golemio), Rumänien (TPBI), Kroatien (ZET), Portugal (Carris/Carris Metropolitana), Zypern (Motion Bus Card), Norwegen (Entur), Finnland (HSL, Föli, VR) und Estland (Elron &amp; Tallinn). Anfragen enthalten nur die gewählte Region oder geöffnete Haltestellen-ID, niemals Ihre GPS-Koordinaten.</li>
             <li><strong>Direkte Live-Abfahrts-APIs</strong> — beim Öffnen passender Haltestellen ggf. direkte Abfragen an <code>transport.opendata.ch</code> (Zürich), <code>wienerlinien.at</code> (Wien), <code>api.tfl.gov.uk</code> (London Fallback), <code>api.irishrail.ie</code> / <code>luasforecasts.rpa.ie</code> (Irland) oder <code>transport.tallinn.ee</code> (Tallinn) sowie für Bulgarien <code>gtfs.sofiatraffic.bg</code>, <code>sipbg.gov.bg</code>, <code>external.gtfs.ro</code> und <code>gtfs.livetransport.eu</code>.</li>
             <li><strong>Apple (iOS)</strong> — Basiskarte, Fußweg-Routing und Prüfung auf App-Store-Updates.</li>
             <li><strong>OpenFreeMap &amp; OpenStreetMap (Android)</strong> — Vektorkarten (<code>tiles.openfreemap.org</code>), Fußweg-Routing (<code>routing.openstreetmap.de</code>) und Ortssuche (<code>photon.komoot.io</code>, <code>nominatim.openstreetmap.org</code>).</li>

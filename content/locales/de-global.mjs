@@ -1,7 +1,96 @@
-// German (de) translations for the remaining 11 countries + 17 areas (non-DACHL)
+// German (de) translations for the remaining 16 countries + 21 areas (non-DACHL)
 // so that German (/de/) is a complete first-class language across every single page.
 
 export const DE_OTHER_COUNTRIES = {
+    czechia: {
+        name: 'Tschechien',
+        countLabel: 'Prag & Mittelböhmen',
+        title: 'ÖPNV Tschechien — Prag PID Trams, Metro & S-Bahn Live-Karte | SPT',
+        description: 'Live-Fahrzeugkarte, Echtzeit-Verspätungen, Meldungen und Offline-Routenplaner für Prag und Mittelböhmen (PID / Golemio): Metro, Straßenbahnen, Busse, Fähren und S-Bahn.',
+        h1: 'Öffentlicher Verkehr in Tschechien — Prag PID Live-Karte',
+        lead: 'Verfolgen Sie Straßenbahnen, Busse, Fähren und Vorortzüge in Prag und Mittelböhmen live auf der Karte mit offiziellen PID- / Golemio-Daten — völlig werbefrei.',
+        badges: ['PID Live-GPS', 'Live-Verspätungen', 'Live-Verkehrsmeldungen'],
+        summary: 'Der Prager Verkehrsverbund PID deckt Metro, Straßenbahnen, Busse, Moldaufähren und S-Bahnen in Prag und Mittelböhmen ab. Live-Feeds von Golemio liefern GPS-Positionen, Verspätungen und Meldungen.',
+        dataSourcesSummary: 'Offizieller PID-Fahrplan (data.pid.cz, CC BY 4.0) und GTFS-Realtime-Live-Daten (Positionen, Verspätungen & Meldungen) von Golemio.',
+        editorial: [
+            '<strong>Prag und Mittelböhmen mit umfassenden PID-Echtzeitdaten.</strong> Ein Download deckt die Prager Metro (Linien A, B, C), Tag- und Nachttrams, Stadt- und Regionalbusse, Fähren sowie PID-S-Bahnen ab.',
+        ],
+        faqs: [
+            { q: 'Welche Regionen in Tschechien sind enthalten?', a: 'Prag und die gesamte Region Mittelböhmen im Verkehrsverbund PID (Pražská integrovaná doprava).' },
+            { q: 'Werden Prager Straßenbahnen und Busse live auf der Karte angezeigt?', a: 'Ja. SPT empfängt offizielle Golemio-GTFS-Realtime-Daten für Live-GPS-Positionen, Verspätungen und Meldungen.' },
+        ],
+    },
+    romania: {
+        name: 'Rumänien',
+        countLabel: 'Bukarest & Ilfov',
+        title: 'ÖPNV Rumänien — Bukarest STB Live-Karte, Metrorex & Verspätungen | SPT',
+        description: 'Live-GPS-Karte, Verspätungen und Verkehrsmeldungen für Busse, Straßenbahnen und O-Busse (STB) in Bukarest & Ilfov plus Metrorex-Fahrpläne und Offline-Routenplaner.',
+        h1: 'Öffentlicher Verkehr in Rumänien — Bukarest STB Live-Karte',
+        lead: 'Live-Fahrzeugpositionen, Verspätungen und Meldungen für STB-Busse, Trams, O-Busse und Nachtlinien in Bukarest & Ilfov sowie alle fünf Metrorex-U-Bahn-Linien.',
+        badges: ['STB Live-GPS', 'Live-Verspätungen', 'Live-Meldungen (TPBI)'],
+        summary: 'Deckt Bukarest und den Kreis Ilfov ab: STB-Busse, Straßenbahnen, O-Busse, Nachtbusse, Flughafen-Express 100 und Metrorex (M1–M5) mit Live-GPS, Verspätungen und Meldungen von TPBI.',
+        dataSourcesSummary: 'Offizieller GTFS-Fahrplan und Live-GTFS-RT-Daten (Positionen, Verspätungen & Meldungen) von TPBI Bukarest-Ilfov (gtfs.tpbi.ro, CC0 1.0).',
+        editorial: [
+            '<strong>Ganz Bukarest und Ilfov in einem kompakten Offline-Download.</strong> STB-Oberflächenverkehr und alle fünf Metrorex-U-Bahn-Linien vereint mit Live-GPS und Echtzeit-Meldungen von TPBI.',
+        ],
+        faqs: [
+            { q: 'Zeigt SPT Busse, Trams und O-Busse in Bukarest live?', a: 'Ja. Offizielle TPBI-GTFS-Realtime-Daten zeigen Live-GPS-Positionen, Verspätungen und Störungsmeldungen.' },
+        ],
+    },
+    croatia: {
+        name: 'Kroatien',
+        countLabel: 'Zagreb & HŽPP Bahn',
+        title: 'ÖPNV Kroatien — Zagreb ZET Trams, Busse & HŽPP Züge Live-Karte | SPT',
+        description: 'Live-Positionen und Verspätungen für ZET-Straßenbahnen und Busse in Zagreb, kombiniert mit HŽPP-Vorort- und Fernzügen sowie Offline-Routenplaner ohne Werbung.',
+        h1: 'Öffentlicher Verkehr in Kroatien — Zagreb ZET Live-Karte & Bahn',
+        lead: 'Verfolgen Sie Zagrebs blaue ZET-Straßenbahnen und Stadtbusse live auf der Karte mit Echtzeit-Verspätungen — kombiniert mit HŽPP-Zügen ab Zagreb Hauptbahnhof.',
+        badges: ['ZET Live-GPS', 'ZET Live-Verspätungen', 'HŽPP Züge enthalten'],
+        summary: 'Deckt alle ZET-Straßenbahnen, Busse und Nachtlinien in Zagreb ab, ergänzt um HŽPP-Züge mit Halt im Großraum Zagreb. ZET-Echtzeitdaten liefern Live-GPS und Verspätungen.',
+        dataSourcesSummary: 'Offizieller ZET-Fahrplan & Live-GTFS-RT (zet.hr) kombiniert mit HŽ-Putnički-prijevoz-Bahnfahrplänen (hzpp.hr, CC0).',
+        editorial: [
+            '<strong>ZET-Nahverkehr live vereint mit HŽPP-Zügen.</strong> Planen Sie nahtlose Umstiege zwischen Zagreber Straßenbahnen, Bussen und Zügen ab Glavni kolodvor.',
+        ],
+        faqs: [
+            { q: 'Zeigt SPT ZET-Straßenbahnen und Busse in Zagreb live?', a: 'Ja. Offizielle ZET-GTFS-Realtime-Daten aktualisieren Fahrzeugpositionen und Abfahrtsverspätungen in Echtzeit.' },
+        ],
+    },
+    portugal: {
+        name: 'Portugal',
+        countLabel: 'Großraum Lissabon',
+        title: 'ÖPNV Portugal — Lissabon Carris Tram 28E, Metro & CP Live-Karte | SPT',
+        description: 'Live-GPS für Carris-Straßenbahnen (28E, 15E) und Busse sowie Carris Metropolitana im Großraum Lissabon, Live-Meldungen, Metro de Lisboa und CP-Züge offline.',
+        h1: 'Öffentlicher Verkehr in Portugal — Lissabon Live-Karte & Metro',
+        lead: 'Alle vier großen Verkehrsnetze im Großraum Lissabon vereint: Live-GPS von Carris und Carris Metropolitana, Live-Meldungen, alle 4 Metro-Linien und CP-Züge.',
+        badges: ['Carris & Carris Met. Live-GPS', 'Live-Meldungen', 'Metro & CP Bahn'],
+        summary: 'Deckt den gesamten Großraum Lissabon ab: Carris-Trams (28E, 15E, 12E) und Stadtbusse, Carris-Metropolitana-Regionalbusse, Metro de Lisboa (4 Linien) und CP-Züge mit Live-GPS und Meldungen.',
+        dataSourcesSummary: 'Offizielle GTFS-Fahrpläne und Live-Daten von Carris Metropolitana (CC BY 4.0) und Carris (CC0), kombiniert mit Metro de Lisboa und CP (CC0).',
+        editorial: [
+            '<strong>Der gesamte Großraum Lissabon in einem Download.</strong> Verfolgen Sie historische Carris-Trams (28E, 15E) und Carris-Metropolitana-Busse live auf der Karte und planen Sie Umstiege zur Metro und zu CP-Zügen nach Sintra oder Cascais.',
+        ],
+        faqs: [
+            { q: 'Sind Tram 28E, Metro de Lisboa und Züge nach Sintra und Cascais enthalten?', a: 'Ja. Carris, Carris Metropolitana, alle 4 Linien der Metro de Lisboa sowie CP-Züge im Großraum Lissabon sind enthalten.' },
+        ],
+    },
+    cyprus: {
+        name: 'Zypern',
+        countLabel: 'Ganze Insel',
+        title: 'ÖPNV Zypern — Live-Buskarte für Nikosia, Limassol, Larnaka & Paphos | SPT',
+        description: 'Live-GPS-Buskarte und Echtzeit-Verspätungen für ganz Zypern: alle 7 offiziellen Busbetreiber in Nikosia, Limassol, Larnaka, Paphos, Ayia Napa, Flughäfen und Intercity.',
+        h1: 'Öffentlicher Verkehr auf Zypern — Live-Buskarte für die ganze Insel',
+        lead: 'Alle sieben zyprischen Busnetze in einem kompakten Download: Live-GPS und Verspätungen in Nikosia, Limassol, Larnaka, Paphos, Ayia Napa und für Intercity-Busse.',
+        badges: ['Inselweites Live-GPS', 'Live-Verspätungen', 'Alle 7 Busbetreiber'],
+        modes: 'Stadtbusse, Flughafen-Shuttles, Küstenlinien und inselweite Intercity-Busse auf Zypern',
+        operators: 'Cyprus Public Transport (NPT Nikosia & LPT Larnaka), EMEL (Limassol), OSYPA (Paphos), OSEA (Famagusta), Intercity Buses & Pame Express',
+        cities: ['Nikosia (NPT)', 'Limassol (EMEL)', 'Larnaka (LPT)', 'Paphos (OSYPA)', 'Ayia Napa & Protaras (OSEA)', 'Flughäfen Larnaka & Paphos', 'Intercity-Busse'],
+        summary: 'Ein Download für die ganze Insel vereint alle sieben offiziellen Busbetreiber Zyperns mit Live-GPS-Fahrzeugpositionen und Echtzeit-Verspätungen.',
+        dataSourcesSummary: 'Offizielle GTFS-Fahrpläne und Live-GTFS-RT-Daten (Positionen & Verspätungen) vom Nationalen Zugangspunkt Zypern / Motion Bus Card Open Data (motionbuscard.org.cy).',
+        editorial: [
+            '<strong>Alle sieben Busbetreiber Zyperns nahtlos vereint.</strong> Vom Stadtbus in Nikosia, Limassol, Larnaka, Paphos oder Ayia Napa bis zum Flughafen-Shuttle und Intercity-Bus — mit Live-GPS auf der Karte und Offline-Fahrplänen.',
+        ],
+        faqs: [
+            { q: 'Sind alle zyprischen Busbetreiber und Flughafenbusse enthalten?', a: 'Ja. Alle sieben offiziellen Betreiber (NPT, EMEL, LPT, OSYPA, OSEA, Intercity Buses und Pame Express) sind in einem Zypern-Paket zusammengeführt.' },
+        ],
+    },
     netherlands: {
         name: 'Niederlande',
         countLabel: 'Landesweit',
@@ -248,6 +337,10 @@ export const DE_OTHER_AREA_NAMES = {
         scotland: 'Schottland',
         'northern-ireland': 'Nordirland',
     },
+    czechia: { prague: 'Prag' },
+    romania: { bucharest: 'Bukarest' },
+    croatia: { zagreb: 'Zagreb' },
+    portugal: { lisbon: 'Lissabon' },
 };
 
 export const DE_OTHER_AREA_CUSTOM = {
@@ -262,5 +355,33 @@ export const DE_OTHER_AREA_CUSTOM = {
         description: 'Live-Buskarte für London, TfL-Echtzeit-Tafeln für Tube, DLR, Overground, Elizabeth line & Trams, National-Rail-Gleise und Linienstatus-Meldungen — ohne Werbung.',
         h1: 'ÖPNV in London — Live-Busse, Tube & TfL-Abfahrten',
         lead: 'Verfolgen Sie Londoner Busse live auf der Karte, prüfen Sie Echtzeit-Abfahrten von TfL (Tube, Elizabeth line, DLR, Overground) sowie National-Rail-Gleise und aktuelle Linien-Störungen.',
+    },
+    'czechia/prague': {
+        title: 'ÖPNV Prag (PID) — Live-Karte für Tram, Bus, Metro & S-Bahn | SPT',
+        description: 'Verfolgen Sie Prager Straßenbahnen, Busse, Fähren und S-Bahnen (PID) live auf der Karte mit Golemio-Verspätungen, Meldungen, Metro (A–C) und Offline-Routenplaner.',
+        h1: 'ÖPNV in Prag — PID Live-Karte, Abfahrten & Routenplaner',
+        lead: 'Live-GPS-Positionen für Straßenbahnen, Busse und Vorortzüge in Prag und Mittelböhmen, Echtzeit-Verspätungen, PID-Meldungen sowie alle drei Prager Metro-Linien (A, B, C).',
+        liveSummary: 'Offizielle PID- / Golemio-GTFS-Realtime-Feeds (CC BY 4.0) liefern Live-GPS-Positionen, Verspätungen und Verkehrsmeldungen in Prag und Mittelböhmen.',
+    },
+    'romania/bucharest': {
+        title: 'ÖPNV Bukarest (STB & Metrorex) — Live-Karte, Abfahrten & Routen | SPT',
+        description: 'Live-GPS-Karte für STB-Busse, Straßenbahnen, O-Busse und Nachtlinien in Bukarest & Ilfov mit TPBI-Verspätungen, Meldungen, Metrorex (M1–M5) und Offline-Routenplaner.',
+        h1: 'ÖPNV in Bukarest — STB Live-Karte & Metrorex Fahrpläne',
+        lead: 'Verfolgen Sie STB-Busse, Straßenbahnen und O-Busse in Bukarest und Ilfov live auf der Karte samt TPBI-Verspätungen, Meldungen, Flughafen-Express 100 und Metrorex (M1–M5).',
+        liveSummary: 'Offizielle TPBI-GTFS-Realtime-Feeds (CC0) liefern Live-GPS-Positionen, Verspätungen und Verkehrsmeldungen in Bukarest und Ilfov; Metrorex folgt dem Fahrplan.',
+    },
+    'croatia/zagreb': {
+        title: 'ÖPNV Zagreb (ZET & HŽPP) — Live-Karte für Trams, Busse & Züge | SPT',
+        description: 'Live-GPS-Karte und Echtzeit-Verspätungen für ZET-Straßenbahnen und Busse in Zagreb, kombiniert mit HŽPP-Vorort- und Fernzügen ab Hauptbahnhof sowie Offline-Routenplaner.',
+        h1: 'ÖPNV in Zagreb — ZET Live-Karte & HŽPP Bahnfahrpläne',
+        lead: 'Verfolgen Sie ZET-Straßenbahnen und Busse in Zagreb live auf der Karte mit Echtzeit-Verspätungen sowie HŽPP-Zügen ab Zagreb Glavni kolodvor — schnell und werbefrei.',
+        liveSummary: 'Offizielle ZET-Zagreb-GTFS-Realtime-Daten liefern Live-GPS-Positionen und Verspätungen für Straßenbahnen und Busse; HŽPP-Züge folgen dem Fahrplan.',
+    },
+    'portugal/lisbon': {
+        title: 'ÖPNV Lissabon (Carris, Metro & CP) — Live-Karte Tram 28E & Busse | SPT',
+        description: 'Live-GPS für Carris-Straßenbahnen (28E, 15E) und Busse sowie Carris Metropolitana in Lissabon, Live-Meldungen, Metro de Lisboa (4 Linien) und CP-Züge nach Sintra & Cascais.',
+        h1: 'ÖPNV in Lissabon — Carris Live-Karte, Metro & CP Züge',
+        lead: 'Verfolgen Sie Carris-Trams (28E, 15E) und Busse sowie Carris Metropolitana live auf der Karte samt Live-Meldungen, Metro de Lisboa und CP-Zügen im Großraum Lissabon.',
+        liveSummary: 'Live-GPS-Positionen vereinen Carris Metropolitana und Carris direkt auf der Karte, ergänzt durch Carris-Metropolitana-Meldungen. Metro de Lisboa und CP folgen dem Fahrplan.',
     },
 };

@@ -39,16 +39,16 @@ function urlPathToFile(urlPath) {
     return null;
 }
 
-const KNOWN_LANG_PREFIXES = new Set(['bg', 'de', 'fr', 'it', 'no', 'fi', 'et', 'da', 'sv', 'nl', 'lt']);
+const KNOWN_LANG_PREFIXES = new Set(['bg', 'de', 'fr', 'it', 'no', 'fi', 'et', 'da', 'sv', 'nl', 'lt', 'cs', 'ro', 'hr', 'pt', 'el']);
 
 function expectedLangFromRel(rel) {
     const firstSeg = rel.split('/').filter(Boolean)[0];
     return KNOWN_LANG_PREFIXES.has(firstSeg) ? firstSeg : 'en';
 }
 
-test('site build covers all 15 countries, 76 areas and 12 languages with reciprocal hreflang and clean SEO', () => {
-    assert.equal(TOTAL_COUNTRIES, 15);
-    assert.equal(TOTAL_AREAS, 76);
+test('site build covers all 20 countries, 81 areas and 17 languages with reciprocal hreflang and clean SEO', () => {
+    assert.equal(TOTAL_COUNTRIES, 20);
+    assert.equal(TOTAL_AREAS, 81);
 
     execFileSync(process.execPath, ['scripts/build-pages.mjs'], { cwd: root, stdio: 'pipe' });
 
@@ -65,8 +65,8 @@ test('site build covers all 15 countries, 76 areas and 12 languages with recipro
     }
 
     const htmlFiles = walkHtmlFiles(dist);
-    // 87 routes * 3 full languages (EN, BG, DE) = 261 + 17 native European pages (FR, IT, NO, FI, ET, DA, SV, NL, LT) = 278
-    assert.equal(htmlFiles.length, 278, `Expected 278 HTML pages, found ${htmlFiles.length}`);
+    // 96 routes * 3 full languages (EN, BG, DE) = 288 + 26 native European pages (FR, IT, NO, FI, ET, DA, SV, NL, LT, CS, RO, HR, PT, EL) = 314
+    assert.equal(htmlFiles.length, 314, `Expected 314 HTML pages, found ${htmlFiles.length}`);
 
     const seenTitles = new Map();
     const seenDescriptions = new Map();
@@ -200,6 +200,18 @@ test('flagship native-language landing pages contain real local transit keywords
         ['bg/lithuania/index.html', /Обществен транспорт в Литва/, /vilnius-map\.webp/],
         ['de/lithuania/index.html', /Öffentlicher Verkehr in Litauen/, /vilnius-map\.webp/],
         ['lt/lithuania/index.html', /Viešasis transportas Lietuvoje/, /vilnius-map\.webp/],
+        ['czechia/prague/index.html', /Prague/, /prague-map\.webp/],
+        ['cs/czechia/prague/index.html', /MHD Praha/, /prague-map\.webp/],
+        ['romania/bucharest/index.html', /Bucharest/, /bucharest-map\.webp/],
+        ['ro/romania/bucharest/index.html', /Transport public.*București/, /bucharest-map\.webp/],
+        ['croatia/zagreb/index.html', /Zagreb/, /zagreb-map\.webp/],
+        ['hr/croatia/zagreb/index.html', /ZET Zagreb/, /zagreb-map\.webp/],
+        ['portugal/lisbon/index.html', /Lisbon/, /lisbon-map\.webp/],
+        ['pt/portugal/lisbon/index.html', /Transportes públicos.*Lisboa/, /lisbon-map\.webp/],
+        ['cyprus/index.html', /Cyprus Public Transport/, /cyprus-map\.webp/],
+        ['bg/cyprus/index.html', /Обществен транспорт в Кипър/, /cyprus-map\.webp/],
+        ['de/cyprus/index.html', /Öffentlicher Verkehr auf Zypern/, /cyprus-map\.webp/],
+        ['el/cyprus/index.html', /Δημόσιες συγκοινωνίες.*Κύπρο/, /cyprus-map\.webp/],
     ];
     for (const [rel, keywordRe, shotRe] of checks) {
         const html = fs.readFileSync(path.join(dist, rel), 'utf8');
@@ -217,7 +229,7 @@ test('sitemap.xml, robots.txt and _redirects are valid and complete', () => {
 
     const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-    assert.equal(locs.length, 278);
+    assert.equal(locs.length, 314);
     for (const loc of locs) {
         assert.ok(loc.startsWith(SITE_URL + '/'));
         const urlPath = loc.replace(SITE_URL, '');

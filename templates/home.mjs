@@ -34,7 +34,7 @@ export function renderHomePage(lang = 'en') {
         ? DE_HOME.description
         : isBg
             ? `Градски транспорт София, България и още ${TOTAL_COUNTRIES - 1} европейски държави на живо: карта на превозните средства, близки спирки, разписания и планиране на маршрути в ${TOTAL_AREAS} района без реклами.`
-            : `Track live public transport vehicles, check real-time stop departures and plan journeys offline across ${TOTAL_AREAS} areas in ${TOTAL_COUNTRIES} European countries — including Sofia, London, Amsterdam, Vilnius, Norway, Finland and Zürich.`;
+            : `Track live public transport vehicles, check real-time stop departures and plan journeys offline across ${TOTAL_AREAS} areas in ${TOTAL_COUNTRIES} European countries — including Sofia, London, Prague, Lisbon, Amsterdam and Zürich.`;
 
     const heroH1 = isDe
         ? DE_HOME.h1
@@ -54,7 +54,7 @@ export function renderHomePage(lang = 'en') {
             ? [
                 {
                     h: 'Карта на транспорта на живо',
-                    p: 'Следете автобуси, трамваи, тролейбуси и влакове на живо в София, Стара Загора, Благоевград, Великобритания, Нидерландия, Литва, Норвегия, Финландия и Естония — а другаде с прогнозни позиции и актуални закъснения.',
+                    p: 'Следете автобуси, трамваи, тролейбуси и влакове на живо в София, Букурещ, Прага, Загреб, Лисабон, Кипър, Великобритания, Нидерландия, Литва, Норвегия, Финландия и Естония.',
                 },
                 {
                     h: 'Близки спирки',
@@ -76,7 +76,7 @@ export function renderHomePage(lang = 'en') {
             : [
                 {
                     h: 'Live Vehicle Map',
-                    p: 'Follow live GPS vehicles on supported networks across Europe — including Sofia, Great Britain buses, the Netherlands, Lithuania, Norway, Finland and Estonia. Elsewhere, map positions adjust to live delay forecasts or official timetables.',
+                    p: 'Follow live GPS vehicles across Europe — including Sofia, Prague, Bucharest, Zagreb, Lisbon, Cyprus, Great Britain buses, the Netherlands, Lithuania, Norway, Finland and Estonia.',
                 },
                 {
                     h: 'Nearby Stops',
@@ -147,10 +147,10 @@ export function renderHomePage(lang = 'en') {
             ? 'Разгледайте SPT в София и Европа'
             : 'Explore SPT across Europe';
     const shotsSub = isDe
-        ? 'Echte Screenshots aus Berlin, Wien, Zürich, Amsterdam, Vilnius, Graz, Hessen, Innsbruck, Genf und Luxemburg.'
+        ? 'Echte Screenshots aus Berlin, Wien, Zürich, Prag, Amsterdam, Lissabon, Zagreb, Bukarest, Graz und Innsbruck.'
         : isBg
-            ? 'Истински екрани от София, Стара Загора, Благоевград, Амстердам, Вилнюс, Лондон, Цюрих, Виена, Берлин и Осло.'
-            : 'Real screenshots from Sofia, London, Amsterdam, Zürich, Vienna, Berlin, Oslo, Helsinki, Vilnius, Tallinn and Dublin.';
+            ? 'Истински екрани от София, Букурещ, Прага, Лисабон, Загреб, Амстердам, Лондон, Цюрих, Виена и Кипър.'
+            : 'Real screenshots from Sofia, London, Amsterdam, Lisbon, Prague, Bucharest, Zagreb, Zürich, Vienna, Berlin, Oslo and Cyprus.';
     const spotlightTitle = isDe
         ? DE_HOME.spotlightTitle
         : isBg

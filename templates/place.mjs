@@ -42,10 +42,10 @@ function buildDefaultAreaCopy(country, area, lang) {
     if (lang !== 'en' && lang !== 'bg') {
         const native = NATIVE_AREAS[lang]?.[country.slug]?.[area.slug];
         if (!native) throw new Error(`Missing native area copy for ${lang}/${country.slug}/${area.slug}`);
-        const badges = lang === 'fr'
+        const badges = native.badges || (lang === 'fr'
             ? ['Prévisions temps réel', 'Horaires hors ligne', 'Sans publicité']
-            : ['Previsioni in tempo reale', 'Orari offline', 'Senza pubblicità'];
-        const faqs = lang === 'fr'
+            : ['Previsioni in tempo reale', 'Orari offline', 'Senza pubblicità']);
+        const faqs = native.faqs || (lang === 'fr'
             ? [
                 { q: `Quels transports sont couverts dans le canton (${native.name}) ?`, a: `${native.modes}, opérés par ${native.operators}.` },
                 { q: `Les retards en temps réel sont-ils inclus pour ${native.name} ?`, a: native.liveSummary },
@@ -55,13 +55,13 @@ function buildDefaultAreaCopy(country, area, lang) {
                 { q: `Quali mezzi sono coperti in ${native.name}?`, a: `${native.modes} gestiti da ${native.operators}.` },
                 { q: `Sono inclusi i ritardi in tempo reale per il ${native.name}?`, a: native.liveSummary },
                 { q: `Posso usare SPT offline in ${native.name}?`, a: `Sì. Dopo aver scaricato il cantone nelle impostazioni, fermate, orari e percorsi funzionano anche offline.` },
-            ];
+            ]);
         return {
             title: native.title,
             description: native.description,
             h1: native.h1,
             lead: native.lead,
-            editorial: [
+            editorial: native.editorial || [
                 `<strong>${esc(native.name)}</strong> — ${esc(native.lead)}`,
                 esc(native.liveSummary),
             ],

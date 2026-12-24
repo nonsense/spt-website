@@ -425,6 +425,91 @@ export const nationwideCountries = [
         areas: [],
     },
     {
+        slug: 'cyprus',
+        code: 'CY',
+        tier: 1,
+        nationwide: true,
+        dataSourceAnchor: 'cy',
+        name: { en: 'Cyprus', bg: 'Кипър' },
+        countLabel: { en: 'Whole Island', bg: 'Целият остров' },
+        liveBadges: {
+            en: ['Live Island-Wide Bus GPS', 'Live Departure Delays', 'All 7 Cypriot Operators'],
+            bg: ['Автобуси на живо (GPS)', 'Закъснения на живо', 'Всички 7 оператора в Кипър'],
+        },
+        cities: {
+            en: ['Nicosia (NPT)', 'Limassol (EMEL)', 'Larnaca (LPT)', 'Paphos (OSYPA)', 'Ayia Napa & Protaras (OSEA)', 'Larnaca & Paphos Airports', 'Intercity Buses'],
+            bg: ['Никозия (NPT)', 'Лимасол (EMEL)', 'Ларнака (LPT)', 'Пафос (OSYPA)', 'Агия Напа и Протарас (OSEA)', 'Летища Ларнака и Пафос', 'Междуградски автобуси'],
+        },
+        operators: {
+            en: 'Cyprus Public Transport (NPT Nicosia & LPT Larnaca), EMEL (Limassol), OSYPA (Paphos), OSEA (Famagusta), Intercity Buses & Pame Express',
+            bg: 'Cyprus Public Transport (Никозия и Ларнака), EMEL (Лимасол), OSYPA (Пафос), OSEA (Фамагуста), Intercity Buses и Pame Express',
+        },
+        modes: {
+            en: 'Urban city buses, airport shuttles, coastal resort routes and nationwide Intercity coaches across Cyprus',
+            bg: 'Градски автобуси, летищни линии, крайбрежни маршрути и междуградски автобуси в цял Кипър',
+        },
+        summary: {
+            en: 'One island-wide download merges all seven official Cypriot bus operators — Nicosia, Limassol, Larnaca, Paphos, Famagusta/Ayia Napa, Intercity Buses and Pame Express — with live GPS vehicle positions and departure delays.',
+            bg: 'Едно изтегляне за целия остров обединява всички седем официални автобусни оператора в Кипър — Никозия, Лимасол, Ларнака, Пафос, Фамагуста/Агия Напа, междуградските линии и Pame Express — с реални GPS позиции и закъснения на живо.',
+        },
+        screenshots: ['cyprus-map'],
+        dataSourcesSummary: {
+            en: 'Official GTFS timetables and live GTFS-Realtime feeds (vehicle positions & trip updates) from Cyprus National Access Point / Motion Bus Card Open Data (motionbuscard.org.cy).',
+            bg: 'Официални GTFS разписания и данни на живо (позиции и закъснения) от Националната точка за достъп на Кипър / Motion Bus Card Open Data (motionbuscard.org.cy).',
+        },
+        seo: {
+            title: {
+                en: 'Cyprus Public Transport App — Live Nicosia, Limassol, Larnaca, Paphos & Intercity Buses | SPT',
+                bg: 'Обществен транспорт в Кипър — Никозия, Лимасол, Ларнака, Пафос и автобуси на живо | SPT',
+            },
+            description: {
+                en: 'Track live buses across Cyprus on the map with official GPS positions and departure delays: Nicosia, Limassol, Larnaca, Paphos, Ayia Napa, airports and Intercity coaches.',
+                bg: 'Следете автобусите в Кипър на живо на картата с официални GPS позиции и закъснения: Никозия, Лимасол, Ларнака, Пафос, Агия Напа, летища и междуградски линии.',
+            },
+            h1: {
+                en: 'Cyprus Public Transport — Live Island-Wide Bus Map & Timetables',
+                bg: 'Обществен транспорт в Кипър — карта на живо и разписания за целия остров',
+            },
+            lead: {
+                en: 'All seven Cypriot bus networks in one fast download: live GPS tracking and departure delays across Nicosia, Limassol, Larnaca, Paphos, Ayia Napa/Protaras, airports and Intercity buses.',
+                bg: 'Всички седем автобусни мрежи в Кипър в едно бързо изтегляне: GPS на живо и закъснения за Никозия, Лимасол, Ларнака, Пафос, Агия Напа, летищата и междуградските автобуси.',
+            },
+            editorial: {
+                en: [
+                    '<strong>Every urban and intercity bus in Cyprus in one unified timetable.</strong> SPT merges all seven official Motion Bus Card feeds — Nicosia (NPT), Limassol (EMEL), Larnaca (LPT), Paphos (OSYPA), Famagusta / Ayia Napa / Protaras (OSEA), Intercity Buses and Pame Express — unifying shared bus stops for effortless cross-island transfers.',
+                    'Live GTFS-Realtime feeds stream bus GPS locations onto the map and adjust departure boards for delays across Cyprus, while offline schedules keep stops and routes available even without roaming data.',
+                ],
+                bg: [
+                    '<strong>Всички градски и междуградски автобуси в Кипър в едно единно разписание.</strong> SPT обединява седемте официални оператора на Motion Bus Card — Никозия (NPT), Лимасол (EMEL), Ларнака (LPT), Пафос (OSYPA), Фамагуста / Агия Напа (OSEA), Intercity Buses и Pame Express.',
+                    'Данните на живо показват реалните GPS позиции на автобусите и актуалните закъснения по спирките, а офлайн разписанията работят навсякъде на острова без роуминг.',
+                ],
+            },
+            faqs: {
+                en: [
+                    {
+                        q: 'Does SPT cover all bus operators in Cyprus, including Intercity and airport buses?',
+                        a: 'Yes. All seven official operators (NPT Nicosia, EMEL Limassol, LPT Larnaca, OSYPA Paphos, OSEA Famagusta/Ayia Napa, Intercity Buses and Pame Express) plus Larnaca and Paphos airport links are merged into one Cyprus pack.',
+                    },
+                    {
+                        q: 'Are buses in Cyprus shown with live GPS on the map?',
+                        a: 'Yes. SPT streams official Cyprus GTFS-Realtime vehicle positions and trip delay updates across supported operators.',
+                    },
+                ],
+                bg: [
+                    {
+                        q: 'Покрива ли SPT всички автобусни оператори в Кипър, включително междуградските и летищните линии?',
+                        a: 'Да. Всички седем официални оператора (Никозия, Лимасол, Ларнака, Пафос, Фамагуста/Агия Напа, Intercity Buses и Pame Express) са обединени в един пакет за Кипър.',
+                    },
+                    {
+                        q: 'Показват ли се автобусите в Кипър с GPS на живо?',
+                        a: 'Да. SPT получава официалните GPS позиции и закъснения в реално време за поддържаните кипърски линии.',
+                    },
+                ],
+            },
+        },
+        areas: [],
+    },
+    {
         slug: 'ireland',
         code: 'IE',
         tier: 1,
