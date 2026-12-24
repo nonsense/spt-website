@@ -589,12 +589,23 @@ export const SCREENSHOTS = {
     },
     'luxembourg-map': {
         webp: '/screenshots/luxembourg-map.webp', fallback: '/screenshots/luxembourg-map.jpg', width: 828, height: 1800,
-        link: { en: '/luxembourg/', bg: '/bg/luxembourg/', fr: '/fr/luxembourg/' },
-        city: { en: 'Luxembourg — Nationwide map', bg: 'Люксембург — Карта на транспорта', fr: 'Luxembourg — Carte nationale' },
+        link: { en: '/luxembourg/', bg: '/bg/luxembourg/', de: '/de/luxembourg/', fr: '/fr/luxembourg/' },
+        city: { en: 'Luxembourg — Nationwide map', bg: 'Люксембург — Карта на транспорта', de: 'Luxemburg — Luxtram & Busse', fr: 'Luxembourg — Carte nationale' },
         alt: {
             en: 'Luxembourg public transport map in SPT showing Luxtram, CFL trains and RGTR buses',
             bg: 'Карта на обществения транспорт в Люксембург в SPT с Luxtram, CFL и автобуси',
+            de: 'ÖPNV-Karte von Luxemburg in SPT mit Luxtram T1 und Bussen',
             fr: 'Carte des transports publics au Luxembourg dans SPT (Luxtram, CFL, AVL, RGTR)',
+        },
+    },
+    'liechtenstein-map': {
+        webp: '/screenshots/liechtenstein-map.webp', fallback: '/screenshots/liechtenstein-map.jpg', width: 828, height: 1800,
+        link: { en: '/liechtenstein/', bg: '/bg/liechtenstein/', de: '/de/liechtenstein/' },
+        city: { en: 'Liechtenstein — LIEmobil buses', bg: 'Лихтенщайн — Автобуси LIEmobil', de: 'Liechtenstein — LIEmobil Busse' },
+        alt: {
+            en: 'Liechtenstein public transport map in SPT showing LIEmobil buses across Vaduz, Schaan, Balzers, Eschen, Buchs and Feldkirch',
+            bg: 'Карта на обществения транспорт в Лихтенщайн в SPT с автобусите на LIEmobil във Вадуц, Шаан, Балцерс, Бухс и Фелдкирх',
+            de: 'ÖV-Karte von Liechtenstein in SPT mit LIEmobil-Bussen in Vaduz, Schaan, Balzers, Eschen, Buchs und Feldkirch',
         },
     },
     'copenhagen-map': {

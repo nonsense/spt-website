@@ -188,6 +188,8 @@ test('flagship native-language landing pages contain real local transit keywords
         ['de/united-kingdom/london/index.html', /ÖPNV in London/, /london-buses\.webp/],
         ['de/norway/index.html', /Öffentlicher Verkehr in Norwegen/, /oslo-metro\.webp/],
         ['de/finland/index.html', /Öffentlicher Verkehr in Finnland/, /helsinki-metro\.webp/],
+        ['liechtenstein/index.html', /Liechtenstein Public Transport/, /liechtenstein-map\.webp/],
+        ['de/liechtenstein/index.html', /LIEmobil/, /liechtenstein-map\.webp/],
     ];
     for (const [rel, keywordRe, shotRe] of checks) {
         const html = fs.readFileSync(path.join(dist, rel), 'utf8');

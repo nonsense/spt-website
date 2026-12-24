@@ -367,7 +367,7 @@ export const nationwideCountries = [
             en: 'One timetable covers all 11 municipalities, including LIEmobil buses and cross-border trains (such as Feldkirch–Buchs). Official Swiss live predictions update departures and estimated vehicle positions when available.',
             bg: 'Едно разписание покрива всички 11 общини, включително автобусите на LIEmobil и международните влакове (Фелдкирх–Бухс). Швейцарските прогнози на живо коригират тръгванията и прогнозните позиции.',
         },
-        screenshots: ['zurich-map', 'tyrol-innsbruck'],
+        screenshots: ['liechtenstein-map'],
         dataSourcesSummary: {
             en: 'Derived from the official Swiss national GTFS timetable and live predictions at opentransportdata.swiss.',
             bg: 'Извлечено от официалното швейцарско национално разписание и прогнозите на живо от opentransportdata.swiss.',
