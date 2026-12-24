@@ -70,6 +70,14 @@ function buildRedirects() {
         '/data-sources.html /data-sources/ 301',
         '/support.html /support/ 301',
         '/privacy.html /privacy/ 301',
+        '/czechia /czech-republic/ 301',
+        '/czechia/* /czech-republic/:splat 301',
+        '/bg/czechia /bg/czech-republic/ 301',
+        '/bg/czechia/* /bg/czech-republic/:splat 301',
+        '/de/czechia /de/czech-republic/ 301',
+        '/de/czechia/* /de/czech-republic/:splat 301',
+        '/cs/czechia /cs/czech-republic/ 301',
+        '/cs/czechia/* /cs/czech-republic/:splat 301',
     ].join('\n') + '\n';
 }
 

@@ -76,7 +76,7 @@ export function renderHomePage(lang = 'en') {
             : [
                 {
                     h: 'Live Vehicle Map',
-                    p: 'Follow live GPS vehicles across Europe — including Bulgaria, the United Kingdom, the Netherlands, Czechia, Portugal, Romania, Croatia, Cyprus, Lithuania, Norway, Finland and Estonia.',
+                    p: 'Follow live GPS vehicles across Europe — including Bulgaria, the United Kingdom, the Netherlands, the Czech Republic, Portugal, Romania, Croatia, Cyprus, Lithuania, Norway, Finland and Estonia.',
                 },
                 {
                     h: 'Nearby Stops',

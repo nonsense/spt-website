@@ -30,7 +30,7 @@ export const DE_STATIC_PAGES = {
                 </svg>
                 <span>F-Droid-Repository hinzufügen</span>
             </a>
-            <a href="https://spt.fyi/fdroid/0694756889f09fd97b194d9c6a7036c09ec7b2b088da65ca/repo/com.nonsense.spt_612241236.apk" class="btn btn-secondary" download>
+            <a href="https://spt.fyi/fdroid/0694756889f09fd97b194d9c6a7036c09ec7b2b088da65ca/repo/com.nonsense.spt_612241237.apk" class="btn btn-secondary" download>
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                     <polyline points="7 10 12 15 17 10"/>
@@ -41,7 +41,7 @@ export const DE_STATIC_PAGES = {
         </div>
 
         <div class="meta-pill-row">
-            <span class="meta-pill">Version 1.0.0 (612241236)</span>
+            <span class="meta-pill">Version 1.0.0 (612241237)</span>
             <span class="meta-pill">Android 8.0+ (API 26)</span>
             <span class="meta-pill">Google Maps (Play) &amp; OpenStreetMap (F-Droid)</span>
             <span class="meta-pill">Ohne Werbung &amp; Tracking</span>
@@ -52,7 +52,7 @@ export const DE_STATIC_PAGES = {
         </div>
 
         <h2 id="google-play-testing-de">Google Play Closed Testing beitreten</h2>
-        <p>Die Google-Play-Version (<code>1.0.0</code>, Build <code>612241236</code>) bietet sowohl <strong>Google Maps</strong> als auch <strong>OpenStreetMap</strong> (in den Einstellungen umschaltbar) sowie automatische Updates:</p>
+        <p>Die Google-Play-Version (<code>1.0.0</code>, Build <code>612241237</code>) bietet sowohl <strong>Google Maps</strong> als auch <strong>OpenStreetMap</strong> (in den Einstellungen umschaltbar) sowie automatische Updates:</p>
         <div class="card">
             <ol style="margin-bottom: 18px;">
                 <li><strong>Tester-Google-Gruppe beitreten:</strong> Tippen Sie unten auf <em>1. Google-Gruppe</em> und auf <em>Gruppe beitreten</em> (sofortiger Zugang ohne Freigabe).</li>
@@ -92,10 +92,10 @@ export const DE_STATIC_PAGES = {
         <p>Sie können die signierte universelle FOSS-APK auch direkt installieren (Android fragt nach der Berechtigung für Installationen aus dem Browser; spätere Updates werden manuell geladen).</p>
         <div class="card">
             <p style="margin-bottom: 12px;"><strong>Simple Public Transit 1.0.0 — FOSS</strong> (<code>com.nonsense.spt</code>, ca. 57 MB)</p>
-            <a href="https://spt.fyi/fdroid/0694756889f09fd97b194d9c6a7036c09ec7b2b088da65ca/repo/com.nonsense.spt_612241236.apk" class="btn btn-primary" download>
-                com.nonsense.spt_612241236.apk herunterladen
+            <a href="https://spt.fyi/fdroid/0694756889f09fd97b194d9c6a7036c09ec7b2b088da65ca/repo/com.nonsense.spt_612241237.apk" class="btn btn-primary" download>
+                com.nonsense.spt_612241237.apk herunterladen
             </a>
-            <p class="checksum">APK SHA-256: <code>833be41139655a6cfa47175c6e71457093077b3a4b3b384bfc7da68695df6d1c</code></p>
+            <p class="checksum">APK SHA-256: <code>7c8300e4d1d64252e7dd45fe15526b63e030ce415fb11702a29e85e53cc524b3</code></p>
             <p class="checksum">Signaturzertifikat SHA-256: <code>DA:98:50:20:29:B9:CC:C7:1E:E5:D8:08:99:71:14:6C:F8:C3:DF:A3:27:37:1C:6A:36:9F:36:F4:7D:E9:59:75</code></p>
         </div>
 
@@ -230,7 +230,7 @@ export const DE_STATIC_PAGES = {
 
         <section class="country-doc" id="de-cz">
             <div class="country-header"><span class="code">CZ</span><h3>Tschechien</h3><div class="country-meta"><span class="badge">1 Region (Prag)</span><span class="badge live">PID / Golemio Live · Positionen · Meldungen</span></div></div>
-            <p>Offizieller PID-Fahrplan (<a href="https://data.pid.cz/">data.pid.cz</a>, CC BY 4.0) und GTFS-Realtime-Feeds von <a href="https://golemio.cz/">Golemio</a> (Live-GPS, Verspätungen, Meldungen) für Metro, Straßenbahnen, Busse, Fähren und S-Bahnen in Prag und Mittelböhmen. <a href="/de/czechia/">Zur Tschechien-Seite →</a></p>
+            <p>Offizieller PID-Fahrplan (<a href="https://data.pid.cz/">data.pid.cz</a>, CC BY 4.0) und GTFS-Realtime-Feeds von <a href="https://golemio.cz/">Golemio</a> (Live-GPS, Verspätungen, Meldungen) für Metro, Straßenbahnen, Busse, Fähren und S-Bahnen in Prag und Mittelböhmen. <a href="/de/czech-republic/">Zur Tschechien-Seite →</a></p>
         </section>
 
         <section class="country-doc" id="de-ro">

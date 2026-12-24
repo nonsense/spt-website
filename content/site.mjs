@@ -1170,7 +1170,7 @@ export const SCREENSHOTS = {
     },
     'prague-map': {
         webp: '/screenshots/prague-map.webp', fallback: '/screenshots/prague-map.jpg', width: 828, height: 1800,
-        link: { en: '/czechia/prague/', bg: '/bg/czechia/prague/', de: '/de/czechia/prague/', cs: '/cs/czechia/prague/' },
+        link: { en: '/czech-republic/prague/', bg: '/bg/czech-republic/prague/', de: '/de/czech-republic/prague/', cs: '/cs/czech-republic/prague/' },
         city: {
             en: 'Prague — Live PID trams & alerts',
             bg: 'Прага — Трамваи PID на живо',

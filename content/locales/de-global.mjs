@@ -2,7 +2,7 @@
 // so that German (/de/) is a complete first-class language across every single page.
 
 export const DE_OTHER_COUNTRIES = {
-    czechia: {
+    'czech-republic': {
         name: 'Tschechien',
         countLabel: '1 Region (Prag)',
         title: 'ÖPNV Tschechien — Prag PID Trams, Metro & S-Bahn Live-Karte | SPT',
@@ -337,7 +337,7 @@ export const DE_OTHER_AREA_NAMES = {
         scotland: 'Schottland',
         'northern-ireland': 'Nordirland',
     },
-    czechia: { prague: 'Prag' },
+    'czech-republic': { prague: 'Prag' },
     romania: { bucharest: 'Bukarest' },
     croatia: { zagreb: 'Zagreb' },
     portugal: { lisbon: 'Lissabon' },
@@ -356,7 +356,7 @@ export const DE_OTHER_AREA_CUSTOM = {
         h1: 'ÖPNV in London — Live-Busse, Tube & TfL-Abfahrten',
         lead: 'Verfolgen Sie Londoner Busse live auf der Karte, prüfen Sie Echtzeit-Abfahrten von TfL (Tube, Elizabeth line, DLR, Overground) sowie National-Rail-Gleise und aktuelle Linien-Störungen.',
     },
-    'czechia/prague': {
+    'czech-republic/prague': {
         title: 'ÖPNV Prag (PID) — Live-Karte für Tram, Bus, Metro & S-Bahn | SPT',
         description: 'Verfolgen Sie Prager Straßenbahnen, Busse, Fähren und S-Bahnen (PID) live auf der Karte mit Golemio-Verspätungen, Meldungen, Metro (A–C) und Offline-Routenplaner.',
         h1: 'ÖPNV in Prag — PID Live-Karte, Abfahrten & Routenplaner',

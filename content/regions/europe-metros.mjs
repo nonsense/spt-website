@@ -1,13 +1,13 @@
-// Metropolitan single-city European countries (Czechia/Prague, Romania/Bucharest, Croatia/Zagreb, Portugal/Lisbon).
+// Metropolitan single-city European countries (Czech Republic/Prague, Romania/Bucharest, Croatia/Zagreb, Portugal/Lisbon).
 
 export const europeMetroCountries = [
     {
-        slug: 'czechia',
+        slug: 'czech-republic',
         code: 'CZ',
         tier: 1,
         nationwide: false,
         dataSourceAnchor: 'cz',
-        name: { en: 'Czechia', bg: 'Чехия' },
+        name: { en: 'Czech Republic', bg: 'Чехия' },
         countLabel: { en: '1 area (Prague)', bg: '1 район (Прага)' },
         liveBadges: {
             en: ['Live PID Vehicle GPS', 'Live Delays & Cancellations', 'Live Service Alerts'],
@@ -24,7 +24,7 @@ export const europeMetroCountries = [
         },
         seo: {
             title: {
-                en: 'Czechia Public Transport App — Live Prague PID Trams, Metro & Trains | SPT',
+                en: 'Czech Republic Public Transport App — Live Prague PID Trams & Metro | SPT',
                 bg: 'Обществен транспорт в Чехия — Прага PID на живо, метро и трамваи | SPT',
             },
             description: {
@@ -32,7 +32,7 @@ export const europeMetroCountries = [
                 bg: 'Следете трамваите, автобусите, метрото и влаковете в Прага и Средна Бохемия на живо с официалните GPS позиции, закъснения и известия на PID / Golemio.',
             },
             h1: {
-                en: 'Czechia Public Transport — Live Prague PID Map & Timetables',
+                en: 'Czech Republic Public Transport — Live Prague PID Map & Timetables',
                 bg: 'Обществен транспорт в Чехия — карта на живо за Прага (PID)',
             },
             lead: {
@@ -52,7 +52,7 @@ export const europeMetroCountries = [
             faqs: {
                 en: [
                     {
-                        q: 'Which areas of Czechia are currently covered in SPT?',
+                        q: 'Which areas of the Czech Republic are currently covered in SPT?',
                         a: 'SPT covers Prague and the entire Central Bohemian region integrated into PID (Pražská integrovaná doprava), including metro, trams, buses, ferries and suburban S-trains.',
                     },
                     {

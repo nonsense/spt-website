@@ -3,7 +3,7 @@
 
 export const NATIVE_COUNTRIES = {
     cs: {
-        czechia: {
+        'czech-republic': {
             countryName: 'Česko',
             countLabel: '1 oblast (Praha)',
             title: 'MHD Praha a PID — Živá mapa tramvají, autobusů, metra a vlaků | SPT',
@@ -379,7 +379,7 @@ export const NATIVE_COUNTRIES = {
 
 export const NATIVE_AREAS = {
     cs: {
-        czechia: {
+        'czech-republic': {
             prague: {
                 name: 'Praha',
                 title: 'MHD Praha (PID / DPP) — Živá mapa tramvají, autobusů, metra a vlaků | SPT',
