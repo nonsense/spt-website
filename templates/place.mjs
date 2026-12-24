@@ -9,6 +9,7 @@ import {
 } from '../content/countries.mjs';
 import { DE_COUNTRIES, buildGermanAreaCopy } from '../content/locales/de.mjs';
 import { NATIVE_COUNTRIES, NATIVE_AREAS } from '../content/locales/europe-native.mjs';
+import { DESTINATIONS, destinationPath, destinationAlternatePaths } from '../content/destinations.mjs';
 import {
     esc,
     renderPage,
@@ -289,11 +290,24 @@ export function renderCountryPage(country, lang = 'en') {
             </a>`;
         }).join('\n            ');
 
+        const countryDests = DESTINATIONS.filter(d => d.countrySlug === country.slug && d.langs.includes(lang));
+        const destCards = countryDests.map(dest => {
+            const dCopy = dest.content[lang] || dest.content.en;
+            return `<a class="area-card" href="${esc(destinationPath(dest, lang))}">
+                <h3>${esc(dCopy.name)}</h3>
+                <span class="area-cities">${esc(dCopy.cities.slice(0, 4).join(' · '))}</span>
+                <div class="area-badges">
+                    <span class="badge tier">${esc(dCopy.badges[0])}</span>
+                </div>
+            </a>`;
+        }).join('\n            ');
+
         detailsCards = `<section class="place-section" aria-labelledby="areas-title">
             <div class="page-wrap">
                 <h2 id="areas-title" class="section-heading">${esc(t.labels.areasIn(copy.name))}</h2>
                 <div class="area-grid">
                     ${areaCards}
+                    ${destCards}
                 </div>
             </div>
         </section>
@@ -426,11 +440,15 @@ export function renderAreaPage(country, area, lang = 'en') {
         .map(slug => areaBySlug.get(slug))
         .filter(Boolean);
 
+    const childDests = DESTINATIONS.filter(
+        d => d.countrySlug === country.slug && d.parentAreaSlug === area.slug && d.langs.includes(lang)
+    );
     const neighbourHtml = `<section class="place-section" aria-labelledby="related-title">
         <div class="page-wrap">
             <h2 id="related-title" class="section-heading">${esc(t.labels.relatedAreas(cName))}</h2>
             <ul class="neighbor-list">
                 <li><a href="${esc(cHref)}">← ${esc(t.labels.allAreasIn(cName))}</a></li>
+                ${childDests.map(d => `<li><a href="${esc(destinationPath(d, lang))}">${esc((d.content[lang] || d.content.en).name)}</a></li>`).join('\n                ')}
                 ${neighbours.map(n => `<li><a href="${esc(areaPath(country, n, lang))}">${esc(localizedAreaName(country, n, lang))}</a></li>`).join('\n                ')}
             </ul>
         </div>
@@ -510,3 +528,132 @@ ${renderFaqsSection(faqs, lang)}
         bodyHtml,
     });
 }
+
+export function renderDestinationPage(country, parentArea, dest, lang = 'en') {
+    const t = UI[lang] || UI.en;
+    const copy = dest.content[lang] || dest.content.en;
+    const cName = localizedCountryName(country, lang);
+    const pName = localizedAreaName(country, parentArea, lang);
+    const cHref = countryPath(country, lang);
+    const pHref = areaPath(country, parentArea, lang);
+    const dHref = destinationPath(dest, lang);
+    const dataSourceLangAnchor = lang === 'bg' ? 'bg' : 'en';
+    const dataSourcesHref = `${t.dataSourcesHref}#${dataSourceLangAnchor}-${country.dataSourceAnchor}`;
+
+    const dataSourcesSummary = lang === 'bg'
+        ? country.dataSourcesSummary.bg
+        : lang === 'de'
+            ? (DE_COUNTRIES[country.slug]?.dataSourcesSummary || country.dataSourcesSummary.en)
+            : country.dataSourcesSummary.en;
+
+    const breadcrumbs = [
+        { label: t.labels.home, href: t.homeHref },
+        { label: cName, href: cHref },
+        { label: pName, href: pHref },
+        { label: copy.name, href: dHref },
+    ];
+
+    const badgesHtml = copy.badges.map((b, i) =>
+        `<span class="badge${i < 2 ? ' tier' : ''}">${esc(b)}</span>`
+    ).join('');
+
+    const firstShot = SCREENSHOTS[dest.screenshots?.[0]];
+    const ogImage = firstShot ? firstShot.fallback : '/icon-512.png';
+
+    const shotsSection = dest.screenshots?.length
+        ? renderScreenshotsCarousel({
+            shotKeys: dest.screenshots,
+            lang,
+            heading: t.labels.shotsIn(copy.name),
+            subtitle: '',
+            linkCaptions: false,
+            bandClass: 'place-shots-band',
+        })
+        : '';
+
+    const bodyHtml = `
+${renderBreadcrumbs(breadcrumbs)}
+<section class="place-hero">
+    <div class="page-wrap">
+        <div class="place-hero-card">
+            <div class="place-eyebrow">
+                <span class="code-badge" aria-hidden="true">${esc(dest.code)}</span>
+                <span>${esc(copy.eyebrow)}</span>
+            </div>
+            <h1>${esc(copy.h1)}</h1>
+            <p class="place-lead">${esc(copy.lead)}</p>
+            <div class="badge-row">${badgesHtml}</div>
+            ${renderStoreActions(lang)}
+        </div>
+    </div>
+</section>
+${shotsSection}
+<section class="place-section">
+    <div class="page-wrap">
+        <div class="editorial-block">
+            ${copy.editorial.map(p => `<p>${p}</p>`).join('\n            ')}
+        </div>
+        <div class="note-box"><strong>${esc(copy.howToSelectTitle)}:</strong> ${copy.howToSelectBody}</div>
+        ${t.labels.appUiNote ? `<div class="note-box">${esc(t.labels.appUiNote)}</div>` : ''}
+    </div>
+</section>
+<section class="place-section">
+    <div class="page-wrap">
+        <div class="info-grid">
+            <div class="info-card">
+                <h2>${esc(t.labels.modesAndCities)}</h2>
+                <p><strong>${esc(t.labels.modesPrefix)}</strong> ${esc(copy.modes)}</p>
+                <p><strong>${esc(t.labels.operatorsPrefix)}</strong> ${esc(copy.operators)}</p>
+                <ul class="city-chips">${copy.cities.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+            </div>
+            <div class="info-card">
+                <h2>${esc(t.labels.liveData)}</h2>
+                <p>${esc(copy.liveSummary)}</p>
+            </div>
+            <div class="info-card">
+                <h2>${esc(copy.exclusionsTitle)}</h2>
+                <p>${esc(copy.exclusionsBody)}</p>
+            </div>
+            <div class="info-card">
+                <h2>${esc(t.labels.dataSourcesCard)}</h2>
+                <p>${esc(dataSourcesSummary)}</p>
+                <p><a href="${esc(dataSourcesHref)}">${esc(t.labels.dataSourcesLink)}</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="place-section" aria-labelledby="related-title">
+    <div class="page-wrap">
+        <h2 id="related-title" class="section-heading">${esc(t.labels.relatedAreas(cName))}</h2>
+        <ul class="neighbor-list">
+            <li><a href="${esc(pHref)}">← ${esc(pName)}</a></li>
+            <li><a href="${esc(cHref)}">${esc(t.labels.allAreasIn(cName))}</a></li>
+            <li><a href="${esc(areaPath(country, country.areas.find(a => a.slug === 'salzburg'), lang))}">${esc(localizedAreaName(country, country.areas.find(a => a.slug === 'salzburg'), lang))}</a></li>
+            <li><a href="${esc(areaPath(country, country.areas.find(a => a.slug === 'vorarlberg'), lang))}">${esc(localizedAreaName(country, country.areas.find(a => a.slug === 'vorarlberg'), lang))}</a></li>
+        </ul>
+    </div>
+</section>
+${renderFaqsSection(copy.faqs, lang)}
+`;
+
+    return renderPage({
+        lang,
+        title: copy.title,
+        description: copy.description,
+        canonicalPath: dHref,
+        alternatePaths: destinationAlternatePaths(dest),
+        activeNav: 'coverage',
+        ogImage,
+        jsonLd: [
+            softwareAppJsonLd({
+                lang,
+                description: copy.description,
+                areaServed: dest.areaServed,
+            }),
+            breadcrumbJsonLd(breadcrumbs),
+            faqJsonLd(copy.faqs),
+        ],
+        bodyHtml,
+    });
+}
+

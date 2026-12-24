@@ -11,8 +11,9 @@ import {
     areaAlternatePaths,
 } from '../content/countries.mjs';
 import { renderHomePage } from '../templates/home.mjs';
-import { renderCountryPage, renderAreaPage } from '../templates/place.mjs';
+import { renderCountryPage, renderAreaPage, renderDestinationPage } from '../templates/place.mjs';
 import { renderStaticPage, STATIC_PAGE_SLUGS } from '../templates/static-pages.mjs';
+import { DESTINATIONS, destinationAlternatePaths } from '../content/destinations.mjs';
 
 async function writeRouteHtml(dist, urlPath, html) {
     const cleanRel = urlPath.replace(/^\/+/, '');
@@ -114,6 +115,18 @@ export async function generateSite({ root, dist }) {
                 render: (lang) => renderAreaPage(country, area, lang),
             });
         }
+    }
+
+    // 4. Destination spotlight pages (e.g., Mayrhofen & Zillertal)
+    const countryBySlug = new Map(COUNTRIES.map(c => [c.slug, c]));
+    for (const dest of DESTINATIONS) {
+        const country = countryBySlug.get(dest.countrySlug);
+        const parentArea = country.areas.find(a => a.slug === dest.parentAreaSlug);
+        addRouteGroup({
+            alternates: destinationAlternatePaths(dest),
+            priority: '0.8',
+            render: (lang) => renderDestinationPage(country, parentArea, dest, lang),
+        });
     }
 
     await Promise.all(writes);

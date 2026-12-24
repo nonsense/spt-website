@@ -65,8 +65,8 @@ test('site build covers all 13 countries, 74 areas and 10 languages with recipro
     }
 
     const htmlFiles = walkHtmlFiles(dist);
-    // 168 (EN+BG) + 54 (DE) + 9 (FR) + 1 (IT) + 1 (NO) + 1 (FI) + 1 (ET) + 1 (DA) + 1 (SV) = 237 pages
-    assert.equal(htmlFiles.length, 237, `Expected 237 HTML pages, found ${htmlFiles.length}`);
+    // 237 (countries/areas/core) + 3 (Mayrhofen & Zillertal EN/BG/DE) = 240 pages
+    assert.equal(htmlFiles.length, 240, `Expected 240 HTML pages, found ${htmlFiles.length}`);
 
     const seenTitles = new Map();
     const seenDescriptions = new Map();
@@ -174,6 +174,9 @@ test('flagship native-language landing pages contain real local transit keywords
         ['et/estonia/index.html', /Ühistransport.*Eesti/, /tallinn-live-map\.webp/],
         ['da/denmark/index.html', /Offentlig transport.*Danmark/, /copenhagen-map\.webp/],
         ['sv/sweden/index.html', /Kollektivtrafik.*Sverige/, /stockholm-map\.webp/],
+        ['austria/mayrhofen-zillertal/index.html', /Mayrhofen &amp; Zillertal/, /mayrhofen-zillertal\.webp/],
+        ['de/austria/mayrhofen-zillertal/index.html', /Zillertalbahn/, /mayrhofen-zillertal\.webp/],
+        ['bg/austria/mayrhofen-zillertal/index.html', /Майрхофен и Цилертал/, /mayrhofen-zillertal\.webp/],
     ];
     for (const [rel, keywordRe, shotRe] of checks) {
         const html = fs.readFileSync(path.join(dist, rel), 'utf8');
@@ -191,7 +194,7 @@ test('sitemap.xml, robots.txt and _redirects are valid and complete', () => {
 
     const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-    assert.equal(locs.length, 237);
+    assert.equal(locs.length, 240);
     for (const loc of locs) {
         assert.ok(loc.startsWith(SITE_URL + '/'));
         const urlPath = loc.replace(SITE_URL, '');

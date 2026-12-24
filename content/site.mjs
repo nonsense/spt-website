@@ -577,6 +577,16 @@ export const SCREENSHOTS = {
             de: 'ÖPNV-Karte von Innsbruck und Tirol in SPT mit IVB, Stubaitalbahn und ÖBB S-Bahn',
         },
     },
+    'mayrhofen-zillertal': {
+        webp: '/screenshots/mayrhofen-zillertal.webp', fallback: '/screenshots/mayrhofen-zillertal.jpg', width: 828, height: 1800,
+        link: { en: '/austria/mayrhofen-zillertal/', bg: '/bg/austria/mayrhofen-zillertal/', de: '/de/austria/mayrhofen-zillertal/' },
+        city: { en: 'Mayrhofen & Zillertal — Bus 4104 & Zillertalbahn', bg: 'Майрхофен и Цилертал — Автобус 4104', de: 'Mayrhofen & Zillertal — Bus 4104' },
+        alt: {
+            en: 'Zoomed-in Mayrhofen map in SPT showing regional bus 4104 towards Finkenberg, Tux and Hintertux Glacier',
+            bg: 'Детайлна карта на Майрхофен в SPT с автобус 4104 към Финкенберг, Тукс и ледника Хинтертукс',
+            de: 'Detailkarte von Mayrhofen in SPT mit Regionalbus 4104 Richtung Finkenberg, Tux und Hintertux',
+        },
+    },
     'luxembourg-map': {
         webp: '/screenshots/luxembourg-map.webp', fallback: '/screenshots/luxembourg-map.jpg', width: 828, height: 1800,
         link: { en: '/luxembourg/', bg: '/bg/luxembourg/', fr: '/fr/luxembourg/' },
