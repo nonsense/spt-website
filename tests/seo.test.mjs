@@ -165,6 +165,8 @@ test('flagship native-language landing pages contain real local transit keywords
         ['bg/bulgaria/sofia/index.html', /Градски транспорт София/, /screen1\.webp/],
         ['bg/bulgaria/stara-zagora/index.html', /Градски транспорт Стара Загора/, /stara-zagora-map\.webp/],
         ['bg/bulgaria/blagoevgrad/index.html', /Градски транспорт Благоевград/, /blagoevgrad-map\.webp/],
+        ['bg/bulgaria/pleven/index.html', /Градски транспорт Плевен/, /pleven-map\.webp/],
+        ['bg/bulgaria/yambol/index.html', /Градски транспорт Ямбол/, /yambol-map\.webp/],
         ['de/index.html', /ÖPNV/, /berlin-alexanderplatz\.webp/],
         ['de/germany/berlin/index.html', /ÖPNV Berlin/, /VBB/],
         ['de/austria/vienna/index.html', /Wiener Linien/, /vienna-stephansplatz\.webp/],

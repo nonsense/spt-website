@@ -539,11 +539,32 @@ export const SCREENSHOTS = {
     },
     'blagoevgrad-map': {
         webp: '/screenshots/blagoevgrad-map.webp', fallback: '/screenshots/blagoevgrad-map.jpg', width: 828, height: 1800,
-        link: { en: '/bulgaria/blagoevgrad/', bg: '/bg/bulgaria/blagoevgrad/' },
-        city: { en: 'Blagoevgrad — Live buses', bg: 'Благоевград — Автобуси на живо' },
+        link: { en: '/bulgaria/blagoevgrad/', bg: '/bg/bulgaria/blagoevgrad/', de: '/de/bulgaria/blagoevgrad/' },
+        city: { en: 'Blagoevgrad — Live buses', bg: 'Благоевград — Автобуси на живо', de: 'Blagoewgrad — Live-Busse' },
         alt: {
             en: 'Live buses on the Blagoevgrad public transport map in SPT',
             bg: 'Карта на градски транспорт Благоевград на живо в SPT с автобусни линии',
+            de: 'Live-Buskarte für Blagoewgrad in SPT',
+        },
+    },
+    'pleven-map': {
+        webp: '/screenshots/pleven-map.webp', fallback: '/screenshots/pleven-map.jpg', width: 828, height: 1800,
+        link: { en: '/bulgaria/pleven/', bg: '/bg/bulgaria/pleven/', de: '/de/bulgaria/pleven/' },
+        city: { en: 'Pleven — Trolleybuses & buses', bg: 'Плевен — Тролейбуси и автобуси', de: 'Plewen — O-Busse & Busse' },
+        alt: {
+            en: 'Pleven public transport map in SPT showing trolleybuses and buses with live delay adjustments',
+            bg: 'Карта на градски транспорт Плевен в SPT с тролейбуси и автобуси и актуални закъснения',
+            de: 'ÖPNV-Karte für Plewen in SPT mit O-Bussen und Bussen',
+        },
+    },
+    'yambol-map': {
+        webp: '/screenshots/yambol-map.webp', fallback: '/screenshots/yambol-map.jpg', width: 828, height: 1800,
+        link: { en: '/bulgaria/yambol/', bg: '/bg/bulgaria/yambol/', de: '/de/bulgaria/yambol/' },
+        city: { en: 'Yambol — City buses', bg: 'Ямбол — Градски автобуси', de: 'Jambol — Stadtbusse' },
+        alt: {
+            en: 'Yambol public transport map in SPT showing city bus lines 1, 2, 5, 16, 20 and 25',
+            bg: 'Карта на градски транспорт Ямбол в SPT с автобусни линии 1, 2, 5, 16, 20 и 25',
+            de: 'ÖPNV-Karte für Jambol in SPT mit Stadtbuslinien 1, 2, 5, 16, 20 und 25',
         },
     },
     'zurich-map': {

@@ -14,7 +14,7 @@ export const bulgaria = {
         en: 'Sofia shows live surface vehicles and service alerts; its metro follows the timetable. Stara Zagora and Blagoevgrad show live vehicle positions. In Pleven and Yambol, live delay reports update departures and estimated positions.',
         bg: 'В София наземният транспорт и известията за промени са на живо, а метрото е по разписание. В Стара Загора и Благоевград картата показва превозните средства на живо. В Плевен и Ямбол актуалните данни за закъсненията обновяват тръгванията и прогнозните позиции.',
     },
-    screenshots: ['sofia-map', 'stara-zagora-map', 'blagoevgrad-map', 'sofia-nearby', 'sofia-stop', 'sofia-planner-results'],
+    screenshots: ['sofia-map', 'stara-zagora-map', 'blagoevgrad-map', 'pleven-map', 'yambol-map'],
     dataSourcesSummary: {
         en: 'Official GTFS & GTFS-Realtime feeds from Sofia Traffic (Sofia Urban Mobility Centre), Bulgaria’s National Access Point (sipbg.gov.bg, CC BY 4.0) for Stara Zagora and Blagoevgrad, Mobility Database for Pleven, and LiveTransport for Yambol.',
         bg: 'Официални GTFS и GTFS-Realtime данни от Sofia Traffic (Център за градска мобилност), Националната точка за достъп (sipbg.gov.bg, CC BY 4.0) за Стара Загора и Благоевград, Mobility Database за Плевен и LiveTransport за Ямбол.',
@@ -211,7 +211,7 @@ export const bulgaria = {
                     bg: 'Реални GPS позиции на тролейбусите и автобусите на живо върху картата и актуални прогнози за пристигане от Националната точка за достъп (sipbg.gov.bg).',
                 },
             },
-            screenshots: ['stara-zagora-map', 'sofia-nearby', 'sofia-stop', 'sofia-planner-results'],
+            screenshots: ['stara-zagora-map'],
             neighbours: ['sofia', 'yambol', 'pleven', 'blagoevgrad'],
             customCopy: {
                 title: {
@@ -263,7 +263,7 @@ export const bulgaria = {
                     bg: 'Реални GPS позиции на автобусите на живо върху картата и актуални тръгвания от Националната точка за достъп (sipbg.gov.bg), с локално офлайн разписание.',
                 },
             },
-            screenshots: ['blagoevgrad-map', 'sofia-nearby', 'sofia-stop', 'sofia-planner-results'],
+            screenshots: ['blagoevgrad-map'],
             neighbours: ['sofia', 'stara-zagora', 'pleven', 'yambol'],
             customCopy: {
                 title: {
@@ -315,7 +315,7 @@ export const bulgaria = {
                     bg: 'Актуалните данни за закъсненията обновяват часовете на тръгване по спирките и коригират прогнозните позиции на тролейбусите и автобусите в Плевен.',
                 },
             },
-            screenshots: ['sofia-timetable', 'sofia-stop', 'sofia-nearby', 'sofia-planner-results'],
+            screenshots: ['pleven-map'],
             neighbours: ['sofia', 'stara-zagora', 'yambol', 'blagoevgrad'],
             customCopy: {
                 title: {
@@ -367,7 +367,7 @@ export const bulgaria = {
                     bg: 'Актуалните данни за закъсненията обновяват предстоящите тръгвания и коригират прогнозните позиции по автобусните линии в Ямбол.',
                 },
             },
-            screenshots: ['sofia-timetable', 'sofia-stop', 'sofia-nearby', 'sofia-planner-results'],
+            screenshots: ['yambol-map'],
             neighbours: ['stara-zagora', 'sofia', 'pleven', 'blagoevgrad'],
             customCopy: {
                 title: {
