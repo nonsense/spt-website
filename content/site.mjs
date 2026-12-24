@@ -620,20 +620,20 @@ export const SCREENSHOTS = {
     'london-tube': {
         webp: '/screenshots/london-tube.webp', fallback: '/screenshots/london-tube.jpg', width: 828, height: 1800,
         link: { en: '/united-kingdom/london/', bg: '/bg/united-kingdom/london/' },
-        city: { en: 'London — Tube live departures', bg: 'Лондон — Метро (Tube) на живо', de: 'London — Tube Echtzeit' },
+        city: { en: 'London — Soho buses & Tube', bg: 'Лондон — Автобуси и Tube в Сохо', de: 'London — Busse & Tube in Soho' },
         alt: {
-            en: 'Live London Underground departures for Victoria, Bakerloo and Central lines at Oxford Circus',
-            bg: 'Тръгвания на живо за лондонското метро (Victoria, Bakerloo, Central) на станция Oxford Circus',
-            de: 'Live-Abfahrten der London Underground (Victoria, Bakerloo, Central) am Oxford Circus',
+            en: 'Zoomed-in Central London map in SPT showing live red buses and Bakerloo, Central, Northern and Jubilee Tube trains',
+            bg: 'Детайлна карта на Централен Лондон в SPT с автобуси на живо и линии на метрото Bakerloo, Central, Northern и Jubilee',
+            de: 'Detailkarte von Central London in SPT mit Live-Bussen sowie Bakerloo, Central, Northern und Jubilee Line',
         },
     },
     'london-rail': {
         webp: '/screenshots/london-rail.webp', fallback: '/screenshots/london-rail.jpg', width: 828, height: 1800,
         link: { en: '/united-kingdom/london/', bg: '/bg/united-kingdom/london/' },
-        city: { en: 'London — Elizabeth line & Thameslink', bg: 'Лондон — Elizabeth line и влакове' },
+        city: { en: 'London — Blackfriars Thameslink & Tube', bg: 'Лондон — Thameslink, Tube и автобуси' },
         alt: {
-            en: 'Live Farringdon station departure board with Elizabeth line and Thameslink trains',
-            bg: 'Табло на живо на гара Farringdon в Лондон с влакове Elizabeth line и Thameslink',
+            en: 'Zoomed-in City of London map near St Paul’s and Blackfriars showing Thameslink National Rail, Metropolitan, Central and District lines and red buses',
+            bg: 'Детайлна карта на Лондон при St Paul’s и Blackfriars с влакове Thameslink, метро и автобуси на живо',
         },
     },
     'oslo-metro': {
@@ -709,11 +709,11 @@ export const SCREENSHOTS = {
     'vienna-stephansplatz': {
         webp: '/screenshots/vienna-stephansplatz.webp', fallback: '/screenshots/vienna-stephansplatz.jpg', width: 828, height: 1800,
         link: { en: '/austria/vienna/', bg: '/bg/austria/vienna/', de: '/de/austria/vienna/' },
-        city: { en: 'Vienna — Live U-Bahn (Wiener Linien)', bg: 'Виена — U-Bahn на живо', de: 'Wien — Wiener Linien U-Bahn live' },
+        city: { en: 'Vienna — Karlsplatz U-Bahn & trams', bg: 'Виена — Карлсплац U-Bahn и трамваи', de: 'Wien — Karlsplatz U-Bahn & Bim' },
         alt: {
-            en: 'Live Wiener Linien U1 and U3 departures at Wien Stephansplatz in SPT',
-            bg: 'Табло на живо на Wiener Linien за линии U1 и U3 на станция Stephansplatz във Виена',
-            de: 'Wiener Linien Echtzeit-Abfahrten für U1 und U3 am Stephansplatz in Wien',
+            en: 'Zoomed-in Vienna Karlsplatz map in SPT showing U4, trams 1, 2, D, Badner Bahn and bus 59A',
+            bg: 'Детайлна карта на Карлсплац във Виена в SPT с метро U4, трамваи 1, 2, D, Badner Bahn и автобус 59A',
+            de: 'Detailkarte am Karlsplatz in Wien in SPT mit U4, Straßenbahnen 1, 2, D, Badner Bahn und Bus 59A',
         },
     },
     'graz-bus-live': {
@@ -779,19 +779,10 @@ export const SCREENSHOTS = {
     'dublin-luas': {
         webp: '/screenshots/dublin-luas.webp', fallback: '/screenshots/dublin-luas.jpg', width: 828, height: 1800,
         link: { en: '/ireland/', bg: '/bg/ireland/' },
-        city: { en: 'Dublin — Live Luas trams', bg: 'Дъблин — Трамваи Luas на живо' },
+        city: { en: 'Dublin — Luas trams & buses', bg: 'Дъблин — Трамваи Luas и автобуси' },
         alt: {
-            en: 'Live Dublin Luas Red Line tram departures at Abbey Street in SPT',
-            bg: 'Тръгвания на живо за трамваите Luas Red Line на Abbey Street в Дъблин',
-        },
-    },
-    'dublin-irish-rail': {
-        webp: '/screenshots/dublin-irish-rail.webp', fallback: '/screenshots/dublin-irish-rail.jpg', width: 828, height: 1800,
-        link: { en: '/ireland/', bg: '/bg/ireland/' },
-        city: { en: 'Ireland — Live Irish Rail', bg: 'Ирландия — Влакове Irish Rail' },
-        alt: {
-            en: 'Live Irish Rail DART and commuter station departure board in Dublin in SPT',
-            bg: 'Табло за заминавания на живо на Irish Rail в Дъблин в SPT',
+            en: 'Zoomed-in Central Dublin map around O’Connell Street and the River Liffey showing Red and Green Luas trams and Dublin buses',
+            bg: 'Детайлна карта на центъра на Дъблин в SPT с трамваи Luas (Red и Green) и автобуси',
         },
     },
 };

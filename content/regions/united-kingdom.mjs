@@ -320,7 +320,7 @@ export const unitedKingdom = {
                     bg: 'Официалните разписания на Translink захранват тръгванията, офлайн планирането на маршрути и прогнозните позиции на картата в цяла Северна Ирландия.',
                 },
             },
-            screenshots: ['dublin-irish-rail', 'london-rail'],
+            screenshots: ['dublin-luas', 'london-rail'],
             neighbours: ['scotland', 'north-west-england'],
         },
     ],

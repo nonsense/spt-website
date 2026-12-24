@@ -282,7 +282,7 @@ export const nationwideCountries = [
             en: 'Plan trips on city and regional buses, Dublin’s Luas trams and Irish Rail trains across the Republic of Ireland. Live departure boards are available for Irish Rail stations and Dublin Luas stops; buses follow the timetable.',
             bg: 'Планирайте пътувания с градски и регионални автобуси, трамваите Luas в Дъблин и влаковете на Irish Rail в Република Ирландия. Гарите на Irish Rail и спирките на Luas показват табла на живо; автобусите са по разписание.',
         },
-        screenshots: ['dublin-luas', 'dublin-irish-rail'],
+        screenshots: ['dublin-luas'],
         dataSourcesSummary: {
             en: 'Official national GTFS timetable from the National Transport Authority / Transport for Ireland (CC BY 4.0), with live stop forecasts directly from Irish Rail and Luas.',
             bg: 'Официално национално разписание от National Transport Authority / Transport for Ireland (CC BY 4.0) и табла на живо от Irish Rail и Luas.',
