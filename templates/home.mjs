@@ -54,7 +54,7 @@ export function renderHomePage(lang = 'en') {
             ? [
                 {
                     h: 'Карта на транспорта на живо',
-                    p: 'Следете автобуси, трамваи, тролейбуси и влакове на живо в София, Букурещ, Прага, Загреб, Лисабон, Кипър, Великобритания, Нидерландия, Литва, Норвегия, Финландия и Естония.',
+                    p: 'Следете автобуси, трамваи, тролейбуси и влакове на живо в България, Великобритания, Нидерландия, Чехия, Португалия, Румъния, Хърватия, Кипър, Литва, Норвегия, Финландия и Естония.',
                 },
                 {
                     h: 'Близки спирки',
@@ -76,7 +76,7 @@ export function renderHomePage(lang = 'en') {
             : [
                 {
                     h: 'Live Vehicle Map',
-                    p: 'Follow live GPS vehicles across Europe — including Sofia, Prague, Bucharest, Zagreb, Lisbon, Cyprus, Great Britain buses, the Netherlands, Lithuania, Norway, Finland and Estonia.',
+                    p: 'Follow live GPS vehicles across Europe — including Bulgaria, the United Kingdom, the Netherlands, Czechia, Portugal, Romania, Croatia, Cyprus, Lithuania, Norway, Finland and Estonia.',
                 },
                 {
                     h: 'Nearby Stops',
@@ -149,8 +149,8 @@ export function renderHomePage(lang = 'en') {
     const shotsSub = isDe
         ? 'Echte Screenshots aus Berlin, Wien, Zürich, Prag, Amsterdam, Lissabon, Zagreb, Bukarest, Graz und Innsbruck.'
         : isBg
-            ? 'Истински екрани от София, Букурещ, Прага, Лисабон, Загреб, Амстердам, Лондон, Цюрих, Виена и Кипър.'
-            : 'Real screenshots from Sofia, London, Amsterdam, Lisbon, Prague, Bucharest, Zagreb, Zürich, Vienna, Berlin, Oslo and Cyprus.';
+            ? 'Истински екрани от София, Букурещ, Прага, Лисабон, Загреб, Амстердам, Лондон, Цюрих, Виена и Никозия.'
+            : 'Real screenshots from Sofia, London, Amsterdam, Lisbon, Prague, Bucharest, Zagreb, Zürich, Vienna, Berlin, Oslo, Helsinki, Vilnius and Nicosia.';
     const spotlightTitle = isDe
         ? DE_HOME.spotlightTitle
         : isBg
@@ -159,8 +159,8 @@ export function renderHomePage(lang = 'en') {
     const spotlightSub = isDe
         ? DE_HOME.spotlightSub
         : isBg
-            ? 'Отворете страницата на вашия град или държава за подробности, снимки от приложението и наличните данни в реално време.'
-            : `Jump straight to SPT’s flagship live-data cities and countries, or browse all ${TOTAL_AREAS} areas below.`;
+            ? `Отворете страницата на избрана държава за подробности, снимки от приложението и данните в реално време, или разгледайте всички ${TOTAL_COUNTRIES} държави и ${TOTAL_AREAS} района по-долу.`
+            : `Jump straight to SPT’s flagship live-data countries, or browse all ${TOTAL_COUNTRIES} countries and ${TOTAL_AREAS} areas below.`;
     const coverageLead = isDe
         ? `SPT unterstützt ${TOTAL_AREAS} Fahrplanregionen in ${TOTAL_COUNTRIES} Ländern. Wählen Sie ein Land oder eine Region für Details zu Betreibern und Echtzeitdaten.`
         : isBg

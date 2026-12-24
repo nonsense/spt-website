@@ -182,10 +182,10 @@ export const DE_STATIC_PAGES = {
                     <tr><td><a href="#de-ch">Schweiz</a></td><td>26 Kantone</td><td>Verspätungskorrigierte Schätzungen schweizweit</td><td>Offizielle Live-Prognosen schweizweit + Extra-Tafeln in Zürich</td><td>—</td></tr>
                     <tr><td><a href="#de-li">Liechtenstein</a></td><td>Landesweit</td><td>Verspätungskorrigierte Schätzungen</td><td>Live-Prognosen</td><td>—</td></tr>
                     <tr><td><a href="#de-nl">Niederlande</a></td><td>Landesweit</td><td>Live-Positionen &amp; verspätungskorrigierte Schätzungen (OVapi)</td><td>Live-Verspätungen &amp; Ausfälle landesweit (OVapi)</td><td>Landesweit (OVapi)</td></tr>
-                    <tr><td><a href="#de-cz">Tschechien</a></td><td>Prag &amp; Mittelböhmen</td><td>Live-Positionen &amp; verspätungskorrigierte Schätzungen (PID / Golemio)</td><td>Live-Verspätungen &amp; Ausfälle (PID / Golemio)</td><td>Prag &amp; Mittelböhmen (PID)</td></tr>
-                    <tr><td><a href="#de-ro">Rumänien</a></td><td>Bukarest &amp; Ilfov</td><td>Live-Positionen für STB-Busse, Trams &amp; O-Busse (TPBI); Fahrplan für Metrorex</td><td>Live-Verspätungen &amp; Updates (TPBI)</td><td>Bukarest &amp; Ilfov (TPBI)</td></tr>
-                    <tr><td><a href="#de-hr">Kroatien</a></td><td>Zagreb &amp; HŽPP-Bahn</td><td>Live-Positionen für ZET-Trams &amp; Busse; Fahrplan für HŽPP-Züge</td><td>Live-Verspätungen für ZET; Fahrplan für HŽPP</td><td>—</td></tr>
-                    <tr><td><a href="#de-pt">Portugal</a></td><td>Großraum Lissabon</td><td>Live-Positionen für Carris &amp; Carris Metropolitana; Fahrplan für Metro &amp; CP</td><td>Fahrplan</td><td>Lissabon (Carris Metropolitana)</td></tr>
+                    <tr><td><a href="#de-cz">Tschechien</a></td><td>1 Region (Prag)</td><td>Live-Positionen &amp; verspätungskorrigierte Schätzungen (PID / Golemio)</td><td>Live-Verspätungen &amp; Ausfälle (PID / Golemio)</td><td>Prag &amp; Mittelböhmen (PID)</td></tr>
+                    <tr><td><a href="#de-ro">Rumänien</a></td><td>1 Region (Bukarest)</td><td>Live-Positionen für STB-Busse, Trams &amp; O-Busse (TPBI); Fahrplan für Metrorex</td><td>Live-Verspätungen &amp; Updates (TPBI)</td><td>Bukarest &amp; Ilfov (TPBI)</td></tr>
+                    <tr><td><a href="#de-hr">Kroatien</a></td><td>1 Region (Zagreb)</td><td>Live-Positionen für ZET-Trams &amp; Busse; Fahrplan für HŽPP-Züge</td><td>Live-Verspätungen für ZET; Fahrplan für HŽPP</td><td>—</td></tr>
+                    <tr><td><a href="#de-pt">Portugal</a></td><td>1 Region (Lissabon)</td><td>Live-Positionen für Carris &amp; Carris Metropolitana; Fahrplan für Metro &amp; CP</td><td>Fahrplan</td><td>Lissabon (Carris Metropolitana)</td></tr>
                     <tr><td><a href="#de-cy">Zypern</a></td><td>Landesweit</td><td>Live-Buspositionen inselweit (Motion Bus Card)</td><td>Live-Verspätungen inselweit (Motion Bus Card)</td><td>—</td></tr>
                     <tr><td><a href="#de-bg">Bulgarien</a></td><td>5 Städte</td><td>Live-Positionen (Sofia Bus/Tram/O-Bus, Stara Sagora, Blagoewgrad); verspätungskorrigiert (Plewen, Jambol); Fahrplan (Sofia Metro)</td><td>Live-Verspätungen in allen 5 Städten</td><td>Sofia</td></tr>
                     <tr><td><a href="#de-uk">Vereinigtes Königreich</a></td><td>12 Regionen</td><td>Live-Busse (BODS) in ganz Großbritannien; Tube verspätungskorrigiert in London; Fahrplan für Bahn &amp; Nordirland</td><td>Live-Tafeln National Rail (mit Gleisen), Live-Tafeln TfL London, Live-Busverspätungen; Fahrplan in Nordirland</td><td>London (TfL)</td></tr>
@@ -229,22 +229,22 @@ export const DE_STATIC_PAGES = {
         </section>
 
         <section class="country-doc" id="de-cz">
-            <div class="country-header"><span class="code">CZ</span><h3>Tschechien</h3><div class="country-meta"><span class="badge">Prag &amp; Mittelböhmen</span><span class="badge live">PID / Golemio Live · Positionen · Meldungen</span></div></div>
+            <div class="country-header"><span class="code">CZ</span><h3>Tschechien</h3><div class="country-meta"><span class="badge">1 Region (Prag)</span><span class="badge live">PID / Golemio Live · Positionen · Meldungen</span></div></div>
             <p>Offizieller PID-Fahrplan (<a href="https://data.pid.cz/">data.pid.cz</a>, CC BY 4.0) und GTFS-Realtime-Feeds von <a href="https://golemio.cz/">Golemio</a> (Live-GPS, Verspätungen, Meldungen) für Metro, Straßenbahnen, Busse, Fähren und S-Bahnen in Prag und Mittelböhmen. <a href="/de/czechia/">Zur Tschechien-Seite →</a></p>
         </section>
 
         <section class="country-doc" id="de-ro">
-            <div class="country-header"><span class="code">RO</span><h3>Rumänien</h3><div class="country-meta"><span class="badge">Bukarest &amp; Ilfov</span><span class="badge live">TPBI / STB Live · Positionen · Meldungen</span></div></div>
+            <div class="country-header"><span class="code">RO</span><h3>Rumänien</h3><div class="country-meta"><span class="badge">1 Region (Bukarest)</span><span class="badge live">TPBI / STB Live · Positionen · Meldungen</span></div></div>
             <p>Offizieller Fahrplan und GTFS-Realtime-Feeds für Bukarest-Ilfov von <a href="https://gtfs.tpbi.ro/">TPBI</a> (CC0 1.0) mit Live-GPS, Verspätungen und Meldungen für STB-Busse, Trams &amp; O-Busse sowie Metrorex-Fahrplänen (M1–M5). <a href="/de/romania/">Zur Rumänien-Seite →</a></p>
         </section>
 
         <section class="country-doc" id="de-hr">
-            <div class="country-header"><span class="code">HR</span><h3>Kroatien</h3><div class="country-meta"><span class="badge">Zagreb &amp; HŽPP-Bahn</span><span class="badge live">ZET Live · Positionen &amp; Verspätungen</span></div></div>
+            <div class="country-header"><span class="code">HR</span><h3>Kroatien</h3><div class="country-meta"><span class="badge">1 Region (Zagreb)</span><span class="badge live">ZET Live · Positionen &amp; Verspätungen</span></div></div>
             <p>Offizieller ZET-Fahrplan und GTFS-Realtime-Feed (<a href="https://www.zet.hr/odredbe/datoteke-u-gtfs-formatu/669">zet.hr</a>) für Trams &amp; Busse in Zagreb, kombiniert mit Zügen von HŽ Putnički prijevoz (<a href="https://www.hzpp.hr/">hzpp.hr</a>, CC0). <a href="/de/croatia/">Zur Kroatien-Seite →</a></p>
         </section>
 
         <section class="country-doc" id="de-pt">
-            <div class="country-header"><span class="code">PT</span><h3>Portugal</h3><div class="country-meta"><span class="badge">Großraum Lissabon</span><span class="badge live">Carris &amp; Carris Met. Live · Meldungen</span></div></div>
+            <div class="country-header"><span class="code">PT</span><h3>Portugal</h3><div class="country-meta"><span class="badge">1 Region (Lissabon)</span><span class="badge live">Carris &amp; Carris Met. Live · Meldungen</span></div></div>
             <p>Kombinierte offizielle GTFS-Fahrpläne von <a href="https://www.carrismetropolitana.pt/">Carris Metropolitana</a> (CC BY 4.0), <a href="https://www.carris.pt/">Carris</a> (CC0), <a href="https://www.metrolisboa.pt/">Metro de Lisboa</a> und <a href="https://www.cp.pt/">CP</a> mit Live-GPS für Carris &amp; Carris Metropolitana sowie Live-Meldungen. <a href="/de/portugal/">Zur Portugal-Seite →</a></p>
         </section>
 

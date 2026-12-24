@@ -431,7 +431,7 @@ export const nationwideCountries = [
         nationwide: true,
         dataSourceAnchor: 'cy',
         name: { en: 'Cyprus', bg: 'Кипър' },
-        countLabel: { en: 'Whole Island', bg: 'Целият остров' },
+        countLabel: { en: 'Nationwide', bg: 'Цялата страна' },
         liveBadges: {
             en: ['Live Island-Wide Bus GPS', 'Live Departure Delays', 'All 7 Cypriot Operators'],
             bg: ['Автобуси на живо (GPS)', 'Закъснения на живо', 'Всички 7 оператора в Кипър'],

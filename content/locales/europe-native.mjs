@@ -5,7 +5,7 @@ export const NATIVE_COUNTRIES = {
     cs: {
         czechia: {
             countryName: 'Česko',
-            countLabel: 'Praha a Středočeský kraj',
+            countLabel: '1 oblast (Praha)',
             title: 'MHD Praha a PID — Živá mapa tramvají, autobusů, metra a vlaků | SPT',
             description: 'Sledujte tramvaje, autobusy, přívozy a příměstské vlaky v Praze a Středočeském kraji živě na mapě díky datům PID / Golemio: aktuální zpoždění, mimořádnosti a offline vyhledávač.',
             h1: 'Veřejná doprava v Česku — živá mapa PID Praha a jízdní řády',
@@ -26,7 +26,7 @@ export const NATIVE_COUNTRIES = {
     ro: {
         romania: {
             countryName: 'România',
-            countLabel: 'București și Ilfov',
+            countLabel: '1 zonă (București)',
             title: 'Transport public București (STB & Metrorex) — Hartă live și orare | SPT',
             description: 'Urmărește autobuzele, tramvaiele și troleibuzele STB din București și Ilfov live pe hartă (date TPBI): întârzieri în timp real, alerte, linii de noapte și metrou Metrorex.',
             h1: 'Transport public în România — hartă live STB București și Metrorex',
@@ -47,7 +47,7 @@ export const NATIVE_COUNTRIES = {
     hr: {
         croatia: {
             countryName: 'Hrvatska',
-            countLabel: 'Zagreb i HŽPP vlakovi',
+            countLabel: '1 područje (Zagreb)',
             title: 'Javni prijevoz Zagreb (ZET & HŽPP) — Tramvaji i autobusi uživo | SPT',
             description: 'Pratite ZET tramvaje i autobuse u Zagrebu uživo na karti uz stvarna kašnjenja, pregledajte vozne redove HŽPP vlakova i planirajte presjedanja offline bez oglasa.',
             h1: 'Javni prijevoz u Hrvatskoj — ZET Zagreb uživo i HŽPP vlakovi',
@@ -67,7 +67,7 @@ export const NATIVE_COUNTRIES = {
     pt: {
         portugal: {
             countryName: 'Portugal',
-            countLabel: 'Área Metropolitana de Lisboa',
+            countLabel: '1 área (Lisboa)',
             title: 'Transportes públicos Lisboa — Mapa live Carris, Metro e CP | SPT',
             description: 'Acompanhe elétricos (28E, 15E) e autocarros da Carris e Carris Metropolitana em tempo real no mapa de Lisboa, com alertas, Metro de Lisboa, comboios CP e planeador offline.',
             h1: 'Transportes públicos em Portugal — mapa ao vivo em Lisboa',

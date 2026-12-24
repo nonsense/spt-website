@@ -8,7 +8,7 @@ export const europeMetroCountries = [
         nationwide: false,
         dataSourceAnchor: 'cz',
         name: { en: 'Czechia', bg: 'Чехия' },
-        countLabel: { en: 'Prague & Central Bohemia', bg: 'Прага и Средна Бохемия' },
+        countLabel: { en: '1 area (Prague)', bg: '1 район (Прага)' },
         liveBadges: {
             en: ['Live PID Vehicle GPS', 'Live Delays & Cancellations', 'Live Service Alerts'],
             bg: ['Позиции на живо (PID)', 'Закъснения на живо', 'Известия в реално време'],
@@ -115,7 +115,7 @@ export const europeMetroCountries = [
         nationwide: false,
         dataSourceAnchor: 'ro',
         name: { en: 'Romania', bg: 'Румъния' },
-        countLabel: { en: 'Bucharest & Ilfov', bg: 'Букурещ и Илфов' },
+        countLabel: { en: '1 area (Bucharest)', bg: '1 район (Букурещ)' },
         liveBadges: {
             en: ['Live STB Vehicle GPS', 'Live Delays & Updates', 'Live Service Alerts'],
             bg: ['Позиции на живо (STB)', 'Закъснения на живо', 'Известия TPBI'],
@@ -222,7 +222,7 @@ export const europeMetroCountries = [
         nationwide: false,
         dataSourceAnchor: 'hr',
         name: { en: 'Croatia', bg: 'Хърватия' },
-        countLabel: { en: 'Zagreb & HŽPP Rail', bg: 'Загреб и влакове HŽPP' },
+        countLabel: { en: '1 area (Zagreb)', bg: '1 район (Загреб)' },
         liveBadges: {
             en: ['Live ZET Tram & Bus GPS', 'Live ZET Delays', 'HŽPP Commuter & Rail'],
             bg: ['Трамваи и автобуси ZET на живо', 'Закъснения на живо', 'Влакове HŽPP'],
@@ -329,7 +329,7 @@ export const europeMetroCountries = [
         nationwide: false,
         dataSourceAnchor: 'pt',
         name: { en: 'Portugal', bg: 'Португалия' },
-        countLabel: { en: 'Lisbon Metro Area', bg: 'Лисабон и околности' },
+        countLabel: { en: '1 area (Lisbon)', bg: '1 район (Лисабон)' },
         liveBadges: {
             en: ['Live Carris & Carris Met. GPS', 'Live Service Alerts', 'Metro & CP Rail Included'],
             bg: ['Carris и Carris Met. на живо', 'Известия на живо', 'Метро и влакове CP'],

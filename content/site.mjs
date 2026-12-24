@@ -864,7 +864,7 @@ export const SCREENSHOTS = {
     'tyrol-innsbruck': {
         webp: '/screenshots/tyrol-innsbruck.webp', fallback: '/screenshots/tyrol-innsbruck.jpg', width: 828, height: 1800,
         link: { en: '/austria/tyrol/', bg: '/bg/austria/tyrol/', de: '/de/austria/tyrol/' },
-        city: { en: 'Innsbruck / Tyrol — IVB & VVT', bg: 'Инсбрук / Тирол — IVB и VVT', de: 'Innsbruck / Tirol — IVB & VVT' },
+        city: { en: 'Innsbruck — IVB, VVT & Tyrol', bg: 'Инсбрук — IVB, VVT и Тирол', de: 'Innsbruck — IVB, VVT & Tirol' },
         alt: {
             en: 'Innsbruck and Tyrol public transport map in SPT with IVB trams, Stubaitalbahn and ÖBB S-Bahn',
             bg: 'Карта на обществения транспорт в Инсбрук и Тирол в SPT с трамваи IVB, Stubaitalbahn и S-Bahn',
@@ -905,7 +905,7 @@ export const SCREENSHOTS = {
     'copenhagen-map': {
         webp: '/screenshots/copenhagen-map.webp', fallback: '/screenshots/copenhagen-map.jpg', width: 828, height: 1800,
         link: { en: '/denmark/', bg: '/bg/denmark/', da: '/da/denmark/' },
-        city: { en: 'Copenhagen / Denmark — Rejseplanen', bg: 'Копенхаген / Дания — Rejseplanen', da: 'København — Rejseplanen kort' },
+        city: { en: 'Copenhagen — Rejseplanen', bg: 'Копенхаген — Rejseplanen', da: 'København — Rejseplanen kort' },
         alt: {
             en: 'Copenhagen and Denmark public transport map in SPT powered by Rejseplanen',
             bg: 'Карта на обществения транспорт в Копенхаген и Дания в SPT по Rejseplanen',
@@ -915,7 +915,7 @@ export const SCREENSHOTS = {
     'stockholm-map': {
         webp: '/screenshots/stockholm-map.webp', fallback: '/screenshots/stockholm-map.jpg', width: 828, height: 1800,
         link: { en: '/sweden/', bg: '/bg/sweden/', sv: '/sv/sweden/' },
-        city: { en: 'Stockholm / Sweden — SL & rail', bg: 'Стокхолм / Швеция — SL и влакове', sv: 'Stockholm — SL och tåg' },
+        city: { en: 'Stockholm — SL & rail', bg: 'Стокхолм — SL и влакове', sv: 'Stockholm — SL och tåg' },
         alt: {
             en: 'Stockholm and Sweden public transport map in SPT with metro, trains and buses',
             bg: 'Карта на обществения транспорт в Стокхолм и Швеция в SPT',
@@ -1038,7 +1038,7 @@ export const SCREENSHOTS = {
     'graz-bus-live': {
         webp: '/screenshots/graz-bus-live.webp', fallback: '/screenshots/graz-bus-live.jpg', width: 828, height: 1800,
         link: { en: '/austria/styria/', bg: '/bg/austria/styria/', de: '/de/austria/styria/' },
-        city: { en: 'Graz / Styria — Live delays', bg: 'Грац / Щирия — Закъснения на живо', de: 'Graz / Steiermark — Live-Verspätungen' },
+        city: { en: 'Graz — Live Styria delays', bg: 'Грац — Закъснения на живо (Щирия)', de: 'Graz — Live-Verspätungen (Steiermark)' },
         alt: {
             en: 'Graz bus line 62 live delay-adjusted tracking in Styria with SPT',
             bg: 'Автобус 62 в Грац (Щирия) с актуални данни за закъснения в SPT',
@@ -1236,10 +1236,10 @@ export const SCREENSHOTS = {
         webp: '/screenshots/cyprus-map.webp', fallback: '/screenshots/cyprus-map.jpg', width: 828, height: 1800,
         link: { en: '/cyprus/', bg: '/bg/cyprus/', de: '/de/cyprus/', el: '/el/cyprus/' },
         city: {
-            en: 'Cyprus — Live Nicosia & island-wide buses',
-            bg: 'Кипър — Автобуси на живо в Никозия и целия остров',
-            de: 'Zypern — Live-Busse in Nikosia & auf der ganzen Insel',
-            el: 'Κύπρος — Λεωφορεία live στη Λευκωσία και όλη την Κύπρο',
+            en: 'Nicosia — Live Cyprus buses',
+            bg: 'Никозия — Автобуси на живо в Кипър',
+            de: 'Nikosia — Live-Busse auf Zypern',
+            el: 'Λευκωσία — Λεωφορεία live στην Κύπρο',
         },
         alt: {
             en: 'Live Nicosia public transport map in Cyprus in SPT showing active NPT city bus 1 in the old town',

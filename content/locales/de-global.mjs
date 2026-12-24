@@ -4,7 +4,7 @@
 export const DE_OTHER_COUNTRIES = {
     czechia: {
         name: 'Tschechien',
-        countLabel: 'Prag & Mittelböhmen',
+        countLabel: '1 Region (Prag)',
         title: 'ÖPNV Tschechien — Prag PID Trams, Metro & S-Bahn Live-Karte | SPT',
         description: 'Live-Fahrzeugkarte, Echtzeit-Verspätungen, Meldungen und Offline-Routenplaner für Prag und Mittelböhmen (PID / Golemio): Metro, Straßenbahnen, Busse, Fähren und S-Bahn.',
         h1: 'Öffentlicher Verkehr in Tschechien — Prag PID Live-Karte',
@@ -22,7 +22,7 @@ export const DE_OTHER_COUNTRIES = {
     },
     romania: {
         name: 'Rumänien',
-        countLabel: 'Bukarest & Ilfov',
+        countLabel: '1 Region (Bukarest)',
         title: 'ÖPNV Rumänien — Bukarest STB Live-Karte, Metrorex & Verspätungen | SPT',
         description: 'Live-GPS-Karte, Verspätungen und Verkehrsmeldungen für Busse, Straßenbahnen und O-Busse (STB) in Bukarest & Ilfov plus Metrorex-Fahrpläne und Offline-Routenplaner.',
         h1: 'Öffentlicher Verkehr in Rumänien — Bukarest STB Live-Karte',
@@ -39,7 +39,7 @@ export const DE_OTHER_COUNTRIES = {
     },
     croatia: {
         name: 'Kroatien',
-        countLabel: 'Zagreb & HŽPP Bahn',
+        countLabel: '1 Region (Zagreb)',
         title: 'ÖPNV Kroatien — Zagreb ZET Trams, Busse & HŽPP Züge Live-Karte | SPT',
         description: 'Live-Positionen und Verspätungen für ZET-Straßenbahnen und Busse in Zagreb, kombiniert mit HŽPP-Vorort- und Fernzügen sowie Offline-Routenplaner ohne Werbung.',
         h1: 'Öffentlicher Verkehr in Kroatien — Zagreb ZET Live-Karte & Bahn',
@@ -56,7 +56,7 @@ export const DE_OTHER_COUNTRIES = {
     },
     portugal: {
         name: 'Portugal',
-        countLabel: 'Großraum Lissabon',
+        countLabel: '1 Region (Lissabon)',
         title: 'ÖPNV Portugal — Lissabon Carris Tram 28E, Metro & CP Live-Karte | SPT',
         description: 'Live-GPS für Carris-Straßenbahnen (28E, 15E) und Busse sowie Carris Metropolitana im Großraum Lissabon, Live-Meldungen, Metro de Lisboa und CP-Züge offline.',
         h1: 'Öffentlicher Verkehr in Portugal — Lissabon Live-Karte & Metro',
@@ -73,7 +73,7 @@ export const DE_OTHER_COUNTRIES = {
     },
     cyprus: {
         name: 'Zypern',
-        countLabel: 'Ganze Insel',
+        countLabel: 'Landesweit',
         title: 'ÖPNV Zypern — Live-Buskarte für Nikosia, Limassol, Larnaka & Paphos | SPT',
         description: 'Live-GPS-Buskarte und Echtzeit-Verspätungen für ganz Zypern: alle 7 offiziellen Busbetreiber in Nikosia, Limassol, Larnaka, Paphos, Ayia Napa, Flughäfen und Intercity.',
         h1: 'Öffentlicher Verkehr auf Zypern — Live-Buskarte für die ganze Insel',

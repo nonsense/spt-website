@@ -10,6 +10,7 @@ import {
     TOTAL_AREAS,
     countryAlternatePaths,
     areaAlternatePaths,
+    localizedCountryName,
 } from '../content/countries.mjs';
 import { SITE_URL } from '../content/site.mjs';
 
@@ -234,5 +235,19 @@ test('sitemap.xml, robots.txt and _redirects are valid and complete', () => {
         assert.ok(loc.startsWith(SITE_URL + '/'));
         const urlPath = loc.replace(SITE_URL, '');
         assert.ok(urlPathToFile(urlPath), `Sitemap URL does not resolve in dist/: ${loc}`);
+    }
+});
+
+test('homepage spotlight cards consistently use localized country names as titles', () => {
+    for (const [rel, lang] of [['index.html', 'en'], ['bg/index.html', 'bg'], ['de/index.html', 'de']]) {
+        const html = fs.readFileSync(path.join(dist, rel), 'utf8');
+        const validCountryNames = new Set(COUNTRIES.map(c => localizedCountryName(c, lang)));
+        const spotlightSection = html.match(/<section class="spotlight"[\s\S]*?<\/section>/);
+        assert.ok(spotlightSection, `Missing spotlight section in ${rel}`);
+        const cardTitles = [...spotlightSection[0].matchAll(/<a class="place-card"[\s\S]*?<h3>([^<]+)<\/h3>/g)].map(m => m[1]);
+        assert.ok(cardTitles.length >= 12, `Expected spotlight cards in ${rel}, got ${cardTitles.length}`);
+        for (const title of cardTitles) {
+            assert.ok(validCountryNames.has(title), `Spotlight title "${title}" in ${rel} is not a country name`);
+        }
     }
 });
