@@ -65,8 +65,8 @@ test('site build covers all 13 countries, 74 areas and 10 languages with recipro
     }
 
     const htmlFiles = walkHtmlFiles(dist);
-    // 237 (countries/areas/core) + 3 (Mayrhofen & Zillertal EN/BG/DE) = 240 pages
-    assert.equal(htmlFiles.length, 240, `Expected 240 HTML pages, found ${htmlFiles.length}`);
+    // 85 routes * 3 full languages (EN, BG, DE) = 255 + 15 native European pages (FR, IT, NO, FI, ET, DA, SV) = 270
+    assert.equal(htmlFiles.length, 270, `Expected 270 HTML pages, found ${htmlFiles.length}`);
 
     const seenTitles = new Map();
     const seenDescriptions = new Map();
@@ -114,7 +114,10 @@ test('site build covers all 13 countries, 74 areas and 10 languages with recipro
             assert.ok(urlPathToFile(targetPath), `Broken hreflang target ${targetPath} on ${rel}`);
             alternates.set(code, targetPath);
         }
-        assert.ok(alternates.has('en') && alternates.has('bg') && alternates.has('x-default'), `Missing base hreflang on ${rel}`);
+        assert.ok(
+            alternates.has('en') && alternates.has('bg') && alternates.has('de') && alternates.has('x-default'),
+            `Missing base EN/BG/DE hreflang on ${rel}`
+        );
         assert.equal(alternates.get(expectedLang), canonicalPath, `Self hreflang mismatch on ${rel}`);
         hreflangByUrl.set(canonicalPath, { lang: expectedLang, alternates });
 
@@ -177,6 +180,14 @@ test('flagship native-language landing pages contain real local transit keywords
         ['austria/mayrhofen-zillertal/index.html', /Mayrhofen &amp; Zillertal/, /mayrhofen-zillertal\.webp/],
         ['de/austria/mayrhofen-zillertal/index.html', /Zillertalbahn/, /mayrhofen-zillertal\.webp/],
         ['bg/austria/mayrhofen-zillertal/index.html', /Майрхофен и Цилертал/, /mayrhofen-zillertal\.webp/],
+        ['de/android/index.html', /SPT für Android/, /F-Droid/],
+        ['de/data-sources/index.html', /Datenquellen/, /Mobilitätsverbünde/],
+        ['de/support/index.html', /SPT Hilfe/, /Häufige Fragen/],
+        ['de/privacy/index.html', /Datenschutzerklärung/, /Standort/],
+        ['de/bulgaria/sofia/index.html', /ÖPNV in Sofia/, /screen1\.webp/],
+        ['de/united-kingdom/london/index.html', /ÖPNV in London/, /london-buses\.webp/],
+        ['de/norway/index.html', /Öffentlicher Verkehr in Norwegen/, /oslo-metro\.webp/],
+        ['de/finland/index.html', /Öffentlicher Verkehr in Finnland/, /helsinki-metro\.webp/],
     ];
     for (const [rel, keywordRe, shotRe] of checks) {
         const html = fs.readFileSync(path.join(dist, rel), 'utf8');
@@ -194,7 +205,7 @@ test('sitemap.xml, robots.txt and _redirects are valid and complete', () => {
 
     const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-    assert.equal(locs.length, 240);
+    assert.equal(locs.length, 270);
     for (const loc of locs) {
         assert.ok(loc.startsWith(SITE_URL + '/'));
         const urlPath = loc.replace(SITE_URL, '');

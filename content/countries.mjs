@@ -25,8 +25,7 @@ export const TOTAL_AREAS = COUNTRIES.reduce(
 export const HOME_LANGS = ['en', 'bg', 'de'];
 
 export function countrySupportedLangs(country) {
-    const langs = ['en', 'bg'];
-    if (DE_COUNTRIES[country.slug]) langs.push('de');
+    const langs = ['en', 'bg', 'de'];
     for (const [lang, map] of Object.entries(NATIVE_COUNTRIES)) {
         if (map[country.slug]) langs.push(lang);
     }
@@ -34,8 +33,7 @@ export function countrySupportedLangs(country) {
 }
 
 export function areaSupportedLangs(country, area) {
-    const langs = ['en', 'bg'];
-    if (DE_COUNTRIES[country.slug]) langs.push('de');
+    const langs = ['en', 'bg', 'de'];
     for (const [lang, countryMap] of Object.entries(NATIVE_AREAS)) {
         if (countryMap[country.slug]?.[area.slug]) langs.push(lang);
     }

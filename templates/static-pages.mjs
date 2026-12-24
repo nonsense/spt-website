@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { UI } from '../content/site.mjs';
+import { DE_STATIC_PAGES } from '../content/locales/de-static.mjs';
 import { renderPage, renderBreadcrumbs, breadcrumbJsonLd } from './layout.mjs';
 
 const STATIC_PAGE_META = {
@@ -109,14 +110,24 @@ export function renderStaticPage(rootDir, slug, lang = 'en') {
     const meta = STATIC_PAGE_META[slug];
     if (!meta) throw new Error(`Unknown static page slug: ${slug}`);
 
-    const raw = fs.readFileSync(path.join(rootDir, meta.sourceFile), 'utf8');
-    const inner = rewriteRelativeLinks(extractLangBlock(raw, lang), lang);
+    const t = UI[lang] || UI.en;
+    let inner;
+    let pageMeta;
+    if (lang === 'de') {
+        const de = DE_STATIC_PAGES[slug];
+        if (!de) throw new Error(`Missing German static page for ${slug}`);
+        inner = de.html.trim();
+        pageMeta = de;
+    } else {
+        const raw = fs.readFileSync(path.join(rootDir, meta.sourceFile), 'utf8');
+        inner = rewriteRelativeLinks(extractLangBlock(raw, lang), lang);
+        pageMeta = meta[lang];
+    }
 
-    const homeHref = lang === 'bg' ? '/bg/' : '/';
-    const pageHref = lang === 'bg' ? `/bg/${slug}/` : `/${slug}/`;
+    const pageHref = lang === 'en' ? `/${slug}/` : `/${lang}/${slug}/`;
     const breadcrumbs = [
-        { label: UI[lang].labels.home, href: homeHref },
-        { label: meta[lang].breadcrumb, href: pageHref },
+        { label: t.labels.home, href: t.homeHref },
+        { label: pageMeta.breadcrumb, href: pageHref },
     ];
 
     const bodyHtml = `
@@ -128,12 +139,13 @@ ${inner}
 
     return renderPage({
         lang,
-        title: meta[lang].title,
-        description: meta[lang].description,
+        title: pageMeta.title,
+        description: pageMeta.description,
         canonicalPath: pageHref,
         alternatePaths: {
             en: `/${slug}/`,
             bg: `/bg/${slug}/`,
+            de: `/de/${slug}/`,
         },
         activeNav: meta.navKey,
         jsonLd: [breadcrumbJsonLd(breadcrumbs)],

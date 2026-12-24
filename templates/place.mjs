@@ -226,7 +226,7 @@ export function renderCountryPage(country, lang = 'en') {
     const t = UI[lang] || UI.en;
     const copy = resolveCountryCopy(country, lang);
     const cHref = countryPath(country, lang);
-    const dataSourceLangAnchor = lang === 'bg' ? 'bg' : 'en';
+    const dataSourceLangAnchor = lang === 'bg' ? 'bg' : lang === 'de' ? 'de' : 'en';
     const dataSourcesHref = `${t.dataSourcesHref}#${dataSourceLangAnchor}-${country.dataSourceAnchor}`;
 
     const breadcrumbs = [
@@ -392,7 +392,7 @@ export function renderAreaPage(country, area, lang = 'en') {
     const aName = localizedAreaName(country, area, lang);
     const cHref = countryPath(country, lang);
     const aHref = areaPath(country, area, lang);
-    const dataSourceLangAnchor = lang === 'bg' ? 'bg' : 'en';
+    const dataSourceLangAnchor = lang === 'bg' ? 'bg' : lang === 'de' ? 'de' : 'en';
     const dataSourcesHref = `${t.dataSourcesHref}#${dataSourceLangAnchor}-${country.dataSourceAnchor}`;
 
     const defaults = buildDefaultAreaCopy(country, area, lang);
@@ -537,7 +537,7 @@ export function renderDestinationPage(country, parentArea, dest, lang = 'en') {
     const cHref = countryPath(country, lang);
     const pHref = areaPath(country, parentArea, lang);
     const dHref = destinationPath(dest, lang);
-    const dataSourceLangAnchor = lang === 'bg' ? 'bg' : 'en';
+    const dataSourceLangAnchor = lang === 'bg' ? 'bg' : lang === 'de' ? 'de' : 'en';
     const dataSourcesHref = `${t.dataSourcesHref}#${dataSourceLangAnchor}-${country.dataSourceAnchor}`;
 
     const dataSourcesSummary = lang === 'bg'

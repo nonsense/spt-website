@@ -1,6 +1,9 @@
-// Native German (de) SEO content for DACH + Liechtenstein:
-// Homepage (/de/), Germany + all 16 Bundesländer, Austria + all 7 Regionen,
-// Switzerland + all 26 Kantone, and Liechtenstein.
+// Native German (de) SEO content for all 13 countries and 74 areas.
+import {
+    DE_OTHER_COUNTRIES,
+    DE_OTHER_AREA_NAMES,
+    DE_OTHER_AREA_CUSTOM,
+} from './de-global.mjs';
 
 export const DE_HOME = {
     title: 'SPT — ÖPNV & Fahrplan-App für Deutschland, Österreich, Schweiz & Europa',
@@ -45,6 +48,7 @@ export const DE_HOME = {
 };
 
 export const DE_COUNTRIES = {
+    ...DE_OTHER_COUNTRIES,
     germany: {
         name: 'Deutschland',
         countLabel: '16 Bundesländer',
@@ -146,6 +150,7 @@ export const DE_COUNTRIES = {
 };
 
 export const DE_AREA_NAMES = {
+    ...DE_OTHER_AREA_NAMES,
     germany: {
         'baden-wuerttemberg': 'Baden-Württemberg',
         bavaria: 'Bayern',
@@ -204,6 +209,7 @@ export const DE_AREA_NAMES = {
 };
 
 export const DE_AREA_CUSTOM = {
+    ...DE_OTHER_AREA_CUSTOM,
     'germany/berlin': {
         title: 'ÖPNV Berlin — VBB Live-Verspätungen, U-Bahn, S-Bahn, Tram & Bus | SPT',
         description: 'Echtzeit-Verspätungen und Ausfälle vom VBB für Berliner U-Bahn, S-Bahn, Tram und Bus, Haltestellen in der Nähe und Offline-Routenplaner — kostenlos & ohne Werbung.',
@@ -296,21 +302,37 @@ export function buildGermanAreaCopy(country, area) {
         ? 'Live-Prognosen (opentransportdata.swiss)'
         : country.slug === 'germany'
             ? (area.slug === 'berlin' || area.slug === 'brandenburg' ? 'VBB & DELFI Echtzeit' : area.slug === 'baden-wuerttemberg' ? 'KVV & DELFI Echtzeit' : 'DELFI Live-Verspätungen')
-            : area.slug === 'vienna'
-                ? 'Wiener Linien Live-Abfahrten'
-                : area.slug === 'styria'
-                    ? 'Verbund Linie Live-Verspätungen'
-                    : 'Offline-Fahrplan & ÖBB-Züge';
+            : country.slug === 'bulgaria'
+                ? (area.liveCapabilities.positions ? 'Live-GPS-Karte' : 'Live-Verspätungen')
+                : country.slug === 'united-kingdom'
+                    ? (area.slug === 'london' ? 'TfL, BODS & National Rail Live' : area.slug === 'northern-ireland' ? 'Translink Fahrplan' : 'BODS Live-Busse & National Rail')
+                    : area.slug === 'vienna'
+                        ? 'Wiener Linien Live-Abfahrten'
+                        : area.slug === 'styria'
+                            ? 'Verbund Linie Live-Verspätungen'
+                            : 'Offline-Fahrplan & ÖBB-Züge';
 
     const liveSummary = country.slug === 'switzerland'
         ? `Offizielle Schweizer Echtzeitprognosen (opentransportdata.swiss) aktualisieren Abfahrten, Ausfälle, Routenplanung und geschätzte Positionen im gesamten Kanton ${deName}. Durchgehende Züge und Busse über die Kantonsgrenzen hinaus sind vollständig enthalten.`
         : country.slug === 'germany'
             ? `Aktuelle DELFI-Verspätungsprognosen${area.slug === 'berlin' || area.slug === 'brandenburg' ? ' sowie direkte VBB-Echtzeitdaten' : area.slug === 'baden-wuerttemberg' ? ' sowie direkte KVV-Echtzeitdaten' : ''} aktualisieren Abfahrtstafeln und geschätzte Fahrzeugpositionen in ${deName}. Strecken folgen echten Straßen- und Gleisverläufen aus OpenStreetMap${area.slug === 'baden-wuerttemberg' ? ' und NVBW' : ''}.`
-            : area.slug === 'vienna'
-                ? 'Beim Öffnen einer Wiener Haltestelle lädt SPT Live-Abfahrten der Wiener Linien (U-Bahn, Straßenbahn, Bus). Niederösterreich, Burgenland, ÖBB-Züge und die Karte nutzen den offiziellen VOR-Fahrplan.'
-                : area.slug === 'styria'
-                    ? 'Live-Verspätungen von Verbund Linie aktualisieren Abfahrten und geschätzte Fahrzeugpositionen in Graz und der gesamten Steiermark.'
-                    : `Abfahrten, Offline-Routenplanung und geschätzte Positionen auf der Karte basieren auf dem offiziellen regionalen Fahrplan der Mobilitätsverbünde Österreich inklusive ÖBB-Züge für ${deName}.`;
+            : country.slug === 'bulgaria'
+                ? (area.slug === 'sofia'
+                    ? 'Live-GPS-Positionen für Busse, Straßenbahnen und O-Busse, Echtzeit-Verspätungen und offizielle Meldungen von Sofia Traffic. Die Metro folgt dem offiziellen Fahrplan.'
+                    : area.liveCapabilities.positions
+                        ? `Live-GPS-Fahrzeugpositionen auf der Karte und aktuelle Abfahrten in ${deName} über Bulgariens National Access Point (sipbg.gov.bg).`
+                        : `Aktuelle Live-Verspätungen aktualisieren Abfahrten und geschätzte Positionen in ${deName}.`)
+                : country.slug === 'united-kingdom'
+                    ? (area.slug === 'london'
+                        ? 'Live-Buspositionen (BODS) mit OpenStreetMap-Routen, TfL-Live-Tafeln für Tube, DLR, Overground, Elizabeth line, Trams und Busse, Tube-Verspätungen, National-Rail-Gleisnummern und TfL-Linienmeldungen.'
+                        : area.slug === 'northern-ireland'
+                            ? 'Offizielle Translink-Fahrpläne für Busse, Glider und NI Railways in Nordirland — komplett offline verfügbar.'
+                            : `Live-Buspositionen (BODS) auf der Karte sowie Live-Abfahrtstafeln mit Gleisnummern an allen National-Rail-Bahnhöfen in ${deName}.`)
+                    : area.slug === 'vienna'
+                        ? 'Beim Öffnen einer Wiener Haltestelle lädt SPT Live-Abfahrten der Wiener Linien (U-Bahn, Straßenbahn, Bus). Niederösterreich, Burgenland, ÖBB-Züge und die Karte nutzen den offiziellen VOR-Fahrplan.'
+                        : area.slug === 'styria'
+                            ? 'Live-Verspätungen von Verbund Linie aktualisieren Abfahrten und geschätzte Fahrzeugpositionen in Graz und der gesamten Steiermark.'
+                            : `Abfahrten, Offline-Routenplanung und geschätzte Positionen auf der Karte basieren auf dem offiziellen regionalen Fahrplan der Mobilitätsverbünde Österreich inklusive ÖBB-Züge für ${deName}.`;
 
     const title = custom.title || `ÖPNV ${deName} (${deCountry}) — ${hasLive ? 'Live-Abfahrten & Fahrpläne' : 'Offline-Fahrpläne & Routen'} | SPT`;
     const description = custom.description || `Öffentlicher Verkehr in ${deName}, ${deCountry} (${topCities}): ${liveLabel}, Haltestellen in der Nähe und Offline-Routenplaner in SPT ohne Werbung.`;

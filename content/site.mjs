@@ -146,10 +146,10 @@ export const UI = {
         fullBrand: 'SPT — Simple Public Transit',
         homeHref: '/de/',
         coverageHref: '/de/#coverage',
-        androidHref: '/android/',
-        dataSourcesHref: '/data-sources/',
-        supportHref: '/support/',
-        privacyHref: '/privacy/',
+        androidHref: '/de/android/',
+        dataSourcesHref: '/de/data-sources/',
+        supportHref: '/de/support/',
+        privacyHref: '/de/privacy/',
         nav: {
             home: 'Start',
             coverage: 'Regionen',
@@ -448,7 +448,7 @@ export const UI = {
 export const SCREENSHOTS = {
     'sofia-map': {
         webp: '/screen1.webp', fallback: '/screen1.png', width: 828, height: 1800,
-        link: { en: '/bulgaria/sofia/', bg: '/bg/bulgaria/sofia/', de: '/bulgaria/sofia/' },
+        link: { en: '/bulgaria/sofia/', bg: '/bg/bulgaria/sofia/', de: '/de/bulgaria/sofia/' },
         city: { en: 'Sofia — Live tram map', bg: 'София — Карта на живо', de: 'Sofia — Live-Karte' },
         alt: {
             en: 'SPT live public transport map in Sofia showing tram line 15 and upcoming stops',
@@ -619,7 +619,7 @@ export const SCREENSHOTS = {
     },
     'london-buses': {
         webp: '/screenshots/london-buses.webp', fallback: '/screenshots/london-buses.jpg', width: 828, height: 1800,
-        link: { en: '/united-kingdom/london/', bg: '/bg/united-kingdom/london/' },
+        link: { en: '/united-kingdom/london/', bg: '/bg/united-kingdom/london/', de: '/de/united-kingdom/london/' },
         city: { en: 'London — Oxford Circus buses', bg: 'Лондон — Автобуси на живо', de: 'London — Live-Busse' },
         alt: {
             en: 'Live London bus map and TfL stop departures at Oxford Circus in SPT',
@@ -629,7 +629,7 @@ export const SCREENSHOTS = {
     },
     'london-tube': {
         webp: '/screenshots/london-tube.webp', fallback: '/screenshots/london-tube.jpg', width: 828, height: 1800,
-        link: { en: '/united-kingdom/london/', bg: '/bg/united-kingdom/london/' },
+        link: { en: '/united-kingdom/london/', bg: '/bg/united-kingdom/london/', de: '/de/united-kingdom/london/' },
         city: { en: 'London — Soho buses & Tube', bg: 'Лондон — Автобуси и Tube в Сохо', de: 'London — Busse & Tube in Soho' },
         alt: {
             en: 'Zoomed-in Central London map in SPT showing live red buses and Bakerloo, Central, Northern and Jubilee Tube trains',
@@ -648,12 +648,13 @@ export const SCREENSHOTS = {
     },
     'oslo-metro': {
         webp: '/screenshots/oslo-metro.webp', fallback: '/screenshots/oslo-metro.jpg', width: 828, height: 1800,
-        link: { en: '/norway/', bg: '/bg/norway/', no: '/no/norway/' },
-        city: { en: 'Oslo — Live metro (Ruter)', bg: 'Осло — Метро на живо (Ruter)', no: 'Oslo — T-bane i sanntid (Ruter)', de: 'Oslo — T-bane live' },
+        link: { en: '/norway/', bg: '/bg/norway/', de: '/de/norway/', no: '/no/norway/' },
+        city: { en: 'Oslo — Live trams, metro & buses', bg: 'Осло — Трамваи, метро и автобуси на живо', no: 'Oslo — Trikk, T-bane og buss i sanntid', de: 'Oslo — Tram, T-bane & Bus live' },
         alt: {
-            en: 'Live Oslo Ruter Metro line 5 vehicle tracking on the map in SPT',
-            bg: 'Проследяване на живо на линия 5 на метрото в Осло (Ruter) в SPT',
-            no: 'Sanntidssporing av T-bane linje 5 i Oslo (Ruter) i SPT',
+            en: 'Zoomed-in Central Oslo map around Jernbanetorget and Karl Johans gate showing live Ruter tram 12, metro 3 and buses 60 and 81',
+            bg: 'Детайлна карта на центъра на Осло в SPT с трамвай 12, метро 3 и автобуси 60 и 81 на живо',
+            no: 'Detaljkart over Oslo sentrum i SPT med trikk 12, T-bane 3 og buss 60 og 81 i sanntid',
+            de: 'Detailkarte im Zentrum von Oslo in SPT mit Tram 12, T-bane 3 und Bussen 60 & 81 live',
         },
     },
     'oslo-vy-train': {
@@ -678,12 +679,13 @@ export const SCREENSHOTS = {
     },
     'helsinki-metro': {
         webp: '/screenshots/helsinki-metro.webp', fallback: '/screenshots/helsinki-metro.jpg', width: 828, height: 1800,
-        link: { en: '/finland/', bg: '/bg/finland/', fi: '/fi/finland/' },
-        city: { en: 'Helsinki — Live HSL metro', bg: 'Хелзинки — Метро HSL на живо', fi: 'Helsinki — HSL metro livenä', de: 'Helsinki — HSL Metro live' },
+        link: { en: '/finland/', bg: '/bg/finland/', de: '/de/finland/', fi: '/fi/finland/' },
+        city: { en: 'Helsinki — Live HSL metro, trams & rail', bg: 'Хелзинки — Метро, трамваи и влакове на живо', fi: 'Helsinki — HSL metro, ratikat ja junat livenä', de: 'Helsinki — HSL Metro, Tram & Bahn live' },
         alt: {
-            en: 'Live Helsinki HSL Metro M1 tracking between Rautatientori and Hakaniemi',
-            bg: 'Проследяване на живо на метро M1 в Хелзинки (HSL) в SPT',
-            fi: 'Helsingin HSL-metro M1 reaaliaikaisessa seurannassa SPT-sovelluksessa',
+            en: 'Zoomed-in Central Helsinki map along Mannerheimintie showing live HSL Metro M1, trams 3, 9, 10, VR train Z and buses',
+            bg: 'Детайлна карта на центъра на Хелзинки в SPT с метро M1, трамваи 3, 9, 10, влак VR Z и автобуси на живо',
+            fi: 'Helsingin keskustan kartta SPT:ssä: HSL-metro M1, raitiovaunut 3, 9, 10, VR-juna Z ja bussit livenä',
+            de: 'Detailkarte im Zentrum von Helsinki in SPT mit HSL Metro M1, Trams 3, 9, 10, VR-Zug Z und Bussen live',
         },
     },
     'helsinki-departures': {

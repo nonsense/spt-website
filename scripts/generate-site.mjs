@@ -91,10 +91,10 @@ export async function generateSite({ root, dist }) {
         render: (lang) => renderHomePage(lang),
     });
 
-    // 2. Core static pages (EN + BG)
+    // 2. Core static pages (EN + BG + DE)
     for (const slug of STATIC_PAGE_SLUGS) {
         addRouteGroup({
-            alternates: { en: `/${slug}/`, bg: `/bg/${slug}/` },
+            alternates: { en: `/${slug}/`, bg: `/bg/${slug}/`, de: `/de/${slug}/` },
             priority: slug === 'android' || slug === 'data-sources' ? '0.8' : '0.6',
             render: (lang) => renderStaticPage(root, slug, lang),
         });
