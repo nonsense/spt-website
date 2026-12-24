@@ -8,24 +8,21 @@ The [coverage section](https://spt.fyi/#coverage) lists the areas in the release
 
 ## Pages
 
-- **index.html** — Landing page with hero, feature grid, screenshots, and App Store / Android download links
-- **android.html** — Android installation page with F-Droid repository link, QR code, fingerprint, and direct signed APK download
-- **data-sources.html** — Detailed documentation of transit data sources, licences, and live feeds per country
-- **support.html** — Support and contact page
-- **privacy.html** — Privacy policy
+The static site generator (`scripts/generate-site.mjs`, invoked by `npm run build`) produces crawlable English (`/`) and Bulgarian (`/bg/`) pages into `dist/`:
 
-## Design
+- **Homepage** (`/` and `/bg/`) — Hero, feature grid, live-data spotlight, multi-city screenshot carousel, and linked 13-country / 74-area coverage index
+- **Country & area landing pages** (`/<country>/`, `/<country>/<area>/`, and `/bg/...`) — 79 distinct geographic pages per language (13 countries, 74 timetable areas) with local copy, screenshots, live vs. timetable details, structured data (`SoftwareApplication`, `BreadcrumbList`, `FAQPage`), and cross-links
+- **Core pages** (`/android/`, `/data-sources/`, `/support/`, `/privacy/` and `/bg/...`, with `.html` 301 redirects in `_redirects`) — generated from the tracked `android.html`, `data-sources.html`, `support.html`, and `privacy.html` source files
+- **SEO artifacts** — `sitemap.xml` (with `hreflang` alternates), `robots.txt`, and `_redirects`
 
-Apple-style aesthetics with system font stack, dark mode support, and responsive layout.
+## Content & Assets
 
-## Assets
-
-- `icon.png` — Original app icon (1024×1024, 2 MB, source only)
-- `icon-256.png` — Web-optimized icon used in page headers (256×256, 136 KB)
-- `icon-512.png` — Larger icon used in hero section (512×512, 516 KB)
-- `apple-touch-icon.png` — iOS home screen icon (180×180, 132 KB)
-- `favicon.ico` / `favicon-32.png` — Browser tab icons (multi-res, 8 KB)
-- `screen1.png` through `screen5.png` — App screenshots used in the feature showcase
+- `content/` — Site strings, screenshot registry, and structured coverage data for all 13 countries and 74 areas
+- `templates/` — Shared HTML layout, homepage, country/area pages, and static page wrappers
+- `assets/` — Shared stylesheet (`styles.css`) and script (`site.js`)
+- `screenshots/` — Optimized WebP + JPEG screenshots from London, Oslo, Helsinki, VR Finland, Vienna, Graz, Berlin, Hesse, Tallinn, Elron Estonia, and Dublin
+- `screen1.png` through `screen9.png` (and `.webp`) — Sofia app screenshots
+- `icon.png`, `icon-256.png`, `icon-512.png`, `apple-touch-icon.png`, `favicon.ico`, `favicon-32.png` — App icons and favicons
 
 ## Reproduce on a new VM
 

@@ -1,0 +1,252 @@
+import {
+    SITE_URL,
+    APP_STORE_ID,
+    APP_STORE_URL,
+    GOOGLE_PLAY_URL,
+    UI,
+    SCREENSHOTS,
+} from '../content/site.mjs';
+import { COUNTRIES, countryPath } from '../content/countries.mjs';
+
+export function esc(str = '') {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+export function appleSvg() {
+    return `<svg width="20" height="20" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><path d="M14.473 1c.09 1.226-.354 2.427-1.054 3.296-.712.884-1.876 1.57-3.017 1.478-.115-1.196.406-2.44 1.062-3.21C12.19 1.658 13.44 1.04 14.473 1ZM18.5 15.28c-.537 1.17-1.184 2.253-2.128 3.327-.718.832-1.46 1.667-2.565 1.685-1.082.017-1.431-.643-2.668-.643-1.238 0-1.629.624-2.655.66-1.062.037-1.872-.9-2.597-1.728-1.42-1.637-2.51-4.127-2.532-6.527-.015-1.218.22-2.418.842-3.435.83-1.363 2.312-2.289 3.917-2.316 1.07-.02 2.08.72 2.734.72.655 0 1.883-.89 3.17-.758.54.022 2.057.218 3.033 1.644l-.073.046c-.515.316-1.93 1.184-1.912 3.065.02 2.244 1.968 2.99 1.989 2.998l-.55 1.263Z"/></svg>`;
+}
+
+export function androidSvg() {
+    return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.35 7.2 5.85 4.6M16.65 7.2l1.5-2.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 9.25C7 7.46 8.46 6 10.25 6h3.5C15.54 6 17 7.46 17 9.25V16a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9.25Z" fill="currentColor"/><path d="M5 11v4M19 11v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+}
+
+export function renderStoreActions(lang) {
+    const t = UI[lang];
+    const androidHref = lang === 'bg' ? '/bg/android/' : '/android/';
+    return `<div class="hero-actions">
+        <a href="${esc(APP_STORE_URL[lang])}" class="store-btn" rel="noopener">${appleSvg()}<span>${esc(t.cta.appStore)}</span></a>
+        <a href="${androidHref}" class="store-btn secondary">${androidSvg()}<span>${esc(t.cta.android)}</span></a>
+    </div>`;
+}
+
+export function renderBreadcrumbs(items) {
+    if (!items || items.length === 0) return '';
+    const lis = items.map((item, idx) => {
+        const isLast = idx === items.length - 1;
+        if (isLast || !item.href) {
+            return `<li aria-current="page">${esc(item.label)}</li>`;
+        }
+        return `<li><a href="${esc(item.href)}">${esc(item.label)}</a></li>`;
+    }).join('');
+    return `<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>${lis}</ol></nav>`;
+}
+
+export function breadcrumbJsonLd(items) {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: items.map((item, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: item.label,
+            item: `${SITE_URL}${item.href}`,
+        })),
+    };
+}
+
+export function softwareAppJsonLd({ lang, description, areaServed }) {
+    const schema = {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: 'SPT — Simple Public Transit',
+        operatingSystem: 'iOS 17+, Android 8+',
+        applicationCategory: 'TravelApplication',
+        inLanguage: lang === 'bg' ? ['bg', 'en'] : ['en', 'bg'],
+        description,
+        url: `${SITE_URL}${lang === 'bg' ? '/bg/' : '/'}`,
+        downloadUrl: APP_STORE_URL[lang],
+        sameAs: [APP_STORE_URL.en, GOOGLE_PLAY_URL],
+        offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'EUR',
+        },
+    };
+    if (areaServed) {
+        schema.areaServed = areaServed;
+    }
+    return schema;
+}
+
+export function faqJsonLd(faqs) {
+    if (!faqs || faqs.length === 0) return null;
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map(item => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: item.a,
+            },
+        })),
+    };
+}
+
+export function renderScreenshotsCarousel({ shotKeys, lang, heading, subtitle, linkCaptions = true, bandClass = 'screenshots' }) {
+    const t = UI[lang];
+    const valid = shotKeys.map(key => SCREENSHOTS[key]).filter(Boolean);
+    if (valid.length === 0) return '';
+
+    const slides = valid.map(shot => {
+        const captionText = shot.city[lang] || shot.city.en;
+        const captionHtml = linkCaptions && shot.link?.[lang]
+            ? `<a href="${esc(shot.link[lang])}">${esc(captionText)}</a>`
+            : esc(captionText);
+        return `<figure class="shot-slide">
+            <div class="phone-frame">
+                <picture>
+                    <source srcset="${esc(shot.webp)}" type="image/webp">
+                    <img src="${esc(shot.fallback)}" width="${shot.width}" height="${shot.height}" loading="lazy" decoding="async" alt="${esc(shot.alt[lang] || shot.alt.en)}">
+                </picture>
+            </div>
+            <figcaption class="shot-caption">${captionHtml}</figcaption>
+        </figure>`;
+    }).join('\n');
+
+    return `<section class="${bandClass}">
+        <h2 class="section-title">${esc(heading)}</h2>
+        ${subtitle ? `<p class="section-title-sub">${esc(subtitle)}</p>` : ''}
+        <div class="screenshots-carousel">
+            <button class="screenshots-arrow prev" type="button" aria-label="${esc(t.labels.prevShot)}" data-scroll-screenshots="prev">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="screenshots-scroll">
+                ${slides}
+            </div>
+            <button class="screenshots-arrow next" type="button" aria-label="${esc(t.labels.nextShot)}" data-scroll-screenshots="next">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+        </div>
+    </section>`;
+}
+
+export function renderPage({
+    lang = 'en',
+    title,
+    description,
+    canonicalPath,
+    alternatePaths,
+    activeNav = '',
+    ogImage = '/icon-512.png',
+    jsonLd = [],
+    bodyHtml,
+}) {
+    const t = UI[lang];
+    const homeHref = lang === 'bg' ? '/bg/' : '/';
+    const coverageHref = lang === 'bg' ? '/bg/#coverage' : '/#coverage';
+    const androidHref = lang === 'bg' ? '/bg/android/' : '/android/';
+    const dataSourcesHref = lang === 'bg' ? '/bg/data-sources/' : '/data-sources/';
+    const supportHref = lang === 'bg' ? '/bg/support/' : '/support/';
+    const privacyHref = lang === 'bg' ? '/bg/privacy/' : '/privacy/';
+
+    const enHref = alternatePaths?.en || '/';
+    const bgHref = alternatePaths?.bg || '/bg/';
+    const canonicalUrl = `${SITE_URL}${canonicalPath}`;
+    const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`;
+    const ogLocale = lang === 'bg' ? 'bg_BG' : 'en_GB';
+    const ogAltLocale = lang === 'bg' ? 'en_GB' : 'bg_BG';
+
+    const ldScripts = jsonLd
+        .filter(Boolean)
+        .map(obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`)
+        .join('\n    ');
+
+    const footerCountries = COUNTRIES.map(c =>
+        `<a href="${esc(countryPath(c, lang))}">${esc(c.name[lang])}</a>`
+    ).join('\n            ');
+
+    return `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${esc(title)}</title>
+    <meta name="description" content="${esc(description)}">
+    <meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}">
+    <link rel="canonical" href="${esc(canonicalUrl)}">
+    <link rel="alternate" hreflang="en" href="${esc(SITE_URL + enHref)}">
+    <link rel="alternate" hreflang="bg" href="${esc(SITE_URL + bgHref)}">
+    <link rel="alternate" hreflang="x-default" href="${esc(SITE_URL + enHref)}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="${esc(t.fullBrand)}">
+    <meta property="og:title" content="${esc(title)}">
+    <meta property="og:description" content="${esc(description)}">
+    <meta property="og:url" content="${esc(canonicalUrl)}">
+    <meta property="og:image" content="${esc(ogImageUrl)}">
+    <meta property="og:locale" content="${ogLocale}">
+    <meta property="og:locale:alternate" content="${ogAltLocale}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${esc(title)}">
+    <meta name="twitter:description" content="${esc(description)}">
+    <meta name="twitter:image" content="${esc(ogImageUrl)}">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/styles.css">
+    ${ldScripts}
+</head>
+<body>
+<header class="site-header">
+    <a class="site-brand" href="${homeHref}">
+        <img src="/icon-256.png" alt="" width="28" height="28" class="brand-icon">
+        <span>${esc(t.brand)}</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="header-dropdown" id="headerDropdown">
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="${homeHref}"${activeNav === 'home' ? ' aria-current="page"' : ''}>${esc(t.nav.home)}</a>
+            <a href="${coverageHref}"${activeNav === 'coverage' ? ' aria-current="page"' : ''}>${esc(t.nav.coverage)}</a>
+            <a href="${androidHref}"${activeNav === 'android' ? ' aria-current="page"' : ''}>${esc(t.nav.android)}</a>
+            <a href="${dataSourcesHref}"${activeNav === 'data-sources' ? ' aria-current="page"' : ''}>${esc(t.nav.dataSources)}</a>
+            <a href="${supportHref}"${activeNav === 'support' ? ' aria-current="page"' : ''}>${esc(t.nav.support)}</a>
+            <a href="${privacyHref}"${activeNav === 'privacy' ? ' aria-current="page"' : ''}>${esc(t.nav.privacy)}</a>
+        </nav>
+        <div class="lang-toggle" aria-label="Language">
+            <a href="${esc(enHref)}" hreflang="en"${lang === 'en' ? ' class="active" aria-current="true"' : ''}>EN</a>
+            <a href="${esc(bgHref)}" hreflang="bg"${lang === 'bg' ? ' class="active" aria-current="true"' : ''}>BG</a>
+        </div>
+    </div>
+</header>
+
+<main>
+${bodyHtml}
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-links">
+            <a href="${homeHref}">${esc(t.nav.home)}</a>
+            <a href="${androidHref}">${esc(t.nav.android)}</a>
+            <a href="${dataSourcesHref}">${esc(t.nav.dataSources)}</a>
+            <a href="${privacyHref}">${esc(t.nav.privacy)}</a>
+            <a href="${supportHref}">${esc(t.nav.support)}</a>
+        </div>
+        <div class="footer-countries" aria-label="${esc(t.footer.countriesHeading)}">
+            ${footerCountries}
+        </div>
+        <span>${esc(t.footer.copyright)} · ${esc(t.footer.disclaimer)}</span>
+    </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
+`;
+}
