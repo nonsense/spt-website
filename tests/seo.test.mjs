@@ -302,6 +302,11 @@ test('enriched JSON-LD, homepage matrix/FAQ, support FAQPage, and offline/compar
         const types = new Set(schemas.map(s => s['@type']));
         assert.ok(types.has('MobileApplication') && types.has('FAQPage') && types.has('BreadcrumbList'), `Incomplete JSON-LD on ${rel}`);
         assert.match(html, /<table/, `Missing structured HTML table on ${rel}`);
+        if (rel.endsWith('compare/index.html')) {
+            assert.match(html, /london-tube\.webp/, `Compare page should use current London screenshot on ${rel}`);
+            assert.match(html, /lisbon-map\.webp/, `Compare page should use current Lisbon screenshot on ${rel}`);
+            assert.doesNotMatch(html, /\/screen1\.(png|webp)|london-buses\.(jpg|webp)/, `Compare page should not use outdated screenshots on ${rel}`);
+        }
     }
 });
 

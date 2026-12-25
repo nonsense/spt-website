@@ -546,7 +546,7 @@ export const GUIDES = {
     compare: {
         slug: 'compare',
         priority: '0.9',
-        screenshots: ['sofia-map', 'london-buses', 'amsterdam-centraal', 'prague-map'],
+        screenshots: ['london-tube', 'amsterdam-centraal', 'lisbon-map', 'prague-map'],
         content: {
             en: {
                 breadcrumb: 'Compare Transit Apps',
