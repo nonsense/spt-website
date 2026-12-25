@@ -30,16 +30,16 @@ export function renderCoverageMatrixTable(lang = 'en') {
         const name = country ? localizedCountryName(country, lang) : row.slug;
         const href = country ? countryPath(country, lang) : `/${row.slug}/`;
         return `<tr>
-            <td><a href="${esc(href)}"><strong>${esc(name)}</strong></a></td>
-            <td>${esc(row.areas[key])}</td>
-            <td><span class="badge live">${esc(yesLabel)}</span></td>
-            <td>${esc(row.liveMap[key])}</td>
-            <td>${esc(row.liveBoards[key])}</td>
-            <td>${esc(row.alerts[key])}</td>
+            <td data-label="${esc(headers[0])}"><a href="${esc(href)}"><strong>${esc(name)}</strong></a></td>
+            <td data-label="${esc(headers[1])}">${esc(row.areas[key])}</td>
+            <td data-label="${esc(headers[2])}"><span class="badge live">${esc(yesLabel)}</span></td>
+            <td data-label="${esc(headers[3])}">${esc(row.liveMap[key])}</td>
+            <td data-label="${esc(headers[4])}">${esc(row.liveBoards[key])}</td>
+            <td data-label="${esc(headers[5])}">${esc(row.alerts[key])}</td>
         </tr>`;
     }).join('\n');
 
-    return `<div class="table-wrap">
+    return `<div class="table-wrap coverage-matrix">
         <table>
             <thead>
                 <tr>${headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr>

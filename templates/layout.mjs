@@ -1,3 +1,5 @@
+import crypto from 'node:crypto';
+import fs from 'node:fs';
 import {
     SITE_URL,
     APP_STORE_ID,
@@ -11,6 +13,14 @@ import {
     SCREENSHOTS,
 } from '../content/site.mjs';
 import { COUNTRIES, countryPath, localizedCountryName } from '../content/countries.mjs';
+
+function assetVersion(relPath) {
+    const data = fs.readFileSync(new URL(relPath, import.meta.url));
+    return crypto.createHash('sha256').update(data).digest('hex').slice(0, 8);
+}
+
+const STYLES_VERSION = assetVersion('../assets/styles.css');
+const SITE_JS_VERSION = assetVersion('../assets/site.js');
 
 export function esc(str = '') {
     return String(str)
@@ -283,7 +293,7 @@ export function renderPage({
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="/assets/styles.css">
+    <link rel="stylesheet" href="/assets/styles.css?v=${STYLES_VERSION}">
     ${ldScripts}
 </head>
 <body>
@@ -331,7 +341,7 @@ ${bodyHtml}
         <span>${esc(t.footer.copyright)} · ${esc(t.footer.disclaimer)}</span>
     </div>
 </footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=${SITE_JS_VERSION}" defer></script>
 </body>
 </html>
 `;

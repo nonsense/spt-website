@@ -267,6 +267,8 @@ test('enriched JSON-LD, homepage matrix/FAQ, support FAQPage, and offline/compar
         assert.match(html, /<table>[\s\S]*?<tbody>/, `Missing 20-country HTML matrix table on ${rel}`);
         assert.match(html, /offline-europe\//, `Missing link to offline-europe guide on ${rel}`);
         assert.match(html, /compare\//, `Missing link to compare guide on ${rel}`);
+        assert.match(html, /href="\/assets\/styles\.css\?v=[0-9a-f]{8}"/, `Missing cache-busted styles.css URL on ${rel}`);
+        assert.match(html, /src="\/assets\/site\.js\?v=[0-9a-f]{8}"/, `Missing cache-busted site.js URL on ${rel}`);
     }
 
     for (const rel of ['support/index.html', 'bg/support/index.html', 'de/support/index.html']) {
