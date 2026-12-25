@@ -16,8 +16,12 @@ import {
     renderPage,
     renderStoreActions,
     renderScreenshotsCarousel,
+    organizationJsonLd,
+    websiteJsonLd,
     softwareAppJsonLd,
+    faqJsonLd,
 } from './layout.mjs';
+import { renderCoverageMatrixTable } from './guides.mjs';
 
 export function renderHomePage(lang = 'en') {
     const isBg = lang === 'bg';
@@ -171,6 +175,140 @@ export function renderHomePage(lang = 'en') {
         ? `<div class="page-wrap" style="padding-top: 24px;"><div class="note-box">${esc(t.labels.appUiNote)}</div></div>`
         : '';
 
+    const summaryContent = isDe
+        ? {
+            heading: 'Was ist SPT (Simple Public Transit)?',
+            body: `SPT ist eine kostenlose, werbefreie ÖPNV-App für iPhone (iOS 17+) und Android (Google Play, F-Droid & signierte FOSS-APK), die ${TOTAL_AREAS} Regionen in ${TOTAL_COUNTRIES} europäischen Ländern abdeckt. Jede Region lädt den offiziellen GTFS-Fahrplan lokal aufs Smartphone für echte Offline-Routenplanung — und ergänzt online Live-GPS-Fahrzeuge in 12 Ländern sowie Live-Verspätungen oder Abfahrtstafeln in 17 Ländern, ganz ohne Tracking oder Benutzerkonto.`,
+            stats: [
+                { v: `${TOTAL_COUNTRIES} Länder · ${TOTAL_AREAS} Regionen`, l: 'Europa in einer App' },
+                { v: '12 Länder Live-GPS', l: '17 mit Live-Verspätungen/Tafeln' },
+                { v: '100 % Offline-Routing', l: 'GTFS-Fahrpläne lokal gespeichert' },
+                { v: '0 Werbung · 0 Tracking', l: 'Kostenlos für iOS & Android' },
+            ],
+            guides: [
+                { href: t.offlineHref, title: 'Offline-ÖPNV-Routenplaner für Europa →', desc: 'Wie echtes Offline-Umsteigen ohne Roaming funktioniert' },
+                { href: t.compareHref, title: 'SPT vs. Google Maps, Citymapper & Moovit →', desc: 'Ehrlicher Funktionsvergleich zu Werbung, Datenschutz & Offline-Modus' },
+            ],
+            matrixHeading: 'Alle 20 Länder auf einen Blick (Live-Daten & Offline-Abdeckung)',
+            matrixSub: 'Jedes Land unten unterstützt nach dem Download Offline-Haltestellen, Fahrpläne und Routenplanung.',
+            areasHeading: 'Alle 81 Regionen nach Land durchsuchen',
+            faqs: [
+                {
+                    q: 'Funktioniert SPT wirklich offline ohne mobiles Internet?',
+                    a: `Ja. Nach dem Herunterladen einer der ${TOTAL_AREAS} Regionen in den Einstellungen liegen alle Haltestellen, Linien, Fahrpläne und Umsteigezeiten lokal auf dem Gerät. Haltestellensuche, Fahrpläne und Routenplanung funktionieren auch im Flugmodus oder ohne Roaming.`,
+                },
+                {
+                    q: 'Ist SPT kostenlos und werbefrei?',
+                    a: 'Ja. SPT ist auf iOS und Android komplett kostenlos, enthält keine Werbung, keine Abo-Paywalls, keine Analyse- oder Tracking-SDKs und erfordert kein Benutzerkonto.',
+                },
+                {
+                    q: 'In welchen Ländern zeigt SPT Live-Fahrzeugpositionen (GPS) auf der Karte?',
+                    a: 'SPT zeigt Live-GPS-Positionen in 12 europäischen Ländern: Bulgarien (Sofia, Stara Sagora, Blagoewgrad), Großbritannien (BODS-Busse), Niederlande (OVapi), Tschechien (Prag PID), Portugal (Lissabon Carris), Rumänien (Bukarest STB), Kroatien (Zagreb ZET), Zypern, Norwegen (Entur), Finnland (Helsinki HSL, Turku Föli, VR-Züge), Litauen und Estland (Tallinn & Elron).',
+                },
+                {
+                    q: 'Welche Länder haben Live-Verspätungen oder Live-Abfahrtstafeln?',
+                    a: 'Insgesamt 17 Länder bieten Echtzeitdaten — darunter alle 16 deutschen Bundesländer (DELFI, VBB Berlin/Brandenburg, KVV), alle 26 Schweizer Kantone und Liechtenstein (opentransportdata.swiss), Österreich (Wiener Linien & Steiermark/Graz), Großbritannien (TfL London & National Rail mit Gleisen), Irland (Irish Rail & Luas) sowie die 12 Länder mit Live-GPS.',
+                },
+                {
+                    q: 'Gibt es SPT für iPhone und Android (auch ohne Google Play Services)?',
+                    a: 'Ja. SPT ist im Apple App Store für iOS 17+ verfügbar sowie für Android 8+ über Google Play Testing, das offizielle F-Droid-Repository von SPT und als direkt signierte FOSS-APK ganz ohne Google Play Services.',
+                },
+                {
+                    q: 'Woher stammen die Fahrpläne und Echtzeitdaten in SPT?',
+                    a: 'SPT nutzt ausschließlich offizielle offene Verkehrsdaten (GTFS und GTFS-Realtime) von Verkehrsverbünden und nationalen Zugangspunkten wie mobi.nrw/DELFI, VBB, opentransportdata.swiss, Mobilitätsverbünde Österreich, Wiener Linien, TfL, BODS, OVapi, PID, Entur und Sofia Traffic.',
+                },
+            ],
+        }
+        : isBg
+            ? {
+                heading: 'Какво е SPT (Simple Public Transit)?',
+                body: `SPT е безплатно приложение за обществен транспорт без реклами за iPhone (iOS 17+) и Android (Google Play, F-Droid и подписан FOSS APK), което покрива ${TOTAL_AREAS} района в ${TOTAL_COUNTRIES} европейски държави. Всеки район съхранява официалното GTFS разписание локално на телефона за истинско офлайн планиране на маршрути — а онлайн добавя GPS позиции на живо в 12 държави и закъснения или табла на живо в 17 държави, без проследяване и без акаунт.`,
+                stats: [
+                    { v: `${TOTAL_COUNTRIES} държави · ${TOTAL_AREAS} района`, l: 'Европа в едно приложение' },
+                    { v: '12 държави с GPS на живо', l: '17 със закъснения или табла' },
+                    { v: '100% офлайн маршрути', l: 'GTFS разписания локално' },
+                    { v: '0 реклами · 0 проследяване', l: 'Безплатно за iOS и Android' },
+                ],
+                guides: [
+                    { href: t.offlineHref, title: 'Офлайн планиране на маршрути в Европа →', desc: 'Как работят спирките, разписанията и прекачванията без роуминг' },
+                    { href: t.compareHref, title: 'SPT срещу Google Maps, Citymapper и Moovit →', desc: 'Честно сравнение за реклами, поверителност и офлайн режим' },
+                ],
+                matrixHeading: 'Всички 20 държави на един поглед (на живо и офлайн)',
+                matrixSub: 'Всяка държава по-долу поддържа офлайн спирки, разписания и планиране на маршрути след изтегляне.',
+                areasHeading: 'Разгледайте всички 81 района по държава',
+                faqs: [
+                    {
+                        q: 'Работи ли SPT наистина офлайн без мобилен интернет?',
+                        a: `Да. След като изтеглите някой от ${TOTAL_AREAS}-те района в Настройки, всички спирки, линии, разписания и прекачвания се съхраняват локално на телефона. Търсенето на спирки, разписанията и планирането на маршрути работят дори в метрото или без роуминг.`,
+                    },
+                    {
+                        q: 'Наистина ли е безплатно и без реклами?',
+                        a: 'Да. SPT е напълно безплатно за iOS и Android — без реклами, без абонаменти, без аналитика или проследяващи SDK-та и без нужда от регистрация.',
+                    },
+                    {
+                        q: 'В кои държави SPT показва GPS позиции на живо на картата?',
+                        a: 'SPT показва GPS позиции на живо в 12 европейски държави: България (София, Стара Загора, Благоевград), Великобритания (автобуси BODS), Нидерландия (OVapi), Чехия (Прага PID), Португалия (Лисабон Carris), Румъния (Букурещ STB), Хърватия (Загреб ZET), Кипър, Норвегия (Entur), Финландия (Хелзинки HSL, Турку Föli, влакове VR), Литва и Естония (Талин и Elron).',
+                    },
+                    {
+                        q: 'Кои държави имат закъснения или табла за заминавания на живо?',
+                        a: 'Общо 17 държави поддържат данни на живо — включително всички 5 български града, Великобритания (TfL Лондон и National Rail с перони), Германия (DELFI, VBB Берлин, KVV), Швейцария (26 кантона) и Лихтенщайн, Австрия (Виена и Щирия/Грац), Ирландия (Irish Rail и Luas) и 12-те държави с GPS на живо.',
+                    },
+                    {
+                        q: 'Налично ли е SPT за iPhone и Android (включително F-Droid)?',
+                        a: 'Да. SPT е в Apple App Store за iOS 17+ и за Android 8+ чрез Google Play testing, нашето F-Droid хранилище и директен подписан FOSS APK без Google Play Services.',
+                    },
+                    {
+                        q: 'Откъде SPT взима разписанията и данните на живо?',
+                        a: 'От официални отворени транспортни данни (GTFS и GTFS-Realtime) като Sofia Traffic (ЦГМ), sipbg.gov.bg, TfL, BODS, National Rail, OVapi, PID/Golemio, TPBI, ZET, Carris, Entur, HSL, opentransportdata.swiss, DELFI/VBB и Wiener Linien.',
+                    },
+                ],
+            }
+            : {
+                heading: 'What is SPT (Simple Public Transit)?',
+                body: `SPT is a free, ad-free public transport app for iPhone (iOS 17+) and Android (Google Play, F-Droid & signed FOSS APK) covering ${TOTAL_AREAS} areas across ${TOTAL_COUNTRIES} European countries. Every area stores its official GTFS timetable locally on your phone for true offline transfer routing — while layering live GPS vehicle maps in 12 countries and live delays or departure boards in 17 countries, with zero tracking and no account required.`,
+                stats: [
+                    { v: `${TOTAL_COUNTRIES} Countries · ${TOTAL_AREAS} Areas`, l: 'One app across Europe' },
+                    { v: '12 Countries Live GPS', l: '17 with live delays or boards' },
+                    { v: '100% Offline Routing', l: 'Full GTFS timetables on-device' },
+                    { v: '0 Ads · 0 Tracking', l: 'Free on iOS & Android (FOSS)' },
+                ],
+                guides: [
+                    { href: t.offlineHref, title: 'Offline Public Transport Planner for Europe →', desc: 'How true offline stop search, schedules and transfer routing work without roaming' },
+                    { href: t.compareHref, title: 'SPT vs. Google Maps, Citymapper & Moovit →', desc: 'Honest comparison of offline routing, ads, privacy, live GPS and trade-offs' },
+                ],
+                matrixHeading: 'All 20 European countries at a glance',
+                matrixSub: 'Every country below supports offline stop lookup, full timetables and transfer routing once downloaded — plus live data where official feeds are published.',
+                areasHeading: 'Browse all 81 downloadable areas by country',
+                faqs: [
+                    {
+                        q: 'Does SPT really work offline without mobile data?',
+                        a: `Yes. Once you download any of SPT’s ${TOTAL_AREAS} areas in Settings, every stop, route, timetable and platform transfer is stored locally on your device. Stop search, schedules and multi-transfer journey planning all work offline — including underground or with roaming turned off.`,
+                    },
+                    {
+                        q: 'Is SPT really free with no ads or tracking?',
+                        a: 'Yes. SPT is completely free on iOS and Android with zero banner ads, no paid subscription tiers, no analytics or ad-tracking SDKs, and no user account required.',
+                    },
+                    {
+                        q: 'Which European countries have live GPS vehicle positions on the map?',
+                        a: 'SPT shows live reported GPS vehicle locations in 12 countries: Bulgaria (Sofia, Stara Zagora, Blagoevgrad), Great Britain (BODS buses), the Netherlands (OVapi), Czech Republic (Prague PID), Portugal (Lisbon Carris), Romania (Bucharest STB), Croatia (Zagreb ZET), Cyprus (all 7 operators), Norway (Entur), Finland (Helsinki HSL, Turku Föli, VR trains), Lithuania (VisiMaršrutai) and Estonia (Tallinn & Elron trains).',
+                    },
+                    {
+                        q: 'Which countries have live departure boards or live delay predictions?',
+                        a: 'Seventeen countries have live updates — including all 12 live-GPS countries plus Germany (all 16 states via DELFI, VBB Berlin/Brandenburg and KVV), Switzerland (all 26 cantons) and Liechtenstein, Austria (Vienna Wiener Linien & Styria/Graz), United Kingdom (London TfL & GB National Rail with platforms) and Ireland (Irish Rail & Dublin Luas).',
+                    },
+                    {
+                        q: 'Is SPT available on both iOS and Android (including F-Droid)?',
+                        a: 'Yes. SPT runs on iOS 17+ via the Apple App Store and on Android 8+ via Google Play testing, SPT’s F-Droid repository, and direct signed FOSS APK downloads with zero Google Play Services required.',
+                    },
+                    {
+                        q: 'Where does SPT get its timetables and live transit data?',
+                        a: 'SPT uses official open transit data (GTFS and GTFS-Realtime) published by transit authorities and national access points — including Sofia Traffic, TfL, BODS, National Rail, OVapi, PID/Golemio, TPBI, ZET, Carris, Motion Bus Card, Entur, HSL/Digitraffic, opentransportdata.swiss, DELFI/VBB and Wiener Linien.',
+                    },
+                ],
+            };
+
+    const homeShotKeys = isDe ? HOME_DE_SHOTS : isBg ? HOME_BG_SHOTS : HOME_MULTI_CITY_SHOTS;
+
     const bodyHtml = `
 <section class="hero">
     <img src="/icon-512.png" alt="SPT app icon" width="240" height="240" class="hero-icon">
@@ -186,6 +324,21 @@ export function renderHomePage(lang = 'en') {
 </section>
 ${uiNoteHtml}
 
+<section class="summary-band" aria-labelledby="about-spt-title">
+    <div class="page-wrap">
+        <div class="summary-card">
+            <h2 id="about-spt-title" class="section-heading">${esc(summaryContent.heading)}</h2>
+            <p class="summary-lead">${esc(summaryContent.body)}</p>
+            <div class="stats-grid">
+                ${summaryContent.stats.map(s => `<div class="stat-pill"><strong>${esc(s.v)}</strong><span>${esc(s.l)}</span></div>`).join('\n                ')}
+            </div>
+            <div class="guide-links-grid">
+                ${summaryContent.guides.map(g => `<a class="guide-link-card" href="${esc(g.href)}"><strong>${esc(g.title)}</strong><span>${esc(g.desc)}</span></a>`).join('\n                ')}
+            </div>
+        </div>
+    </div>
+</section>
+
 <section class="spotlight" aria-labelledby="spotlight-title">
     <div class="spotlight-inner">
         <h2 id="spotlight-title" class="section-heading">${esc(spotlightTitle)}</h2>
@@ -197,7 +350,7 @@ ${uiNoteHtml}
 </section>
 
 ${renderScreenshotsCarousel({
-    shotKeys: isDe ? HOME_DE_SHOTS : isBg ? HOME_BG_SHOTS : HOME_MULTI_CITY_SHOTS,
+    shotKeys: homeShotKeys,
     lang,
     heading: shotsHeading,
     subtitle: shotsSub,
@@ -206,11 +359,28 @@ ${renderScreenshotsCarousel({
 })}
 
 <section class="cities" id="coverage" aria-labelledby="coverage-title">
+    <div class="cities-matrix-wrap">
+        <h2 id="coverage-title" class="section-heading">${esc(summaryContent.matrixHeading)}</h2>
+        <p class="section-sub">${esc(summaryContent.matrixSub)}</p>
+        ${renderCoverageMatrixTable(lang)}
+    </div>
     <div class="cities-card">
-        <h2 id="coverage-title">${esc(t.labels.countries)}</h2>
+        <h3>${esc(summaryContent.areasHeading)}</h3>
         <p>${esc(coverageLead)}</p>
         ${coverageItems}
         <a class="coverage-docs-link" href="${esc(t.dataSourcesHref)}">${esc(t.labels.dataSourcesLink)}</a>
+    </div>
+</section>
+
+<section class="home-faq" aria-labelledby="home-faq-title">
+    <div class="page-wrap">
+        <h2 id="home-faq-title" class="section-heading">${esc(t.labels.faqTitle)}</h2>
+        <div class="faq-list">
+            ${summaryContent.faqs.map((item, idx) => `<details class="faq-item"${idx === 0 ? ' open' : ''}>
+                <summary>${esc(item.q)}</summary>
+                <p>${esc(item.a)}</p>
+            </details>`).join('\n            ')}
+        </div>
     </div>
 </section>
 `;
@@ -224,11 +394,15 @@ ${renderScreenshotsCarousel({
         activeNav: 'home',
         ogImage: isDe ? '/screenshots/berlin-alexanderplatz.jpg' : '/screen1.png',
         jsonLd: [
+            organizationJsonLd(),
+            websiteJsonLd(),
             softwareAppJsonLd({
                 lang,
                 description,
                 areaServed: COUNTRIES.map(c => c.name.en),
+                screenshots: homeShotKeys,
             }),
+            faqJsonLd(summaryContent.faqs),
         ],
         bodyHtml,
     });

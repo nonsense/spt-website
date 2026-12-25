@@ -1,8 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { UI } from '../content/site.mjs';
+import { UI, SITE_URL, LAST_MODIFIED } from '../content/site.mjs';
+import { COUNTRIES } from '../content/countries.mjs';
 import { DE_STATIC_PAGES } from '../content/locales/de-static.mjs';
-import { renderPage, renderBreadcrumbs, breadcrumbJsonLd } from './layout.mjs';
+import {
+    renderPage,
+    renderBreadcrumbs,
+    breadcrumbJsonLd,
+    organizationJsonLd,
+    softwareAppJsonLd,
+    faqJsonLd,
+} from './layout.mjs';
 
 const STATIC_PAGE_META = {
     android: {
@@ -106,6 +114,78 @@ function rewriteRelativeLinks(innerHtml, lang) {
         .replace(/src="icon-256\.png"/g, 'src="/icon-256.png"');
 }
 
+function stripHtml(html) {
+    return html
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/&nbsp;/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function extractFaqItems(innerHtml) {
+    const dlMatch = innerHtml.match(/<dl\s+class="faq"[^>]*>([\s\S]*?)<\/dl>/i);
+    if (!dlMatch) return [];
+    const items = [];
+    const pairRegex = /<dt[^>]*>([\s\S]*?)<\/dt>\s*<dd[^>]*>([\s\S]*?)<\/dd>/gi;
+    let m;
+    while ((m = pairRegex.exec(dlMatch[1])) !== null) {
+        const q = stripHtml(m[1]);
+        const a = stripHtml(m[2]);
+        if (q && a) items.push({ q, a });
+    }
+    return items;
+}
+
+function extractAndroidMeta(innerHtml) {
+    const apkMatch = innerHtml.match(/href="(https:\/\/spt\.fyi\/fdroid\/[^"]+\.apk)"/);
+    const verMatch = innerHtml.match(/Version\s+([0-9]+\.[0-9]+\.[0-9]+(?:\s*\(\d+\))?)/);
+    return {
+        downloadUrl: apkMatch ? apkMatch[1] : undefined,
+        softwareVersion: verMatch ? verMatch[1] : '1.0.0',
+    };
+}
+
+function buildStaticJsonLd(slug, lang, pageHref, pageMeta, innerHtml, breadcrumbs) {
+    const schemas = [organizationJsonLd(), breadcrumbJsonLd(breadcrumbs)];
+
+    if (slug === 'support') {
+        const faqs = extractFaqItems(innerHtml);
+        if (faqs.length > 0) schemas.push(faqJsonLd(faqs));
+    } else if (slug === 'android') {
+        const { downloadUrl, softwareVersion } = extractAndroidMeta(innerHtml);
+        schemas.push(softwareAppJsonLd({
+            lang,
+            description: pageMeta.description,
+            areaServed: COUNTRIES.map(c => c.name.en),
+            screenshots: ['sofia-map', 'london-buses', 'berlin-alexanderplatz', 'amsterdam-centraal'],
+            platform: 'android',
+            softwareVersion,
+            downloadUrl,
+        }));
+    } else if (slug === 'data-sources') {
+        schemas.push({
+            '@context': 'https://schema.org',
+            '@type': 'Dataset',
+            name: 'SPT European Public Transport GTFS & Live Feeds Directory',
+            description: pageMeta.description,
+            url: `${SITE_URL}${pageHref}`,
+            dateModified: LAST_MODIFIED,
+            inLanguage: lang,
+            isAccessibleForFree: true,
+            spatialCoverage: COUNTRIES.map(c => c.name.en).join(', '),
+            creator: { '@id': `${SITE_URL}/#organization` },
+            publisher: { '@id': `${SITE_URL}/#organization` },
+        });
+    }
+
+    return schemas;
+}
+
 export function renderStaticPage(rootDir, slug, lang = 'en') {
     const meta = STATIC_PAGE_META[slug];
     if (!meta) throw new Error(`Unknown static page slug: ${slug}`);
@@ -148,7 +228,7 @@ ${inner}
             de: `/de/${slug}/`,
         },
         activeNav: meta.navKey,
-        jsonLd: [breadcrumbJsonLd(breadcrumbs)],
+        jsonLd: buildStaticJsonLd(slug, lang, pageHref, pageMeta, inner, breadcrumbs),
         bodyHtml,
     });
 }

@@ -5,6 +5,8 @@ import {
     OG_LOCALE,
     LANG_SHORT_LABEL,
     GOOGLE_PLAY_URL,
+    ANDROID_FDROID_REPO_URL,
+    SUPPORT_EMAIL,
     UI,
     SCREENSHOTS,
 } from '../content/site.mjs';
@@ -60,25 +62,96 @@ export function breadcrumbJsonLd(items) {
     };
 }
 
-export function softwareAppJsonLd({ lang, description, areaServed }) {
+export function organizationJsonLd() {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'SPT — Simple Public Transit',
+        alternateName: ['SPT', 'Simple Public Transit', 'SPT — Sofia Public Transport'],
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/icon-512.png`,
+        email: SUPPORT_EMAIL,
+        founder: {
+            '@type': 'Person',
+            name: 'Anton Evangelatov',
+        },
+        sameAs: [APP_STORE_URL.en, GOOGLE_PLAY_URL],
+    };
+}
+
+export function websiteJsonLd() {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        name: 'SPT — Simple Public Transit',
+        alternateName: ['SPT', 'Simple Public Transit'],
+        url: `${SITE_URL}/`,
+        inLanguage: Object.keys(OG_LOCALE),
+        publisher: {
+            '@id': `${SITE_URL}/#organization`,
+        },
+    };
+}
+
+export function softwareAppJsonLd({
+    lang,
+    description,
+    areaServed,
+    screenshots = [],
+    platform = 'all',
+    softwareVersion,
+    downloadUrl,
+}) {
     const t = UI[lang] || UI.en;
+    const isAndroid = platform === 'android';
+    const screenshotUrls = screenshots
+        .map(key => SCREENSHOTS[key]?.fallback)
+        .filter(Boolean)
+        .slice(0, 6)
+        .map(p => `${SITE_URL}${p}`);
+
     const schema = {
         '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: 'SPT — Simple Public Transit',
-        operatingSystem: 'iOS 17+, Android 8+',
+        '@type': 'MobileApplication',
+        '@id': isAndroid ? `${SITE_URL}/android/#app` : `${SITE_URL}/#app`,
+        name: isAndroid ? 'SPT — Simple Public Transit (Android)' : 'SPT — Simple Public Transit',
+        alternateName: ['SPT', 'Simple Public Transit', 'SPT — Sofia Public Transport'],
+        operatingSystem: isAndroid ? 'Android 8.0+' : 'iOS 17+, Android 8.0+',
         applicationCategory: 'TravelApplication',
+        applicationSubCategory: 'Public Transit',
+        isAccessibleForFree: true,
         inLanguage: ['en', 'bg'],
         description,
-        url: `${SITE_URL}${t.homeHref}`,
-        downloadUrl: APP_STORE_URL[lang] || APP_STORE_URL.en,
+        url: isAndroid ? `${SITE_URL}${t.androidHref}` : `${SITE_URL}${t.homeHref}`,
+        image: `${SITE_URL}/icon-512.png`,
+        downloadUrl: downloadUrl || (isAndroid ? GOOGLE_PLAY_URL : (APP_STORE_URL[lang] || APP_STORE_URL.en)),
+        installUrl: isAndroid
+            ? [GOOGLE_PLAY_URL, ANDROID_FDROID_REPO_URL]
+            : [APP_STORE_URL[lang] || APP_STORE_URL.en, GOOGLE_PLAY_URL, ANDROID_FDROID_REPO_URL],
         sameAs: [APP_STORE_URL.en, GOOGLE_PLAY_URL],
+        author: { '@id': `${SITE_URL}/#organization` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        featureList: [
+            'Live GPS vehicle map across 12 European countries',
+            'Real-time stop departure boards, delays and platform numbers',
+            'Offline public transport timetables and door-to-door transfer routing across 20 European countries (81 areas)',
+            'Nearby stops with walking distance and favourite line filtering',
+            'Zero ads, zero analytics or tracking SDKs, and no account required',
+        ],
         offers: {
             '@type': 'Offer',
             price: '0',
             priceCurrency: 'EUR',
         },
     };
+    if (softwareVersion) {
+        schema.softwareVersion = softwareVersion;
+    }
+    if (screenshotUrls.length > 0) {
+        schema.screenshot = screenshotUrls;
+    }
     if (areaServed) {
         schema.areaServed = areaServed;
     }
@@ -245,6 +318,8 @@ ${bodyHtml}
     <div class="footer-inner">
         <div class="footer-links">
             <a href="${esc(t.homeHref)}">${esc(t.nav.home)}</a>
+            <a href="${esc(t.offlineHref || '/offline-europe/')}">${esc(t.nav.offline || 'Offline Europe')}</a>
+            <a href="${esc(t.compareHref || '/compare/')}">${esc(t.nav.compare || 'Compare Apps')}</a>
             <a href="${esc(t.androidHref)}">${esc(t.nav.android)}</a>
             <a href="${esc(t.dataSourcesHref)}">${esc(t.nav.dataSources)}</a>
             <a href="${esc(t.privacyHref)}">${esc(t.nav.privacy)}</a>

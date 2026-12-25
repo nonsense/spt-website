@@ -500,8 +500,18 @@ code {
     background: var(--bg);
 }
 
-.cities-card h2 {
-    font-size: clamp(1.5rem, 3vw, 2.1rem);
+.cities-matrix-wrap {
+    max-width: 1040px;
+    margin: 0 auto 36px;
+}
+
+.cities-matrix-wrap .table-wrap {
+    background: var(--bg);
+}
+
+.cities-card h2,
+.cities-card h3 {
+    font-size: clamp(1.35rem, 2.8vw, 1.85rem);
     line-height: 1.15;
     letter-spacing: -0.015em;
     margin-bottom: 12px;
@@ -988,6 +998,100 @@ tr:last-child td { border-bottom: none; }
 .faq dd { margin: 6px 0 0; color: var(--secondary); font-size: 0.95rem; line-height: 1.6; }
 .date { color: var(--secondary); font-size: 0.9rem; margin-bottom: 18px; }
 
+/* ── Homepage Summary Band, Guides & FAQ ── */
+.summary-band {
+    padding: 52px 24px 0;
+    background: var(--bg);
+}
+
+.summary-card {
+    padding: 32px;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+}
+
+.summary-lead {
+    font-size: 1rem;
+    color: var(--secondary);
+    line-height: 1.65;
+    max-width: 840px;
+    margin-bottom: 22px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.stat-pill {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-pill strong {
+    font-size: 0.96rem;
+    color: var(--text);
+}
+
+.stat-pill span {
+    font-size: 0.83rem;
+    color: var(--secondary);
+}
+
+.guide-links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.guide-link-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color .15s, transform .15s;
+}
+
+.guide-link-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+.guide-link-card strong {
+    font-size: 0.96rem;
+    color: var(--link);
+}
+
+.guide-link-card span {
+    font-size: 0.86rem;
+    color: var(--secondary);
+    line-height: 1.45;
+}
+
+.home-faq {
+    padding: 64px 24px;
+    background: var(--bg);
+}
+
+.compare-table .compare-spt {
+    background: var(--badge-live-bg);
+    color: var(--badge-live-text);
+}
+
 /* ── Footer ── */
 footer {
     background: var(--bg2);
@@ -1033,11 +1137,13 @@ footer a:hover { text-decoration: underline; }
 @media (max-width: 960px) {
     .features-grid { grid-template-columns: repeat(3, 1fr); }
     .spotlight-grid, .area-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 680px) {
     .features-grid { grid-template-columns: repeat(2, 1fr); }
-    .info-grid, .overview-grid, .spotlight-grid, .area-grid { grid-template-columns: 1fr; }
+    .info-grid, .overview-grid, .spotlight-grid, .area-grid, .guide-links-grid { grid-template-columns: 1fr; }
+    .summary-card { padding: 22px 18px; }
     .repo-card { flex-direction: column; align-items: flex-start; }
     .country-doc { padding: 18px 16px; }
     .country-meta { margin-left: 0; width: 100%; }

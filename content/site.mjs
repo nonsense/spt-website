@@ -58,8 +58,9 @@ export const LANG_SHORT_LABEL = {
     el: 'EL',
 };
 export const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.nonsense.spt';
+export const ANDROID_FDROID_REPO_URL = 'https://spt.fyi/fdroid/0694756889f09fd97b194d9c6a7036c09ec7b2b088da65ca/repo/';
 export const SUPPORT_EMAIL = 'anton.evangelatov@gmail.com';
-export const LAST_MODIFIED = '2026-12-24';
+export const LAST_MODIFIED = '2026-12-25';
 
 export const UI = {
     en: {
@@ -71,6 +72,8 @@ export const UI = {
         dataSourcesHref: '/data-sources/',
         supportHref: '/support/',
         privacyHref: '/privacy/',
+        offlineHref: '/offline-europe/',
+        compareHref: '/compare/',
         nav: {
             home: 'Home',
             coverage: 'Coverage',
@@ -78,6 +81,8 @@ export const UI = {
             dataSources: 'Data Sources',
             support: 'Support',
             privacy: 'Privacy',
+            offline: 'Offline Europe',
+            compare: 'Compare Apps',
         },
         cta: {
             appStore: 'Download on the App Store',
@@ -121,6 +126,8 @@ export const UI = {
         dataSourcesHref: '/bg/data-sources/',
         supportHref: '/bg/support/',
         privacyHref: '/bg/privacy/',
+        offlineHref: '/bg/offline-europe/',
+        compareHref: '/bg/compare/',
         nav: {
             home: 'Начало',
             coverage: 'Покритие',
@@ -128,6 +135,8 @@ export const UI = {
             dataSources: 'Данни',
             support: 'Поддръжка',
             privacy: 'Поверителност',
+            offline: 'Офлайн в Европа',
+            compare: 'Сравнение',
         },
         cta: {
             appStore: 'Изтеглете от App Store',
@@ -171,6 +180,8 @@ export const UI = {
         dataSourcesHref: '/de/data-sources/',
         supportHref: '/de/support/',
         privacyHref: '/de/privacy/',
+        offlineHref: '/de/offline-europe/',
+        compareHref: '/de/compare/',
         nav: {
             home: 'Start',
             coverage: 'Regionen',
@@ -178,6 +189,8 @@ export const UI = {
             dataSources: 'Datenquellen',
             support: 'Hilfe',
             privacy: 'Datenschutz',
+            offline: 'Offline Europa',
+            compare: 'App-Vergleich',
         },
         cta: {
             appStore: 'Im App Store laden',

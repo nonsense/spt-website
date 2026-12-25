@@ -66,8 +66,8 @@ test('site build covers all 20 countries, 81 areas and 17 languages with recipro
     }
 
     const htmlFiles = walkHtmlFiles(dist);
-    // 96 routes * 3 full languages (EN, BG, DE) = 288 + 26 native European pages (FR, IT, NO, FI, ET, DA, SV, NL, LT, CS, RO, HR, PT, EL) = 314
-    assert.equal(htmlFiles.length, 314, `Expected 314 HTML pages, found ${htmlFiles.length}`);
+    // 98 routes * 3 full languages (EN, BG, DE) = 294 + 26 native European pages (FR, IT, NO, FI, ET, DA, SV, NL, LT, CS, RO, HR, PT, EL) = 320
+    assert.equal(htmlFiles.length, 320, `Expected 320 HTML pages, found ${htmlFiles.length}`);
 
     const seenTitles = new Map();
     const seenDescriptions = new Map();
@@ -224,17 +224,82 @@ test('flagship native-language landing pages contain real local transit keywords
 test('sitemap.xml, robots.txt and _redirects are valid and complete', () => {
     const robots = fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8');
     assert.match(robots, new RegExp(`Sitemap: ${SITE_URL}/sitemap\\.xml`));
+    for (const bot of ['Googlebot', 'Google-Extended', 'GoogleOther', 'OAI-SearchBot', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'Applebot-Extended']) {
+        assert.match(robots, new RegExp(`User-agent: ${bot}\\nAllow: /`), `robots.txt should explicitly allow ${bot}`);
+    }
 
     const redirects = fs.readFileSync(path.join(dist, '_redirects'), 'utf8');
     assert.match(redirects, /\/privacy\.html \/privacy\/ 301/);
 
     const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-    assert.equal(locs.length, 314);
+    assert.equal(locs.length, 320);
     for (const loc of locs) {
         assert.ok(loc.startsWith(SITE_URL + '/'));
         const urlPath = loc.replace(SITE_URL, '');
         assert.ok(urlPathToFile(urlPath), `Sitemap URL does not resolve in dist/: ${loc}`);
+    }
+});
+
+test('enriched JSON-LD, homepage matrix/FAQ, support FAQPage, and offline/compare guides are present', () => {
+    function extractSchemas(rel) {
+        const html = fs.readFileSync(path.join(dist, rel), 'utf8');
+        return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+            .map(m => JSON.parse(m[1]));
+    }
+
+    for (const rel of ['index.html', 'bg/index.html', 'de/index.html']) {
+        const html = fs.readFileSync(path.join(dist, rel), 'utf8');
+        const schemas = extractSchemas(rel);
+        const types = new Set(schemas.map(s => s['@type']));
+        assert.ok(types.has('Organization'), `Missing Organization JSON-LD on ${rel}`);
+        assert.ok(types.has('WebSite'), `Missing WebSite JSON-LD on ${rel}`);
+        assert.ok(types.has('MobileApplication'), `Missing MobileApplication JSON-LD on ${rel}`);
+        assert.ok(types.has('FAQPage'), `Missing FAQPage JSON-LD on ${rel}`);
+
+        const app = schemas.find(s => s['@type'] === 'MobileApplication');
+        assert.equal(app['@id'], `${SITE_URL}/#app`);
+        assert.equal(app.isAccessibleForFree, true);
+        assert.ok(Array.isArray(app.alternateName) && app.alternateName.includes('SPT — Sofia Public Transport'));
+        assert.ok(Array.isArray(app.screenshot) && app.screenshot.length >= 3);
+        assert.ok(Array.isArray(app.featureList) && app.featureList.length >= 4);
+
+        assert.match(html, /<table>[\s\S]*?<tbody>/, `Missing 20-country HTML matrix table on ${rel}`);
+        assert.match(html, /offline-europe\//, `Missing link to offline-europe guide on ${rel}`);
+        assert.match(html, /compare\//, `Missing link to compare guide on ${rel}`);
+    }
+
+    for (const rel of ['support/index.html', 'bg/support/index.html', 'de/support/index.html']) {
+        const schemas = extractSchemas(rel);
+        const faq = schemas.find(s => s['@type'] === 'FAQPage');
+        assert.ok(faq && faq.mainEntity.length >= 6, `Missing parsed FAQPage JSON-LD on ${rel}`);
+    }
+
+    for (const rel of ['android/index.html', 'bg/android/index.html', 'de/android/index.html']) {
+        const schemas = extractSchemas(rel);
+        const app = schemas.find(s => s['@type'] === 'MobileApplication');
+        assert.ok(app && app.operatingSystem.includes('Android'), `Missing Android MobileApplication JSON-LD on ${rel}`);
+        assert.ok(app.softwareVersion, `Missing softwareVersion on ${rel}`);
+    }
+
+    for (const rel of ['data-sources/index.html', 'bg/data-sources/index.html', 'de/data-sources/index.html']) {
+        const schemas = extractSchemas(rel);
+        assert.ok(schemas.some(s => s['@type'] === 'Dataset'), `Missing Dataset JSON-LD on ${rel}`);
+    }
+
+    for (const rel of [
+        'offline-europe/index.html',
+        'bg/offline-europe/index.html',
+        'de/offline-europe/index.html',
+        'compare/index.html',
+        'bg/compare/index.html',
+        'de/compare/index.html',
+    ]) {
+        const html = fs.readFileSync(path.join(dist, rel), 'utf8');
+        const schemas = extractSchemas(rel);
+        const types = new Set(schemas.map(s => s['@type']));
+        assert.ok(types.has('MobileApplication') && types.has('FAQPage') && types.has('BreadcrumbList'), `Incomplete JSON-LD on ${rel}`);
+        assert.match(html, /<table/, `Missing structured HTML table on ${rel}`);
     }
 });
 

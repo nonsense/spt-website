@@ -14,6 +14,8 @@ import { renderHomePage } from '../templates/home.mjs';
 import { renderCountryPage, renderAreaPage, renderDestinationPage } from '../templates/place.mjs';
 import { renderStaticPage, STATIC_PAGE_SLUGS } from '../templates/static-pages.mjs';
 import { DESTINATIONS, destinationAlternatePaths } from '../content/destinations.mjs';
+import { GUIDES, guideAlternatePaths } from '../content/guides.mjs';
+import { renderGuidePage } from '../templates/guides.mjs';
 
 async function writeRouteHtml(dist, urlPath, html) {
     const cleanRel = urlPath.replace(/^\/+/, '');
@@ -56,7 +58,36 @@ ${urls}
 }
 
 function buildRobotsTxt() {
-    return `User-agent: *
+    return `# Allow standard search engines and AI search / grounding crawlers.
+# Note: ensure Cloudflare's Managed robots.txt / AI Crawl Control does not override this file.
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: *
 Allow: /
 
 Sitemap: ${SITE_URL}/sitemap.xml
@@ -134,6 +165,15 @@ export async function generateSite({ root, dist }) {
             alternates: destinationAlternatePaths(dest),
             priority: '0.8',
             render: (lang) => renderDestinationPage(country, parentArea, dest, lang),
+        });
+    }
+
+    // 5. Evergreen guide & comparison pages (EN, BG, DE)
+    for (const guide of Object.values(GUIDES)) {
+        addRouteGroup({
+            alternates: guideAlternatePaths(guide.slug),
+            priority: guide.priority || '0.8',
+            render: (lang) => renderGuidePage(guide.slug, lang),
         });
     }
 

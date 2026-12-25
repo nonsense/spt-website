@@ -8,12 +8,13 @@ The [coverage section](https://spt.fyi/#coverage) lists the areas in the release
 
 ## Pages
 
-The static site generator (`scripts/generate-site.mjs`, invoked by `npm run build`) produces **314 crawlable static HTML pages across 17 languages** (`en`, `bg`, `de`, `fr`, `it`, `no`, `fi`, `et`, `da`, `sv`, `nl`, `lt`, `cs`, `ro`, `hr`, `pt`, `el`) into `dist/`:
+The static site generator (`scripts/generate-site.mjs`, invoked by `npm run build`) produces **320 crawlable static HTML pages across 17 languages** (`en`, `bg`, `de`, `fr`, `it`, `no`, `fi`, `et`, `da`, `sv`, `nl`, `lt`, `cs`, `ro`, `hr`, `pt`, `el`) into `dist/`:
 
-- **Homepage** (`/`, `/bg/`, `/de/`) — Hero, feature grid, live-data spotlight, multi-city screenshot carousel, and linked 20-country / 81-area coverage index
-- **Country & area landing pages** (`/<country>/`, `/<country>/<area>/`, `/bg/...`, `/de/...`, plus native local-language pages in `/fr/`, `/it/`, `/no/`, `/fi/`, `/et/`, `/da/`, `/sv/`, `/nl/`, `/lt/`, `/cs/`, `/ro/`, `/hr/`, `/pt/`, `/el/`) — every page has local copy, city screenshots, live vs. timetable details, reciprocal `hreflang`, and JSON-LD (`SoftwareApplication`, `BreadcrumbList`, `FAQPage`)
-- **Core pages** (`/android/`, `/data-sources/`, `/support/`, `/privacy/` and `/bg/...`, `/de/...`, with `.html` 301 redirects in `_redirects`) — generated from the tracked `android.html`, `data-sources.html`, `support.html`, and `privacy.html` source files
-- **SEO artifacts** — `sitemap.xml` (with reciprocal `hreflang` alternates), `robots.txt`, and `_redirects`
+- **Homepage** (`/`, `/bg/`, `/de/`) — Hero, feature grid, at-a-glance summary, live-data spotlight, multi-city screenshot carousel, visible 20-country coverage matrix, linked 81-area index, and FAQ
+- **Guide & comparison pages** (`/offline-europe/`, `/compare/` and `/bg/...`, `/de/...`) — Dedicated offline European transit routing guide and ad-free comparison against Google Maps, Citymapper, Moovit and operator apps
+- **Country & area landing pages** (`/<country>/`, `/<country>/<area>/`, `/bg/...`, `/de/...`, plus native local-language pages in `/fr/`, `/it/`, `/no/`, `/fi/`, `/et/`, `/da/`, `/sv/`, `/nl/`, `/lt/`, `/cs/`, `/ro/`, `/hr/`, `/pt/`, `/el/`) — every page has local copy, city screenshots, live vs. timetable details, reciprocal `hreflang`, and JSON-LD (`Organization`, `MobileApplication`, `BreadcrumbList`, `FAQPage`)
+- **Core pages** (`/android/`, `/data-sources/`, `/support/`, `/privacy/` and `/bg/...`, `/de/...`, with `.html` 301 redirects in `_redirects`) — generated from the tracked `android.html`, `data-sources.html`, `support.html`, and `privacy.html` source files with `MobileApplication`, `Dataset`, and `FAQPage` JSON-LD
+- **SEO artifacts** — `sitemap.xml` (with reciprocal `hreflang` alternates), `robots.txt` (explicitly allowing search and AI crawlers), and `_redirects`
 
 ## Content & Assets
 

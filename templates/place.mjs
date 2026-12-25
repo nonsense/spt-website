@@ -17,6 +17,7 @@ import {
     renderStoreActions,
     renderScreenshotsCarousel,
     breadcrumbJsonLd,
+    organizationJsonLd,
     softwareAppJsonLd,
     faqJsonLd,
 } from './layout.mjs';
@@ -374,10 +375,12 @@ ${renderFaqsSection(copy.faqs, lang)}
         activeNav: 'coverage',
         ogImage,
         jsonLd: [
+            organizationJsonLd(),
             softwareAppJsonLd({
                 lang,
                 description: copy.description,
                 areaServed: country.name.en,
+                screenshots: country.screenshots || [],
             }),
             breadcrumbJsonLd(breadcrumbs),
             faqJsonLd(copy.faqs),
@@ -517,10 +520,12 @@ ${renderFaqsSection(faqs, lang)}
         activeNav: 'coverage',
         ogImage,
         jsonLd: [
+            organizationJsonLd(),
             softwareAppJsonLd({
                 lang,
                 description,
                 areaServed: `${area.name.en}, ${country.name.en}`,
+                screenshots: shotKeys,
             }),
             breadcrumbJsonLd(breadcrumbs),
             faqJsonLd(faqs),
@@ -645,10 +650,12 @@ ${renderFaqsSection(copy.faqs, lang)}
         activeNav: 'coverage',
         ogImage,
         jsonLd: [
+            organizationJsonLd(),
             softwareAppJsonLd({
                 lang,
                 description: copy.description,
                 areaServed: dest.areaServed,
+                screenshots: dest.screenshots || [],
             }),
             breadcrumbJsonLd(breadcrumbs),
             faqJsonLd(copy.faqs),
