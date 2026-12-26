@@ -60,7 +60,7 @@ export const LANG_SHORT_LABEL = {
 export const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.nonsense.spt';
 export const ANDROID_FDROID_REPO_URL = 'https://spt.fyi/fdroid/0694756889f09fd97b194d9c6a7036c09ec7b2b088da65ca/repo/';
 export const SUPPORT_EMAIL = 'anton.evangelatov@gmail.com';
-export const LAST_MODIFIED = '2026-12-25';
+export const LAST_MODIFIED = '2026-12-26';
 
 export const UI = {
     en: {

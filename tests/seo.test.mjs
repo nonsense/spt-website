@@ -286,7 +286,12 @@ test('enriched JSON-LD, homepage matrix/FAQ, support FAQPage, and offline/compar
 
     for (const rel of ['data-sources/index.html', 'bg/data-sources/index.html', 'de/data-sources/index.html']) {
         const schemas = extractSchemas(rel);
-        assert.ok(schemas.some(s => s['@type'] === 'Dataset'), `Missing Dataset JSON-LD on ${rel}`);
+        const dataset = schemas.find(s => s['@type'] === 'Dataset');
+        assert.ok(dataset, `Missing Dataset JSON-LD on ${rel}`);
+        assert.ok(dataset.license, `Missing Dataset license on ${rel}`);
+        assert.equal(dataset.license['@type'], 'CreativeWork', `Dataset license should be CreativeWork on ${rel}`);
+        assert.ok(typeof dataset.license.name === 'string' && dataset.license.name.length > 0, `Missing Dataset license name on ${rel}`);
+        assert.ok(typeof dataset.license.url === 'string' && dataset.license.url.startsWith(`${SITE_URL}/`), `Invalid Dataset license URL on ${rel}`);
     }
 
     for (const rel of [

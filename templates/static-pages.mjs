@@ -174,6 +174,11 @@ function buildStaticJsonLd(slug, lang, pageHref, pageMeta, innerHtml, breadcrumb
             name: 'SPT European Public Transport GTFS & Live Feeds Directory',
             description: pageMeta.description,
             url: `${SITE_URL}${pageHref}`,
+            license: {
+                '@type': 'CreativeWork',
+                name: 'Respective upstream open-data licences (CC BY 4.0, CC0 1.0, CC BY-SA, OGL v3.0, NLOD 2.0, ODbL)',
+                url: `${SITE_URL}${pageHref}`,
+            },
             dateModified: LAST_MODIFIED,
             inLanguage: lang,
             isAccessibleForFree: true,
